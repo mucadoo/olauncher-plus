@@ -196,7 +196,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.googleSearchToggle -> toggleGoogleSearch()
             R.id.searchEngineValue -> showSearchEngineMenu(view)
             R.id.showBatteryToggle -> toggleBattery()
-            R.id.showWeatherToggle -> toggleWeather()
+            R.id.showWeatherToggle -> showWeatherMenu(view)
             R.id.dateFormatValue -> showDateFormatMenu(view)
             R.id.clockFormatValue -> showClockFormatMenu(view)
             R.id.statusBar -> toggleStatusBar()
@@ -583,14 +583,56 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.showBatteryToggle.text = getString(if (prefs.showBattery) R.string.on else R.string.off)
     }
 
-    private fun toggleWeather() {
-        prefs.showWeather = !prefs.showWeather
-        populateWeather()
-        viewModel.toggleDateTime()
+    private fun showWeatherMenu(anchor: View) {
+        val options = listOf(
+            0 to R.string.off,
+            1 to R.string.weather_temp,
+            2 to R.string.weather_icon_temp,
+            3 to R.string.weather_cond_temp,
+            4 to R.string.weather_temp_humidity,
+            5 to R.string.weather_switch_unit,
+        )
+        anchor.showPopupMenu(
+            configure = { menu ->
+                options.forEachIndexed { index, (id, labelRes) ->
+                    menu.add(Menu.NONE, id, index, labelRes)
+                }
+            }
+        ) { item ->
+            when (item.itemId) {
+                0 -> prefs.showWeather = false
+                5 -> {
+                    prefs.weatherUnit = if (prefs.weatherUnit == 0) 1 else 0
+                    prefs.weatherLastUpdated = 0L
+                    prefs.weatherCache = ""
+                }
+                else -> {
+                    prefs.showWeather = true
+                    prefs.weatherFormat = item.itemId
+                    prefs.weatherLastUpdated = 0L
+                    prefs.weatherCache = ""
+                }
+            }
+            populateWeather()
+            viewModel.toggleDateTime()
+        }
     }
 
     private fun populateWeather() {
-        binding.showWeatherToggle.text = getString(if (prefs.showWeather) R.string.on else R.string.off)
+        if (!prefs.showWeather) {
+            binding.showWeatherToggle.text = getString(R.string.off)
+            return
+        }
+        val label = getString(
+            when (prefs.weatherFormat) {
+                2 -> R.string.weather_icon_temp
+                3 -> R.string.weather_cond_temp
+                4 -> R.string.weather_temp_humidity
+                else -> R.string.weather_temp
+            }
+        )
+        val unit = if (prefs.weatherUnit == 1) "°F" else "°C"
+        binding.showWeatherToggle.text = "$label ($unit)"
     }
 
     private fun showDateFormatMenu(anchor: View) {

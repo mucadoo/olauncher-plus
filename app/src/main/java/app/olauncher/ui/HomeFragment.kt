@@ -338,7 +338,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             val thirtyMinutes = 30 * 60 * 1000L
             if (System.currentTimeMillis() - prefs.weatherLastUpdated > thirtyMinutes) {
                 viewLifecycleOwner.lifecycleScope.launch {
-                    val temp = WeatherHelper.fetchWeather()
+                    val temp = WeatherHelper.fetchWeather(
+                        format = prefs.weatherFormat,
+                        useFahrenheit = prefs.weatherUnit == 1
+                    )
                     if (!temp.isNullOrEmpty() && isAdded) {
                         prefs.weatherCache = temp
                         prefs.weatherLastUpdated = System.currentTimeMillis()

@@ -30,6 +30,8 @@ class Prefs(context: Context) {
     private val SHOW_BATTERY = "SHOW_BATTERY"
     private val DATE_FORMAT = "DATE_FORMAT"
     private val SHOW_WEATHER = "SHOW_WEATHER"
+    private val WEATHER_FORMAT = "WEATHER_FORMAT"
+    private val WEATHER_UNIT = "WEATHER_UNIT"
     private val WEATHER_CACHE = "WEATHER_CACHE"
     private val WEATHER_LAST_UPDATED = "WEATHER_LAST_UPDATED"
     private val DATE_TIME_VISIBILITY = "DATE_TIME_VISIBILITY"
@@ -219,6 +221,14 @@ class Prefs(context: Context) {
     var showWeather: Boolean
         get() = prefs.getBoolean(SHOW_WEATHER, false)
         set(value) = prefs.edit { putBoolean(SHOW_WEATHER, value).apply() }
+
+    var weatherFormat: Int
+        get() = prefs.getInt(WEATHER_FORMAT, 1)
+        set(value) = prefs.edit { putInt(WEATHER_FORMAT, value).apply() }
+
+    var weatherUnit: Int
+        get() = prefs.getInt(WEATHER_UNIT, 0)
+        set(value) = prefs.edit { putInt(WEATHER_UNIT, value).apply() }
 
     var weatherCache: String
         get() = prefs.getString(WEATHER_CACHE, "").toString()

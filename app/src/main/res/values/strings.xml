@@ -80,6 +80,11 @@
     <string name="folder">Folder</string>
     <string name="alphabet_index">A–Z index</string>
     <string name="show_weather">Weather</string>
+    <string name="weather_temp">Temp</string>
+    <string name="weather_icon_temp">Icon + Temp</string>
+    <string name="weather_cond_temp">Condition + Temp</string>
+    <string name="weather_temp_humidity">Temp + Humidity</string>
+    <string name="weather_switch_unit">Switch °C / °F</string>
     <string name="app_drawer_search_bar">App drawer search bar</string>
     <string name="home_app_spacing">App spacing</string>
     <string name="spacing_compact">Compact</string>
