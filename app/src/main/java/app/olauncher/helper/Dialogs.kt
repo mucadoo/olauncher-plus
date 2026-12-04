@@ -32,10 +32,33 @@ fun View.showPopupMenu(
         .map { popup.menu.getItem(it) }
         .filter { it.isVisible }
     if (visibleItems.size > 2) {
-        val labels = visibleItems.map { it.title ?: "" }.toTypedArray()
-        AlertDialog.Builder(context)
-            .setItems(labels) { _, which -> onItemClick(visibleItems[which]) }
-            .show()
+        val dialog = OlDialog(context)
+        val density = context.resources.displayMetrics.density
+        val padH = (20 * density).toInt()
+        val padV = (14 * density).toInt()
+        val container = android.widget.LinearLayout(context).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            setPadding(0, (8 * density).toInt(), 0, (8 * density).toInt())
+        }
+        visibleItems.forEach { item ->
+            val tv = android.widget.TextView(context).apply {
+                text = item.title
+                textSize = 18f
+                setTextColor(context.getColorFromAttr(app.olauncher.R.attr.primaryColor))
+                setPadding(padH, padV, padH, padV)
+                setOnClickListener {
+                    dialog.dismiss()
+                    onItemClick(item)
+                }
+            }
+            container.addView(tv)
+        }
+        val scroll = android.widget.ScrollView(context).apply {
+            isVerticalScrollBarEnabled = true
+            addView(container)
+        }
+        dialog.setView(scroll)
+        dialog.showRespectingStatusBar()
         return popup
     }
     popup.setOnMenuItemClickListener { item ->
