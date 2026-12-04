@@ -245,4 +245,6 @@
     <string name="move_to_folder">폴더로 이동</string>
     <string name="edit_folder">폴더 편집</string>
     <string name="save">저장</string>
+    <string name="move_item_out">항목 꺼내기</string>
+    <string name="ungroup_folder">모두 꺼내기</string>
 </resources>

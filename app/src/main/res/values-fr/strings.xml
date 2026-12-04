@@ -250,4 +250,6 @@
     <string name="move_to_folder">Déplacer vers un dossier</string>
     <string name="edit_folder">Modifier le dossier</string>
     <string name="save">Enregistrer</string>
+    <string name="move_item_out">Sortir un élément</string>
+    <string name="ungroup_folder">Tout sortir</string>
 </resources><!-- French -->

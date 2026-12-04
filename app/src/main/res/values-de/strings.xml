@@ -251,4 +251,6 @@
     <string name="move_to_folder">In Ordner verschieben</string>
     <string name="edit_folder">Ordner bearbeiten</string>
     <string name="save">Speichern</string>
+    <string name="move_item_out">Element herausnehmen</string>
+    <string name="ungroup_folder">Alle herausnehmen</string>
 </resources>

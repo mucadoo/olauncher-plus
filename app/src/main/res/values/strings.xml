@@ -281,4 +281,6 @@
     <string name="move_to_folder">Move to folder</string>
     <string name="edit_folder">Edit folder</string>
     <string name="save">Save</string>
+    <string name="move_item_out">Move item out</string>
+    <string name="ungroup_folder">Move all out</string>
 </resources>

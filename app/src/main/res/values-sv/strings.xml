@@ -252,4 +252,6 @@
     <string name="move_to_folder">Flytta till mapp</string>
     <string name="edit_folder">Redigera mapp</string>
     <string name="save">Spara</string>
+    <string name="move_item_out">Flytta ut objekt</string>
+    <string name="ungroup_folder">Flytta ut alla</string>
 </resources><!-- Swedish -->

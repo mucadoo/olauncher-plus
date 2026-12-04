@@ -250,4 +250,6 @@
     <string name="move_to_folder">Sposta nella cartella</string>
     <string name="edit_folder">Modifica cartella</string>
     <string name="save">Salva</string>
+    <string name="move_item_out">Sposta elemento fuori</string>
+    <string name="ungroup_folder">Sposta tutti fuori</string>
 </resources><!-- Italian -->

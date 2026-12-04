@@ -251,4 +251,6 @@
     <string name="move_to_folder">انتقال به پوشه</string>
     <string name="edit_folder">ویرایش پوشه</string>
     <string name="save">ذخیره</string>
+    <string name="move_item_out">خارج کردن مورد</string>
+    <string name="ungroup_folder">خارج کردن همه</string>
 </resources>

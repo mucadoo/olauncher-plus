@@ -246,4 +246,6 @@
     <string name="move_to_folder">移至資料夾</string>
     <string name="edit_folder">編輯資料夾</string>
     <string name="save">儲存</string>
+    <string name="move_item_out">移出單個項目</string>
+    <string name="ungroup_folder">全部移出</string>
 </resources><!-- Chinese (Taiwan) -->

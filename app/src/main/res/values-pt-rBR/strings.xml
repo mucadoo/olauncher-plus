@@ -252,4 +252,6 @@
     <string name="move_to_folder">Mover para pasta</string>
     <string name="edit_folder">Editar pasta</string>
     <string name="save">Salvar</string>
+    <string name="move_item_out">Mover item para fora</string>
+    <string name="ungroup_folder">Mover todos para fora</string>
 </resources><!-- Portuguese -->

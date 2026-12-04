@@ -252,4 +252,6 @@
     <string name="move_to_folder">Mută în dosar</string>
     <string name="edit_folder">Editează dosarul</string>
     <string name="save">Salvează</string>
+    <string name="move_item_out">Scoate element</string>
+    <string name="ungroup_folder">Scoate toate</string>
 </resources>

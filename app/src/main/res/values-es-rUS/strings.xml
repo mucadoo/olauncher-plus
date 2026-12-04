@@ -250,4 +250,6 @@
     <string name="move_to_folder">Mover a carpeta</string>
     <string name="edit_folder">Editar carpeta</string>
     <string name="save">Guardar</string>
+    <string name="move_item_out">Sacar elemento</string>
+    <string name="ungroup_folder">Sacar todos</string>
 </resources><!-- Spanish -->

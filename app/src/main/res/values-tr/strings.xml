@@ -252,4 +252,6 @@
     <string name="move_to_folder">Klasöre taşı</string>
     <string name="edit_folder">Klasörü düzenle</string>
     <string name="save">Kaydet</string>
+    <string name="move_item_out">Öğeyi dışarı çıkar</string>
+    <string name="ungroup_folder">Tümünü dışarı çıkar</string>
 </resources><!-- Turkish -->

@@ -252,4 +252,6 @@
     <string name="move_to_folder">फ़ोल्डर में ले जाएं</string>
     <string name="edit_folder">फ़ोल्डर संपादित करें</string>
     <string name="save">सहेजें</string>
+    <string name="move_item_out">आइटम बाहर निकालें</string>
+    <string name="ungroup_folder">सभी बाहर निकालें</string>
 </resources>

@@ -251,4 +251,6 @@
     <string name="move_to_folder">Переместить в папку</string>
     <string name="edit_folder">Изменить папку</string>
     <string name="save">Сохранить</string>
+    <string name="move_item_out">Вынести элемент</string>
+    <string name="ungroup_folder">Вынести все</string>
 </resources><!-- Russian -->

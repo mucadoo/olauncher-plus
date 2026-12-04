@@ -252,4 +252,6 @@
     <string name="move_to_folder">ย้ายไปที่โฟลเดอร์</string>
     <string name="edit_folder">แก้ไขโฟลเดอร์</string>
     <string name="save">บันทึก</string>
+    <string name="move_item_out">ย้ายรายการออก</string>
+    <string name="ungroup_folder">ย้ายทั้งหมดออก</string>
 </resources>

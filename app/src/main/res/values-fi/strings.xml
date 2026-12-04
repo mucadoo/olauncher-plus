@@ -252,4 +252,6 @@
     <string name="move_to_folder">Siirrä kansioon</string>
     <string name="edit_folder">Muokkaa kansiota</string>
     <string name="save">Tallenna</string>
+    <string name="move_item_out">Siirrä kohde ulos</string>
+    <string name="ungroup_folder">Siirrä kaikki ulos</string>
 </resources>

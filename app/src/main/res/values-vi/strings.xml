@@ -252,4 +252,6 @@
     <string name="move_to_folder">Chuyển vào thư mục</string>
     <string name="edit_folder">Chỉnh sửa thư mục</string>
     <string name="save">Lưu</string>
+    <string name="move_item_out">Đưa mục ra ngoài</string>
+    <string name="ungroup_folder">Đưa tất cả ra ngoài</string>
 </resources>

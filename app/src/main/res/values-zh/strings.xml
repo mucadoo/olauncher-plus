@@ -251,4 +251,6 @@
     <string name="move_to_folder">移动到文件夹</string>
     <string name="edit_folder">编辑文件夹</string>
     <string name="save">保存</string>
+    <string name="move_item_out">移出单个应用</string>
+    <string name="ungroup_folder">全部移出</string>
 </resources><!-- Chinese -->

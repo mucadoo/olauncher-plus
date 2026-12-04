@@ -252,4 +252,6 @@
     <string name="move_to_folder">Premjesti u mapu</string>
     <string name="edit_folder">Uredi mapu</string>
     <string name="save">Spremi</string>
+    <string name="move_item_out">Izvadi stavku</string>
+    <string name="ungroup_folder">Izvadi sve</string>
 </resources><!-- Croatian -->

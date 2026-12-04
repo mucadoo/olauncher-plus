@@ -251,4 +251,6 @@
     <string name="move_to_folder">Pindahkan ke folder</string>
     <string name="edit_folder">Edit folder</string>
     <string name="save">Simpan</string>
+    <string name="move_item_out">Keluarkan item</string>
+    <string name="ungroup_folder">Keluarkan semua</string>
 </resources><!-- Indonesian -->

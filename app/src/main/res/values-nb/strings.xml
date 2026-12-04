@@ -252,4 +252,6 @@
     <string name="move_to_folder">Flytt til mappe</string>
     <string name="edit_folder">Rediger mappe</string>
     <string name="save">Lagre</string>
+    <string name="move_item_out">Flytt element ut</string>
+    <string name="ungroup_folder">Flytt alle ut</string>
 </resources>

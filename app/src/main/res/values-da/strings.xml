@@ -252,4 +252,6 @@
     <string name="move_to_folder">Flyt til mappe</string>
     <string name="edit_folder">Rediger mappe</string>
     <string name="save">Gem</string>
+    <string name="move_item_out">Flyt element ud</string>
+    <string name="ungroup_folder">Flyt alle ud</string>
 </resources>

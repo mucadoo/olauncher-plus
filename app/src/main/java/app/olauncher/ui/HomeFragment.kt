@@ -802,11 +802,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 menu.add(android.view.Menu.NONE, 5, 0, R.string.edit_home_apps)
                 if (isFolder) {
                     menu.add(android.view.Menu.NONE, 2, 1, R.string.edit_folder)
+                    menu.add(android.view.Menu.NONE, 6, 2, R.string.move_item_out)
+                    menu.add(android.view.Menu.NONE, 7, 3, R.string.ungroup_folder)
                 } else {
                     menu.add(android.view.Menu.NONE, 1, 1, R.string.change_app)
                     menu.add(android.view.Menu.NONE, 2, 2, R.string.move_to_folder)
                 }
-                menu.add(android.view.Menu.NONE, 4, 3, R.string.remove)
+                menu.add(android.view.Menu.NONE, 4, 4, R.string.remove)
             }
         ) { item ->
             when (item.itemId) {
@@ -821,6 +823,8 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                     isEditMode = true
                     populateHomeScreen(true)
                 }
+                6 -> showMoveItemOutMenu(anchor, location)
+                7 -> moveAllOutOfFolder(location)
             }
         }
     }
@@ -834,11 +838,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 if (location < total) menu.add(android.view.Menu.NONE, 2, 1, R.string.move_down)
                 if (isFolder) {
                     menu.add(android.view.Menu.NONE, 4, 2, R.string.edit_folder)
+                    menu.add(android.view.Menu.NONE, 7, 3, R.string.move_item_out)
+                    menu.add(android.view.Menu.NONE, 8, 4, R.string.ungroup_folder)
                 } else {
                     menu.add(android.view.Menu.NONE, 3, 2, R.string.change_app)
                     menu.add(android.view.Menu.NONE, 4, 3, R.string.move_to_folder)
                 }
-                menu.add(android.view.Menu.NONE, 6, 4, R.string.remove)
+                menu.add(android.view.Menu.NONE, 6, 5, R.string.remove)
             }
         ) { item ->
             when (item.itemId) {
@@ -857,8 +863,74 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                     showMoveToFolderDialog(location)
                 }
                 6 -> removeHomeApp(location)
+                7 -> showMoveItemOutMenu(anchor, location)
+                8 -> moveAllOutOfFolder(location)
             }
         }
+    }
+
+    private fun showMoveItemOutMenu(anchor: View, location: Int) {
+        val folderApps = prefs.getFolderApps(location)
+        if (folderApps.isEmpty()) return
+        anchor.showPopupMenu(
+            configure = { menu ->
+                folderApps.forEachIndexed { index, app ->
+                    menu.add(android.view.Menu.NONE, index, index, app.name)
+                }
+            }
+        ) { item ->
+            val targetSlot = prefs.nextFreeHomeAppSlot()
+            val moved = folderApps.removeAt(item.itemId)
+            if (targetSlot != null) {
+                prefs.setAppName(targetSlot, moved.name)
+                prefs.setAppPackage(targetSlot, moved.appPackage)
+                prefs.setAppActivityClassName(targetSlot, moved.activityClassName)
+                prefs.setAppUser(targetSlot, moved.user)
+                prefs.setIsShortcut(targetSlot, false)
+                prefs.setShortcutId(targetSlot, "")
+                prefs.setFolderApps(targetSlot, emptyList())
+            }
+            when (folderApps.size) {
+                0 -> prefs.clearHomeApp(location)
+                1 -> {
+                    val only = folderApps.first()
+                    prefs.setFolderApps(location, emptyList())
+                    prefs.setAppName(location, only.name)
+                    prefs.setAppPackage(location, only.appPackage)
+                    prefs.setAppActivityClassName(location, only.activityClassName)
+                    prefs.setAppUser(location, only.user)
+                }
+                else -> prefs.setFolderApps(location, folderApps)
+            }
+            prefs.compactHomeApps()
+            populateHomeScreen(true)
+        }
+    }
+
+    private fun moveAllOutOfFolder(location: Int) {
+        val folderApps = prefs.getFolderApps(location)
+        if (folderApps.isEmpty()) return
+        val first = folderApps.removeAt(0)
+        prefs.setFolderApps(location, emptyList())
+        prefs.setAppName(location, first.name)
+        prefs.setAppPackage(location, first.appPackage)
+        prefs.setAppActivityClassName(location, first.activityClassName)
+        prefs.setAppUser(location, first.user)
+        prefs.setIsShortcut(location, false)
+        prefs.setShortcutId(location, "")
+
+        for (app in folderApps) {
+            val slot = prefs.nextFreeHomeAppSlot() ?: break
+            prefs.setAppName(slot, app.name)
+            prefs.setAppPackage(slot, app.appPackage)
+            prefs.setAppActivityClassName(slot, app.activityClassName)
+            prefs.setAppUser(slot, app.user)
+            prefs.setIsShortcut(slot, false)
+            prefs.setShortcutId(slot, "")
+            prefs.setFolderApps(slot, emptyList())
+        }
+        prefs.compactHomeApps()
+        populateHomeScreen(true)
     }
 
     private fun showMoveToFolderDialog(location: Int) {

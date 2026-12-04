@@ -252,4 +252,6 @@
     <string name="move_to_folder">Μετακίνηση σε φάκελο</string>
     <string name="edit_folder">Επεξεργασία φακέλου</string>
     <string name="save">Αποθήκευση</string>
+    <string name="move_item_out">Μετακίνηση στοιχείου έξω</string>
+    <string name="ungroup_folder">Μετακίνηση όλων έξω</string>
 </resources>

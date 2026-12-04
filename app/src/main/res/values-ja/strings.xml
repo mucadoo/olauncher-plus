@@ -251,4 +251,6 @@
     <string name="move_to_folder">フォルダに移動</string>
     <string name="edit_folder">フォルダを編集</string>
     <string name="save">保存</string>
+    <string name="move_item_out">項目を外に出す</string>
+    <string name="ungroup_folder">すべて外に出す</string>
 </resources> <!-- Japanese -->

@@ -245,4 +245,6 @@
     <string name="move_to_folder">העבר לתיקייה</string>
     <string name="edit_folder">ערוך תיקייה</string>
     <string name="save">שמור</string>
+    <string name="move_item_out">הוצא פריט</string>
+    <string name="ungroup_folder">הוצא הכול</string>
 </resources>

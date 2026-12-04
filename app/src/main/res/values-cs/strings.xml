@@ -252,4 +252,6 @@
     <string name="move_to_folder">Přesunout do složky</string>
     <string name="edit_folder">Upravit složku</string>
     <string name="save">Uložit</string>
+    <string name="move_item_out">Přesunout položku ven</string>
+    <string name="ungroup_folder">Přesunout vše ven</string>
 </resources>
