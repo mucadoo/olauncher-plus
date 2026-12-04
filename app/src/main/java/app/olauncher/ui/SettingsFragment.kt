@@ -3,10 +3,12 @@ package app.olauncher.ui
 import android.app.Activity
 import android.app.KeyguardManager
 import android.app.admin.DevicePolicyManager
+import android.Manifest
 import android.content.ComponentName
 import android.content.Context
 import android.content.Intent
 import android.content.res.Configuration
+import android.content.pm.PackageManager
 import android.content.res.Resources
 import android.os.Build
 import android.os.Bundle
@@ -20,6 +22,8 @@ import android.view.ViewGroup
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
+import androidx.core.content.ContextCompat
+import androidx.core.os.LocaleListCompat
 import androidx.core.os.bundleOf
 import androidx.lifecycle.ViewModelProvider
 import androidx.navigation.fragment.findNavController
@@ -51,8 +55,23 @@ import app.olauncher.helper.showStatusBar
 import app.olauncher.helper.showToast
 import app.olauncher.listener.DeviceAdmin
 import java.text.SimpleDateFormat
+import org.xmlpull.v1.XmlPullParser
 import java.util.Date
 import java.util.Locale
+
+private const val WEATHER_UNIT_ITEM = 100
+
+// Weather display formats: menu id to label. Ids match Prefs.weatherFormat, see WeatherHelper.
+private val weatherFormats = listOf(
+    1 to R.string.weather_temp,
+    2 to R.string.weather_icon_temp,
+    3 to R.string.weather_cond_temp,
+    4 to R.string.weather_temp_humidity,
+    5 to R.string.weather_minmax,
+    6 to R.string.weather_icon_minmax,
+    7 to R.string.weather_temp_minmax,
+    8 to R.string.weather_icon_temp_minmax,
+)
 
 class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListener {
 
@@ -73,6 +92,15 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 pendingAuthAction?.invoke()
             }
             pendingAuthAction = null
+        }
+
+    private var pendingWeatherFormat: Int? = null
+    private val weatherPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+            val format = pendingWeatherFormat ?: return@registerForActivityResult
+            pendingWeatherFormat = null
+            if (granted) applyWeatherFormat(format)
+            else requireContext().showToast(getString(R.string.weather_location_permission))
         }
 
     private val exportBackupLauncher =
@@ -132,6 +160,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateWallpaperText()
         populateWallpaperDim()
         populateAppThemeText()
+        populateLanguageText()
         populateOledBlack()
         populateTextColor()
         populateTextSize()
@@ -245,6 +274,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
             R.id.dailyWallpaper -> removeWallpaper()
             R.id.appThemeText -> showAppThemeMenu(view, showSystem = true)
+            R.id.languageValue -> showLanguageMenu(view)
             R.id.swipeLeftApp -> toggleSwipeLeft()
             R.id.swipeRightApp -> toggleSwipeRight()
             R.id.toggleLock -> if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
@@ -297,6 +327,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.swipeDownAction.setOnClickListener(this)
         binding.lockHiddenAppsToggle.setOnClickListener(this)
         binding.appThemeText.setOnClickListener(this)
+        binding.languageValue.setOnClickListener(this)
         binding.oledBlackToggle.setOnClickListener(this)
         binding.textColorValue.setOnClickListener(this)
         binding.textSizeValue.setOnClickListener(this)
@@ -383,6 +414,58 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 R.id.alignmentRight -> updateAppListAlignment(Gravity.END)
             }
         }
+    }
+
+    private fun showLanguageMenu(anchor: View) {
+        val tags = supportedLanguageTags()
+        anchor.showPopupMenu(
+            configure = { menu ->
+                // Item 0 is "System default"; item n + 1 is tags[n].
+                menu.add(Menu.NONE, 0, 0, getString(R.string.language_system_default))
+                tags.forEachIndexed { index, tag ->
+                    menu.add(Menu.NONE, index + 1, index + 1, languageDisplayName(tag))
+                }
+            }
+        ) { item ->
+            // Setting the application locales recreates the activity with the new language.
+            val locales = if (item.itemId == 0) LocaleListCompat.getEmptyLocaleList()
+            else LocaleListCompat.forLanguageTags(tags[item.itemId - 1])
+            AppCompatDelegate.setApplicationLocales(locales)
+        }
+    }
+
+    // Languages are read from res/xml/locales_config.xml so the picker always matches shipped translations.
+    private fun supportedLanguageTags(): List<String> {
+        val tags = mutableListOf<String>()
+        val parser = resources.getXml(R.xml.locales_config)
+        try {
+            var event = parser.eventType
+            while (event != XmlPullParser.END_DOCUMENT) {
+                if (event == XmlPullParser.START_TAG && parser.name == "locale") tags.add(parser.getAttributeValue(0))
+                event = parser.next()
+            }
+        } finally {
+            parser.close()
+        }
+        return tags.sortedBy { languageDisplayName(it).lowercase() }
+    }
+
+    private fun languageDisplayName(tag: String): String {
+        // Legacy codes used by Android resource folders: "in" = Indonesian, "iw" = Hebrew.
+        val locale = Locale.forLanguageTag(
+            when (tag) {
+                "in" -> "id"
+                "iw" -> "he"
+                else -> tag
+            }
+        )
+        return locale.getDisplayName(locale).replaceFirstChar { it.titlecase(locale) }
+    }
+
+    private fun populateLanguageText() {
+        val tag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
+        binding.languageValue.text =
+            if (tag.isEmpty()) getString(R.string.language_system_default) else languageDisplayName(tag)
     }
 
     // "System" stays hidden unless the row is long pressed
@@ -582,38 +665,52 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun showWeatherMenu(anchor: View) {
-        val options = listOf(
-            0 to R.string.off,
-            1 to R.string.weather_temp,
-            2 to R.string.weather_icon_temp,
-            3 to R.string.weather_cond_temp,
-            4 to R.string.weather_temp_humidity,
-            5 to R.string.weather_switch_unit,
-        )
         anchor.showPopupMenu(
             configure = { menu ->
-                options.forEachIndexed { index, (id, labelRes) ->
-                    menu.add(Menu.NONE, id, index, labelRes)
+                menu.add(Menu.NONE, 0, 0, getString(R.string.off))
+                weatherFormats.forEachIndexed { index, (format, labelRes) ->
+                    menu.add(Menu.NONE, format, index + 1, getString(labelRes))
                 }
+                menu.add(Menu.NONE, WEATHER_UNIT_ITEM, weatherFormats.size + 1, getString(R.string.weather_switch_unit))
             }
         ) { item ->
             when (item.itemId) {
-                0 -> prefs.showWeather = false
-                5 -> {
+                0 -> {
+                    prefs.showWeather = false
+                    populateWeather()
+                }
+                WEATHER_UNIT_ITEM -> {
                     prefs.weatherUnit = if (prefs.weatherUnit == 0) 1 else 0
                     prefs.weatherLastUpdated = 0L
                     prefs.weatherCache = ""
+                    populateWeather()
                 }
-                else -> {
-                    prefs.showWeather = true
-                    prefs.weatherFormat = item.itemId
-                    prefs.weatherLastUpdated = 0L
-                    prefs.weatherCache = ""
-                }
+                else -> selectWeatherFormat(item.itemId)
             }
-            populateWeather()
             viewModel.toggleDateTime()
         }
+    }
+
+    // Weather needs the approximate location, so ask for it the first time a weather format is picked.
+    private fun selectWeatherFormat(format: Int) {
+        val granted = ContextCompat.checkSelfPermission(
+            requireContext(), Manifest.permission.ACCESS_COARSE_LOCATION
+        ) == PackageManager.PERMISSION_GRANTED
+        if (granted) {
+            applyWeatherFormat(format)
+        } else {
+            pendingWeatherFormat = format
+            weatherPermissionLauncher.launch(Manifest.permission.ACCESS_COARSE_LOCATION)
+        }
+    }
+
+    private fun applyWeatherFormat(format: Int) {
+        prefs.showWeather = true
+        prefs.weatherFormat = format
+        prefs.weatherLastUpdated = 0L
+        prefs.weatherCache = ""
+        populateWeather()
+        viewModel.toggleDateTime()
     }
 
     private fun populateWeather() {
@@ -621,14 +718,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             binding.showWeatherToggle.text = getString(R.string.off)
             return
         }
-        val label = getString(
-            when (prefs.weatherFormat) {
-                2 -> R.string.weather_icon_temp
-                3 -> R.string.weather_cond_temp
-                4 -> R.string.weather_temp_humidity
-                else -> R.string.weather_temp
-            }
-        )
+        val label = getString(weatherFormats.firstOrNull { it.first == prefs.weatherFormat }?.second ?: R.string.weather_temp)
         val unit = if (prefs.weatherUnit == 1) "°F" else "°C"
         binding.showWeatherToggle.text = "$label ($unit)"
     }
@@ -782,7 +872,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         } else {
             val isAdmin: Boolean = deviceManager.isAdminActive(componentName)
             if (isAdmin) {
-                removeActiveAdmin("Admin permission removed.")
+                removeActiveAdmin(getString(R.string.admin_permission_removed))
                 prefs.lockModeOn = false
             } else {
                 val intent = Intent(DevicePolicyManager.ACTION_ADD_DEVICE_ADMIN)

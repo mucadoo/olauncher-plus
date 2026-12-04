@@ -13,7 +13,7 @@ A minimal, distraction-free Android launcher based on [Olauncher](https://github
 - **Configurable swipe-down gesture**: Map swipe down to Notifications, Google Search, App Drawer, or Off under **Settings → Gestures → Swipe down**.
 - **Backup & restore**: Export and import all launcher settings as JSON under **Settings → Backup settings / Restore settings**.
 - **App drawer A–Z index**: Quick-jump alphabet bar on the right edge of the app drawer (toggle under **Settings → Appearance → A–Z index**).
-- **Minimal weather**: Optional current temperature next to the date on the Home screen (off by default, toggle under **Settings → Home screen → Weather**).
+- **Weather**: Optional weather next to the date on the Home screen, off by default. Pick temperature, icon, condition, humidity, min/max, or combinations, and switch between °C and °F under **Settings → Home screen → Weather**. Uses the last known approximate location (coarse location permission) and sends only the coordinates to [Open-Meteo](https://open-meteo.com), which is free and needs no key. Weather data by Open-Meteo.com (CC BY 4.0).
 - **Hide app drawer search bar**: Toggle the app drawer search bar under **Settings → Appearance → App drawer search bar**.
 - **Home app spacing**: Choose Compact, Normal, or Relaxed vertical spacing under **Settings → Home screen → App spacing**.
 - **OLED black & custom text colors**: Pure `#000000` OLED black mode and custom text accent colors (Default, Green, Amber, Blue, Rose) under **Settings → Appearance**.

@@ -7,6 +7,9 @@ import android.content.pm.LauncherApps
 import android.content.res.Configuration
 import android.os.BatteryManager
 import android.os.Build
+import android.text.SpannableStringBuilder
+import android.text.Spanned
+import android.text.style.ImageSpan
 import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
@@ -45,13 +48,17 @@ import app.olauncher.helper.openGoogleSearch
 import app.olauncher.helper.setPlainWallpaperByTheme
 import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.showToast
+import app.olauncher.helper.WeatherData
 import app.olauncher.helper.WeatherHelper
 import kotlinx.coroutines.launch
+import kotlin.math.roundToInt
 import app.olauncher.listener.OnSwipeTouchListener
 import app.olauncher.listener.ViewSwipeTouchListener
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+
+private const val OBJECT_REPLACEMENT_CHAR = '\uFFFC'
 
 class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListener {
 
@@ -332,25 +339,38 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             if (battery > 0)
                 dateText = getString(R.string.day_battery, dateText, battery)
         }
+        val dateLine = SpannableStringBuilder(dateText.replace(".,", ","))
         if (prefs.showWeather) {
-            if (prefs.weatherCache.isNotEmpty())
-                dateText = "$dateText · ${prefs.weatherCache}"
+            WeatherData.decode(prefs.weatherCache)?.let { appendWeather(dateLine, it) }
             val thirtyMinutes = 30 * 60 * 1000L
             if (System.currentTimeMillis() - prefs.weatherLastUpdated > thirtyMinutes) {
                 viewLifecycleOwner.lifecycleScope.launch {
-                    val temp = WeatherHelper.fetchWeather(
-                        format = prefs.weatherFormat,
-                        useFahrenheit = prefs.weatherUnit == 1
-                    )
-                    if (!temp.isNullOrEmpty() && isAdded) {
-                        prefs.weatherCache = temp
+                    val weather = WeatherHelper.fetchWeather(requireContext(), useFahrenheit = prefs.weatherUnit == 1)
+                    if (weather != null && isAdded) {
+                        prefs.weatherCache = weather.encode()
                         prefs.weatherLastUpdated = System.currentTimeMillis()
                         populateDateTime()
                     }
                 }
             }
         }
-        binding.date.text = dateText.replace(".,", ",")
+        binding.date.text = dateLine
+    }
+
+    private fun appendWeather(line: SpannableStringBuilder, weather: WeatherData) {
+        val context = requireContext()
+        line.append(" · ")
+        if (WeatherHelper.showsIcon(prefs.weatherFormat)) {
+            WeatherHelper.icon(context, weather)?.let { icon ->
+                val size = (binding.date.textSize * 0.9f).roundToInt()
+                icon.setBounds(0, 0, size, size)
+                val start = line.length
+                line.append(OBJECT_REPLACEMENT_CHAR)
+                line.setSpan(ImageSpan(icon), start, line.length, Spanned.SPAN_EXCLUSIVE_EXCLUSIVE)
+                line.append(" ")
+            }
+        }
+        line.append(WeatherHelper.label(context, weather, prefs.weatherFormat))
     }
 
     @RequiresApi(Build.VERSION_CODES.Q)
