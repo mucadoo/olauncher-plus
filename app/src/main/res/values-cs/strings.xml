@@ -238,4 +238,5 @@
     <string name="update_now">Aktualizovat</string>
     <string name="downloading_update">Stahuji aktualizaci…</string>
     <string name="update_failed">Aktualizace se nezdařila</string>
+    <string name="auto_open_single_result">Automaticky otevřít jediný výsledek</string>
 </resources>

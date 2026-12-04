@@ -238,4 +238,5 @@
     <string name="update_now">Cập nhật</string>
     <string name="downloading_update">Đang tải bản cập nhật…</string>
     <string name="update_failed">Cập nhật thất bại</string>
+    <string name="auto_open_single_result">Tự động mở khi có một kết quả</string>
 </resources>

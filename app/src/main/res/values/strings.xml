@@ -267,4 +267,5 @@
     <string name="update_now">Update</string>
     <string name="downloading_update">Downloading update…</string>
     <string name="update_failed">Update failed</string>
+    <string name="auto_open_single_result">Auto-open single result</string>
 </resources>

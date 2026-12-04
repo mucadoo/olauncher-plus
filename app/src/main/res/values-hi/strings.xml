@@ -238,4 +238,5 @@
     <string name="update_now">अपडेट करें</string>
     <string name="downloading_update">अपडेट डाउनलोड हो रहा है…</string>
     <string name="update_failed">अपडेट विफल रहा</string>
+    <string name="auto_open_single_result">एकमात्र परिणाम स्वतः खोलें</string>
 </resources>

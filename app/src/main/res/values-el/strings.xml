@@ -238,4 +238,5 @@
     <string name="update_now">Ενημέρωση</string>
     <string name="downloading_update">Λήψη ενημέρωσης…</string>
     <string name="update_failed">Η ενημέρωση απέτυχε</string>
+    <string name="auto_open_single_result">Αυτόματο άνοιγμα μοναδικού αποτελέσματος</string>
 </resources>

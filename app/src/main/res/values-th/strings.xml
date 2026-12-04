@@ -238,4 +238,5 @@
     <string name="update_now">อัปเดต</string>
     <string name="downloading_update">กำลังดาวน์โหลดการอัปเดต…</string>
     <string name="update_failed">การอัปเดตล้มเหลว</string>
+    <string name="auto_open_single_result">เปิดอัตโนมัติเมื่อมีผลลัพธ์เดียว</string>
 </resources>

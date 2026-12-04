@@ -237,4 +237,5 @@
     <string name="update_now">Обновить</string>
     <string name="downloading_update">Загрузка обновления…</string>
     <string name="update_failed">Ошибка обновления</string>
+    <string name="auto_open_single_result">Автооткрытие единственного результата</string>
 </resources><!-- Russian -->

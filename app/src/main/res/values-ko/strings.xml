@@ -231,4 +231,5 @@
     <string name="update_now">업데이트</string>
     <string name="downloading_update">업데이트 다운로드 중…</string>
     <string name="update_failed">업데이트 실패</string>
+    <string name="auto_open_single_result">검색 결과가 하나면 자동 실행</string>
 </resources>

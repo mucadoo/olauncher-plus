@@ -238,4 +238,5 @@
     <string name="update_now">Actualizează</string>
     <string name="downloading_update">Se descarcă actualizarea…</string>
     <string name="update_failed">Actualizarea a eșuat</string>
+    <string name="auto_open_single_result">Deschide automat rezultatul unic</string>
 </resources>

@@ -237,4 +237,5 @@
     <string name="update_now">Оновити</string>
     <string name="downloading_update">Завантаження оновлення…</string>
     <string name="update_failed">Помилка оновлення</string>
+    <string name="auto_open_single_result">Автовідкриття єдиного результату</string>
 </resources><!-- Ukrainian -->

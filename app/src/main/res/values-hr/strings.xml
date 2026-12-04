@@ -238,4 +238,5 @@
     <string name="update_now">Ažuriraj</string>
     <string name="downloading_update">Preuzimanje ažuriranja…</string>
     <string name="update_failed">Ažuriranje nije uspjelo</string>
+    <string name="auto_open_single_result">Automatski otvori jedini rezultat</string>
 </resources><!-- Croatian -->

@@ -232,4 +232,5 @@
     <string name="update_now">更新</string>
     <string name="downloading_update">正在下載更新…</string>
     <string name="update_failed">更新失敗</string>
+    <string name="auto_open_single_result">單一搜尋結果自動開啟</string>
 </resources><!-- Chinese (Taiwan) -->

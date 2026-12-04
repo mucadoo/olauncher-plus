@@ -236,4 +236,5 @@
     <string name="update_now">Actualizar</string>
     <string name="downloading_update">Descargando actualización…</string>
     <string name="update_failed">Error al actualizar</string>
+    <string name="auto_open_single_result">Abrir automáticamente si hay un resultado</string>
 </resources><!-- Spanish -->

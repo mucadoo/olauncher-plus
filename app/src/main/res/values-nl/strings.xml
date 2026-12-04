@@ -239,4 +239,5 @@
     <string name="update_now">Updaten</string>
     <string name="downloading_update">Update downloaden…</string>
     <string name="update_failed">Update mislukt</string>
+    <string name="auto_open_single_result">Enkel resultaat automatisch openen</string>
 </resources><!-- Dutch -->
