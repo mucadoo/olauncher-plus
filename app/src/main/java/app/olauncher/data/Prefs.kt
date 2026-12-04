@@ -211,7 +211,7 @@ class Prefs(context: Context) {
         set(value) = prefs.edit { putBoolean(SHOW_GOOGLE_SEARCH, value).apply() }
 
     var showBattery: Boolean
-        get() = prefs.getBoolean(SHOW_BATTERY, true)
+        get() = prefs.getBoolean(SHOW_BATTERY, false)
         set(value) = prefs.edit { putBoolean(SHOW_BATTERY, value).apply() }
 
     var dateFormat: String
