@@ -29,6 +29,9 @@ class Prefs(context: Context) {
     private val SHOW_GOOGLE_SEARCH = "SHOW_GOOGLE_SEARCH"
     private val SHOW_BATTERY = "SHOW_BATTERY"
     private val DATE_FORMAT = "DATE_FORMAT"
+    private val SHOW_WEATHER = "SHOW_WEATHER"
+    private val WEATHER_CACHE = "WEATHER_CACHE"
+    private val WEATHER_LAST_UPDATED = "WEATHER_LAST_UPDATED"
     private val DATE_TIME_VISIBILITY = "DATE_TIME_VISIBILITY"
     private val SWIPE_LEFT_ENABLED = "SWIPE_LEFT_ENABLED"
     private val SWIPE_RIGHT_ENABLED = "SWIPE_RIGHT_ENABLED"
@@ -199,6 +202,18 @@ class Prefs(context: Context) {
     var dateFormat: String
         get() = prefs.getString(DATE_FORMAT, "EEE, d MMM").toString()
         set(value) = prefs.edit { putString(DATE_FORMAT, value).apply() }
+
+    var showWeather: Boolean
+        get() = prefs.getBoolean(SHOW_WEATHER, false)
+        set(value) = prefs.edit { putBoolean(SHOW_WEATHER, value).apply() }
+
+    var weatherCache: String
+        get() = prefs.getString(WEATHER_CACHE, "").toString()
+        set(value) = prefs.edit { putString(WEATHER_CACHE, value).apply() }
+
+    var weatherLastUpdated: Long
+        get() = prefs.getLong(WEATHER_LAST_UPDATED, 0L)
+        set(value) = prefs.edit { putLong(WEATHER_LAST_UPDATED, value).apply() }
 
     var dateTimeVisibility: Int
         get() = prefs.getInt(DATE_TIME_VISIBILITY, Constants.DateTime.ON)

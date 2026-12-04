@@ -23,6 +23,7 @@ import androidx.core.view.isVisible
 import androidx.core.view.setPadding
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import app.olauncher.MainViewModel
 import app.olauncher.R
@@ -44,6 +45,8 @@ import app.olauncher.helper.openGoogleSearch
 import app.olauncher.helper.setPlainWallpaperByTheme
 import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.showToast
+import app.olauncher.helper.WeatherHelper
+import kotlinx.coroutines.launch
 import app.olauncher.listener.OnSwipeTouchListener
 import app.olauncher.listener.ViewSwipeTouchListener
 import java.text.SimpleDateFormat
@@ -294,6 +297,21 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 .getIntProperty(BatteryManager.BATTERY_PROPERTY_CAPACITY)
             if (battery > 0)
                 dateText = getString(R.string.day_battery, dateText, battery)
+        }
+        if (prefs.showWeather) {
+            if (prefs.weatherCache.isNotEmpty())
+                dateText = "$dateText · ${prefs.weatherCache}"
+            val thirtyMinutes = 30 * 60 * 1000L
+            if (System.currentTimeMillis() - prefs.weatherLastUpdated > thirtyMinutes) {
+                viewLifecycleOwner.lifecycleScope.launch {
+                    val temp = WeatherHelper.fetchWeather()
+                    if (!temp.isNullOrEmpty() && isAdded) {
+                        prefs.weatherCache = temp
+                        prefs.weatherLastUpdated = System.currentTimeMillis()
+                        populateDateTime()
+                    }
+                }
+            }
         }
         binding.date.text = dateText.replace(".,", ",")
     }

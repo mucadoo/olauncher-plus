@@ -128,6 +128,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateAlphabetIndex()
         populateGoogleSearch()
         populateBattery()
+        populateWeather()
         populateDateFormat()
         populateStatusBar()
         populateDateTime()
@@ -162,6 +163,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.alphabetIndexToggle -> toggleAlphabetIndex()
             R.id.googleSearchToggle -> toggleGoogleSearch()
             R.id.showBatteryToggle -> toggleBattery()
+            R.id.showWeatherToggle -> toggleWeather()
             R.id.dateFormatValue -> showDateFormatMenu(view)
             R.id.statusBar -> toggleStatusBar()
             R.id.dateTime -> showDateTimeMenu(view)
@@ -241,6 +243,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.alphabetIndexToggle.setOnClickListener(this)
         binding.googleSearchToggle.setOnClickListener(this)
         binding.showBatteryToggle.setOnClickListener(this)
+        binding.showWeatherToggle.setOnClickListener(this)
         binding.dateFormatValue.setOnClickListener(this)
         binding.statusBar.setOnClickListener(this)
         binding.dateTime.setOnClickListener(this)
@@ -442,6 +445,16 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateBattery() {
         binding.showBatteryToggle.text = getString(if (prefs.showBattery) R.string.on else R.string.off)
+    }
+
+    private fun toggleWeather() {
+        prefs.showWeather = !prefs.showWeather
+        populateWeather()
+        viewModel.toggleDateTime()
+    }
+
+    private fun populateWeather() {
+        binding.showWeatherToggle.text = getString(if (prefs.showWeather) R.string.on else R.string.off)
     }
 
     private fun showDateFormatMenu(anchor: View) {
