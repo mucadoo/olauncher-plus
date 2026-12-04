@@ -31,6 +31,7 @@ class AppDrawerAdapter(
     private val appLabelGravity: Int,
     private val showNotificationDots: Boolean = false,
     private val showAppIcons: Boolean = false,
+    private val appUsageMap: Map<String, String> = emptyMap(),
     private val appClickListener: (AppModel) -> Unit,
     private val appInfoListener: (AppModel) -> Unit,
     private val appDeleteListener: (AppModel) -> Unit,
@@ -117,6 +118,7 @@ class AppDrawerAdapter(
                     appLabelGravity,
                     showNotificationDots,
                     showAppIcons,
+                    appUsageMap,
                     myUserHandle,
                     appModel,
                     appClickListener,
@@ -229,6 +231,7 @@ class AppDrawerAdapter(
             appLabelGravity: Int,
             showNotificationDots: Boolean,
             showAppIcons: Boolean,
+            appUsageMap: Map<String, String>,
             myUserHandle: UserHandle,
             appModel: AppModel,
             clickListener: (AppModel) -> Unit,
@@ -247,6 +250,8 @@ class AppDrawerAdapter(
                 if (appModel.isNew) append(" ✦")
                 if (showNotificationDots && AppNotificationListener.hasNotification(appModel.appPackage))
                     append(" •")
+                val usage = appUsageMap[appModel.appPackage]
+                if (!usage.isNullOrEmpty()) append("  ($usage)")
             }
             appTitle.gravity = appLabelGravity
             if (showAppIcons && appModel.appPackage.isNotEmpty()) {

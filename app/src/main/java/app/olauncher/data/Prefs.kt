@@ -56,6 +56,7 @@ class Prefs(context: Context) {
     private val SHOW_NOTIFICATION_DOTS = "SHOW_NOTIFICATION_DOTS"
     private val WALLPAPER_DIM = "WALLPAPER_DIM"
     private val SHOW_APP_ICONS = "SHOW_APP_ICONS"
+    private val SHOW_APP_USAGE_IN_DRAWER = "SHOW_APP_USAGE_IN_DRAWER"
     private val PRO_MESSAGE_SHOWN = "PRO_MESSAGE_SHOWN"
     private val HIDE_SET_DEFAULT_LAUNCHER = "HIDE_SET_DEFAULT_LAUNCHER"
     private val SCREEN_TIME_LAST_UPDATED = "SCREEN_TIME_LAST_UPDATED"
@@ -290,6 +291,10 @@ class Prefs(context: Context) {
     var showAppIcons: Boolean
         get() = prefs.getBoolean(SHOW_APP_ICONS, false)
         set(value) = prefs.edit { putBoolean(SHOW_APP_ICONS, value).apply() }
+
+    var showAppUsageInDrawer: Boolean
+        get() = prefs.getBoolean(SHOW_APP_USAGE_IN_DRAWER, false)
+        set(value) = prefs.edit { putBoolean(SHOW_APP_USAGE_IN_DRAWER, value).apply() }
 
     var proMessageShown: Boolean
         get() = prefs.getBoolean(PRO_MESSAGE_SHOWN, false)

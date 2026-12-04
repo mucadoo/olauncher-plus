@@ -147,12 +147,38 @@ class AppDrawerFragment : BaseFragment() {
         return result
     }
 
+    private fun getTodaysUsageByPackage(): Map<String, String> {
+        return try {
+            val usm = requireContext().getSystemService(Context.USAGE_STATS_SERVICE) as android.app.usage.UsageStatsManager
+            val cal = java.util.Calendar.getInstance().apply {
+                set(java.util.Calendar.HOUR_OF_DAY, 0)
+                set(java.util.Calendar.MINUTE, 0)
+                set(java.util.Calendar.SECOND, 0)
+                set(java.util.Calendar.MILLISECOND, 0)
+            }
+            val stats = usm.queryAndAggregateUsageStats(cal.timeInMillis, System.currentTimeMillis())
+            val result = mutableMapOf<String, String>()
+            for ((pkg, usage) in stats) {
+                val mins = usage.totalTimeInForeground / 60000L
+                if (mins >= 1) {
+                    val h = mins / 60
+                    val m = mins % 60
+                    result[pkg] = if (h > 0) "${h}h ${m}m" else "${m}m"
+                }
+            }
+            result
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
     private fun initAdapter() {
         adapter = AppDrawerAdapter(
             flag,
             prefs.appLabelAlignment,
             prefs.showNotificationDots,
             prefs.showAppIcons,
+            if (prefs.showAppUsageInDrawer) getTodaysUsageByPackage() else emptyMap(),
             appClickListener = { appModel ->
                 viewModel.selectedApp(appModel, flag)
                 if (flag == Constants.FLAG_LAUNCH_APP || flag == Constants.FLAG_HIDDEN_APPS)
