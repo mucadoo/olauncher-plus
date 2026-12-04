@@ -144,6 +144,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateAppDrawerSearch()
         populateNotificationDots()
         populateAppIcons()
+        populateMonochromeIcons()
         populateAppUsageDrawer()
         populateGoogleSearch()
         populateBattery()
@@ -187,6 +188,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.appDrawerSearchToggle -> toggleAppDrawerSearch()
             R.id.notificationDotsToggle -> toggleNotificationDots()
             R.id.showAppIconsToggle -> toggleAppIcons()
+            R.id.monochromeIconsToggle -> toggleMonochromeIcons()
             R.id.appUsageDrawerToggle -> toggleAppUsageDrawer()
             R.id.googleSearchToggle -> toggleGoogleSearch()
             R.id.showBatteryToggle -> toggleBattery()
@@ -277,6 +279,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.appDrawerSearchToggle.setOnClickListener(this)
         binding.notificationDotsToggle.setOnClickListener(this)
         binding.showAppIconsToggle.setOnClickListener(this)
+        binding.monochromeIconsToggle.setOnClickListener(this)
         binding.appUsageDrawerToggle.setOnClickListener(this)
         binding.googleSearchToggle.setOnClickListener(this)
         binding.showBatteryToggle.setOnClickListener(this)
@@ -508,6 +511,15 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateAppIcons() {
         binding.showAppIconsToggle.text = getString(if (prefs.showAppIcons) R.string.on else R.string.off)
+    }
+
+    private fun toggleMonochromeIcons() {
+        prefs.monochromeIcons = !prefs.monochromeIcons
+        populateMonochromeIcons()
+    }
+
+    private fun populateMonochromeIcons() {
+        binding.monochromeIconsToggle.text = getString(if (prefs.monochromeIcons) R.string.on else R.string.off)
     }
 
     private fun toggleAppUsageDrawer() {

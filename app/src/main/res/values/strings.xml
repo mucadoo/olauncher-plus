@@ -105,6 +105,7 @@
     <string name="clock_system">System</string>
     <string name="clock_12h">12-hour</string>
     <string name="clock_24h">24-hour</string>
+    <string name="monochrome_icons">Monochrome icons</string>
     <string name="swipe_left_app">Swipe left app</string>
     <string name="swipe_right_app">Swipe right app</string>
     <string name="_0">0</string>

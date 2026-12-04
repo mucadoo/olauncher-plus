@@ -178,6 +178,7 @@ class AppDrawerFragment : BaseFragment() {
             prefs.appLabelAlignment,
             prefs.showNotificationDots,
             prefs.showAppIcons,
+            prefs.monochromeIcons,
             if (prefs.showAppUsageInDrawer) getTodaysUsageByPackage() else emptyMap(),
             appClickListener = { appModel ->
                 viewModel.selectedApp(appModel, flag)

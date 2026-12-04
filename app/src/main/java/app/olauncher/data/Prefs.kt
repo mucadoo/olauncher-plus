@@ -58,6 +58,7 @@ class Prefs(context: Context) {
     private val SHOW_APP_ICONS = "SHOW_APP_ICONS"
     private val SHOW_APP_USAGE_IN_DRAWER = "SHOW_APP_USAGE_IN_DRAWER"
     private val CLOCK_FORMAT = "CLOCK_FORMAT"
+    private val MONOCHROME_ICONS = "MONOCHROME_ICONS"
     private val PRO_MESSAGE_SHOWN = "PRO_MESSAGE_SHOWN"
     private val HIDE_SET_DEFAULT_LAUNCHER = "HIDE_SET_DEFAULT_LAUNCHER"
     private val SCREEN_TIME_LAST_UPDATED = "SCREEN_TIME_LAST_UPDATED"
@@ -300,6 +301,10 @@ class Prefs(context: Context) {
     var clockFormat: Int
         get() = prefs.getInt(CLOCK_FORMAT, 0)
         set(value) = prefs.edit { putInt(CLOCK_FORMAT, value).apply() }
+
+    var monochromeIcons: Boolean
+        get() = prefs.getBoolean(MONOCHROME_ICONS, true)
+        set(value) = prefs.edit { putBoolean(MONOCHROME_ICONS, value).apply() }
 
     var proMessageShown: Boolean
         get() = prefs.getBoolean(PRO_MESSAGE_SHOWN, false)

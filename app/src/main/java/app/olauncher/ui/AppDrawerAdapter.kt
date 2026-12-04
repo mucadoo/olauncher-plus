@@ -31,6 +31,7 @@ class AppDrawerAdapter(
     private val appLabelGravity: Int,
     private val showNotificationDots: Boolean = false,
     private val showAppIcons: Boolean = false,
+    private val monochromeIcons: Boolean = true,
     private val appUsageMap: Map<String, String> = emptyMap(),
     private val appClickListener: (AppModel) -> Unit,
     private val appInfoListener: (AppModel) -> Unit,
@@ -118,6 +119,7 @@ class AppDrawerAdapter(
                     appLabelGravity,
                     showNotificationDots,
                     showAppIcons,
+                    monochromeIcons,
                     appUsageMap,
                     myUserHandle,
                     appModel,
@@ -231,6 +233,7 @@ class AppDrawerAdapter(
             appLabelGravity: Int,
             showNotificationDots: Boolean,
             showAppIcons: Boolean,
+            monochromeIcons: Boolean,
             appUsageMap: Map<String, String>,
             myUserHandle: UserHandle,
             appModel: AppModel,
@@ -256,9 +259,15 @@ class AppDrawerAdapter(
             appTitle.gravity = appLabelGravity
             if (showAppIcons && appModel.appPackage.isNotEmpty()) {
                 try {
-                    val icon = root.context.packageManager.getApplicationIcon(appModel.appPackage)
+                    val icon = root.context.packageManager.getApplicationIcon(appModel.appPackage).mutate()
                     val size = (24 * root.resources.displayMetrics.density).toInt()
                     icon.setBounds(0, 0, size, size)
+                    if (monochromeIcons) {
+                        val cm = android.graphics.ColorMatrix().apply { setSaturation(0f) }
+                        icon.colorFilter = android.graphics.ColorMatrixColorFilter(cm)
+                    } else {
+                        icon.colorFilter = null
+                    }
                     appTitle.compoundDrawablePadding = (12 * root.resources.displayMetrics.density).toInt()
                     appTitle.setCompoundDrawablesRelative(icon, null, null, null)
                 } catch (_: Exception) {
