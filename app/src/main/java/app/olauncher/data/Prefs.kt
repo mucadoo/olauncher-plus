@@ -67,6 +67,7 @@ class Prefs(context: Context) {
     private val AUTO_UPDATE = "AUTO_UPDATE"
     private val LAST_UPDATE_CHECK = "LAST_UPDATE_CHECK"
     private val AUTO_OPEN_SINGLE_RESULT = "AUTO_OPEN_SINGLE_RESULT"
+    private val SHOW_SCREEN_TIME = "SHOW_SCREEN_TIME"
     private val HIDE_SET_DEFAULT_LAUNCHER = "HIDE_SET_DEFAULT_LAUNCHER"
     private val SCREEN_TIME_LAST_UPDATED = "SCREEN_TIME_LAST_UPDATED"
     private val LAUNCHER_RESTART_TIMESTAMP = "LAUNCHER_RECREATE_TIMESTAMP"
@@ -347,6 +348,10 @@ class Prefs(context: Context) {
     var autoOpenSingleResult: Boolean
         get() = prefs.getBoolean(AUTO_OPEN_SINGLE_RESULT, true)
         set(value) = prefs.edit { putBoolean(AUTO_OPEN_SINGLE_RESULT, value).apply() }
+
+    var showScreenTime: Boolean
+        get() = prefs.getBoolean(SHOW_SCREEN_TIME, true)
+        set(value) = prefs.edit { putBoolean(SHOW_SCREEN_TIME, value).apply() }
 
     var hideSetDefaultLauncher: Boolean
         get() = prefs.getBoolean(HIDE_SET_DEFAULT_LAUNCHER, false)

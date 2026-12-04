@@ -216,7 +216,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.restoreSettings -> importBackupLauncher.launch(arrayOf("application/json", "*/*"))
             R.id.checkUpdates -> checkForUpdates()
             R.id.autoUpdateToggle -> toggleAutoUpdate()
-            R.id.screenTimeOnOff -> viewModel.showDialog.postValue(Constants.Dialog.DIGITAL_WELLBEING)
+            R.id.screenTimeOnOff -> toggleScreenTime()
             R.id.appInfo -> openAppInfo(requireContext(), Process.myUserHandle(), BuildConfig.APPLICATION_ID)
             R.id.setLauncher -> viewModel.resetLauncherLiveData.call()
             R.id.toggleLock -> toggleLockMode()
@@ -1193,10 +1193,23 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         )
     }
 
+    private fun toggleScreenTime() {
+        if (requireContext().appUsagePermissionGranted()) {
+            prefs.showScreenTime = !prefs.showScreenTime
+            populateScreenTimeOnOff()
+            viewModel.toggleDateTime()
+        } else {
+            prefs.showScreenTime = true
+            viewModel.showDialog.postValue(Constants.Dialog.DIGITAL_WELLBEING)
+        }
+    }
+
     private fun populateScreenTimeOnOff() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            if (requireContext().appUsagePermissionGranted()) binding.screenTimeOnOff.text = getString(R.string.on)
-            else binding.screenTimeOnOff.text = getString(R.string.off)
+            if (prefs.showScreenTime && requireContext().appUsagePermissionGranted())
+                binding.screenTimeOnOff.text = getString(R.string.on)
+            else
+                binding.screenTimeOnOff.text = getString(R.string.off)
         } else binding.screenTimeLayout.visibility = View.GONE
     }
 
