@@ -251,4 +251,5 @@
     <string name="save">حفظ</string>
     <string name="move_item_out">إخراج عنصر</string>
     <string name="ungroup_folder">إخراج الكل</string>
+    <string name="search_apps">البحث عن التطبيقات</string>
 </resources>

@@ -253,4 +253,5 @@
     <string name="save">保存</string>
     <string name="move_item_out">項目を外に出す</string>
     <string name="ungroup_folder">すべて外に出す</string>
+    <string name="search_apps">アプリを検索</string>
 </resources> <!-- Japanese -->

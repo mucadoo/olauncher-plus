@@ -254,4 +254,5 @@
     <string name="save">Tallenna</string>
     <string name="move_item_out">Siirrä kohde ulos</string>
     <string name="ungroup_folder">Siirrä kaikki ulos</string>
+    <string name="search_apps">Hae sovelluksia</string>
 </resources>

@@ -254,4 +254,5 @@
     <string name="save">Gem</string>
     <string name="move_item_out">Flyt element ud</string>
     <string name="ungroup_folder">Flyt alle ud</string>
+    <string name="search_apps">Søg efter apps</string>
 </resources>

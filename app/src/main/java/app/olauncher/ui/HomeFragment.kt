@@ -995,29 +995,84 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         preselected: List<Prefs.HomeFolderApp>,
     ) {
         val allApps = (viewModel.appList.value ?: emptyList())
-            .filterIsInstance<app.olauncher.data.AppModel.App>()
+            .filterIsInstance<AppModel.App>()
             .sortedBy { it.appLabel.lowercase() }
         if (allApps.isEmpty()) {
             viewModel.getAppList(true)
             return
         }
-        val preKeys = preselected.map { "${it.appPackage}|${it.user}" }.toSet()
-        val labels = allApps.map { it.appLabel }.toTypedArray()
-        val checked = BooleanArray(allApps.size) { idx ->
-            val app = allApps[idx]
-            "${app.appPackage}|${app.user}" in preKeys
+
+        val selectedKeys = preselected.map { "${it.appPackage}|${it.user}" }.toMutableSet()
+        val density = resources.displayMetrics.density
+        val pad = (16 * density).toInt()
+
+        val search = android.widget.EditText(requireContext()).apply {
+            hint = getString(R.string.search_apps)
+            setSingleLine()
+            setPadding(pad, pad / 2, pad, pad / 2)
+        }
+        val listView = android.widget.ListView(requireContext()).apply {
+            choiceMode = android.widget.AbsListView.CHOICE_MODE_MULTIPLE
+        }
+
+        fun visibleApps(query: String): List<AppModel.App> {
+            val q = query.trim().lowercase()
+            return if (q.isEmpty()) allApps
+            else allApps.filter { it.appLabel.lowercase().contains(q) }
+        }
+
+        fun bindList(query: String) {
+            val visible = visibleApps(query)
+            val labels = visible.map { it.appLabel }.toTypedArray()
+            listView.adapter = android.widget.ArrayAdapter(
+                requireContext(),
+                android.R.layout.simple_list_item_multiple_choice,
+                labels
+            )
+            visible.forEachIndexed { index, app ->
+                listView.setItemChecked(index, "${app.appPackage}|${app.user}" in selectedKeys)
+            }
+            listView.setOnItemClickListener { _, _, position, _ ->
+                val app = visible[position]
+                val key = "${app.appPackage}|${app.user}"
+                if (listView.isItemChecked(position)) selectedKeys.add(key) else selectedKeys.remove(key)
+            }
+        }
+
+        bindList("")
+        search.addTextChangedListener(object : android.text.TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: android.text.Editable?) {
+                bindList(s?.toString().orEmpty())
+            }
+        })
+
+        val container = android.widget.LinearLayout(requireContext()).apply {
+            orientation = android.widget.LinearLayout.VERTICAL
+            addView(
+                search,
+                android.widget.LinearLayout.LayoutParams(
+                    android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                    android.widget.LinearLayout.LayoutParams.WRAP_CONTENT
+                )
+            )
+            addView(
+                listView,
+                android.widget.LinearLayout.LayoutParams(
+                    android.widget.LinearLayout.LayoutParams.MATCH_PARENT,
+                    (360 * density).toInt()
+                )
+            )
         }
 
         androidx.appcompat.app.AlertDialog.Builder(requireContext())
             .setTitle(folderName)
-            .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
-                checked[which] = isChecked
-            }
+            .setView(container)
             .setPositiveButton(R.string.save) { _, _ ->
-                val selected = allApps.indices
-                    .filter { checked[it] }
-                    .map { idx ->
-                        val app = allApps[idx]
+                val selected = allApps
+                    .filter { "${it.appPackage}|${it.user}" in selectedKeys }
+                    .map { app ->
                         Prefs.HomeFolderApp(
                             name = app.appLabel,
                             appPackage = app.appPackage,

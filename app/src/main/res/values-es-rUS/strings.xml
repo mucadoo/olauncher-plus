@@ -252,4 +252,5 @@
     <string name="save">Guardar</string>
     <string name="move_item_out">Sacar elemento</string>
     <string name="ungroup_folder">Sacar todos</string>
+    <string name="search_apps">Buscar apps</string>
 </resources><!-- Spanish -->

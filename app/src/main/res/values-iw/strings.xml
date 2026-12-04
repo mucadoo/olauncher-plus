@@ -247,4 +247,5 @@
     <string name="save">שמור</string>
     <string name="move_item_out">הוצא פריט</string>
     <string name="ungroup_folder">הוצא הכול</string>
+    <string name="search_apps">חיפוש אפליקציות</string>
 </resources>

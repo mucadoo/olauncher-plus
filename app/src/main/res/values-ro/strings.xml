@@ -254,4 +254,5 @@
     <string name="save">Salvează</string>
     <string name="move_item_out">Scoate element</string>
     <string name="ungroup_folder">Scoate toate</string>
+    <string name="search_apps">Caută aplicații</string>
 </resources>

@@ -254,4 +254,5 @@
     <string name="save">บันทึก</string>
     <string name="move_item_out">ย้ายรายการออก</string>
     <string name="ungroup_folder">ย้ายทั้งหมดออก</string>
+    <string name="search_apps">ค้นหาแอป</string>
 </resources>

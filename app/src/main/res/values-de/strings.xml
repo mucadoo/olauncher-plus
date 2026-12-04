@@ -253,4 +253,5 @@
     <string name="save">Speichern</string>
     <string name="move_item_out">Element herausnehmen</string>
     <string name="ungroup_folder">Alle herausnehmen</string>
+    <string name="search_apps">Apps suchen</string>
 </resources>

@@ -254,4 +254,5 @@
     <string name="save">Uložit</string>
     <string name="move_item_out">Přesunout položku ven</string>
     <string name="ungroup_folder">Přesunout vše ven</string>
+    <string name="search_apps">Hledat aplikace</string>
 </resources>

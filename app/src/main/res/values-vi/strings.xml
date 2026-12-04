@@ -254,4 +254,5 @@
     <string name="save">Lưu</string>
     <string name="move_item_out">Đưa mục ra ngoài</string>
     <string name="ungroup_folder">Đưa tất cả ra ngoài</string>
+    <string name="search_apps">Tìm ứng dụng</string>
 </resources>

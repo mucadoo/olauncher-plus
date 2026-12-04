@@ -254,4 +254,5 @@
     <string name="save">सहेजें</string>
     <string name="move_item_out">आइटम बाहर निकालें</string>
     <string name="ungroup_folder">सभी बाहर निकालें</string>
+    <string name="search_apps">ऐप्स खोजें</string>
 </resources>

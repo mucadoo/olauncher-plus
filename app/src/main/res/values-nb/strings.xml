@@ -254,4 +254,5 @@
     <string name="save">Lagre</string>
     <string name="move_item_out">Flytt element ut</string>
     <string name="ungroup_folder">Flytt alle ut</string>
+    <string name="search_apps">Søk etter apper</string>
 </resources>

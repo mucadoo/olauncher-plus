@@ -254,4 +254,5 @@
     <string name="save">Kaydet</string>
     <string name="move_item_out">Öğeyi dışarı çıkar</string>
     <string name="ungroup_folder">Tümünü dışarı çıkar</string>
+    <string name="search_apps">Uygulama ara</string>
 </resources><!-- Turkish -->
