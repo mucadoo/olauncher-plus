@@ -42,6 +42,7 @@ import app.olauncher.helper.openCameraApp
 import app.olauncher.helper.openDialerApp
 import app.olauncher.helper.openGoogleSearch
 import app.olauncher.helper.setPlainWallpaperByTheme
+import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.showToast
 import app.olauncher.listener.OnSwipeTouchListener
 import app.olauncher.listener.ViewSwipeTouchListener
@@ -143,14 +144,14 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
     override fun onLongClick(view: View): Boolean {
         when (view.id) {
-            R.id.homeApp1 -> showAppList(Constants.FLAG_SET_HOME_APP_1, prefs.appName1.isNotEmpty(), true)
-            R.id.homeApp2 -> showAppList(Constants.FLAG_SET_HOME_APP_2, prefs.appName2.isNotEmpty(), true)
-            R.id.homeApp3 -> showAppList(Constants.FLAG_SET_HOME_APP_3, prefs.appName3.isNotEmpty(), true)
-            R.id.homeApp4 -> showAppList(Constants.FLAG_SET_HOME_APP_4, prefs.appName4.isNotEmpty(), true)
-            R.id.homeApp5 -> showAppList(Constants.FLAG_SET_HOME_APP_5, prefs.appName5.isNotEmpty(), true)
-            R.id.homeApp6 -> showAppList(Constants.FLAG_SET_HOME_APP_6, prefs.appName6.isNotEmpty(), true)
-            R.id.homeApp7 -> showAppList(Constants.FLAG_SET_HOME_APP_7, prefs.appName7.isNotEmpty(), true)
-            R.id.homeApp8 -> showAppList(Constants.FLAG_SET_HOME_APP_8, prefs.appName8.isNotEmpty(), true)
+            R.id.homeApp1 -> onHomeAppLongClicked(view, Constants.FLAG_SET_HOME_APP_1)
+            R.id.homeApp2 -> onHomeAppLongClicked(view, Constants.FLAG_SET_HOME_APP_2)
+            R.id.homeApp3 -> onHomeAppLongClicked(view, Constants.FLAG_SET_HOME_APP_3)
+            R.id.homeApp4 -> onHomeAppLongClicked(view, Constants.FLAG_SET_HOME_APP_4)
+            R.id.homeApp5 -> onHomeAppLongClicked(view, Constants.FLAG_SET_HOME_APP_5)
+            R.id.homeApp6 -> onHomeAppLongClicked(view, Constants.FLAG_SET_HOME_APP_6)
+            R.id.homeApp7 -> onHomeAppLongClicked(view, Constants.FLAG_SET_HOME_APP_7)
+            R.id.homeApp8 -> onHomeAppLongClicked(view, Constants.FLAG_SET_HOME_APP_8)
             R.id.clock -> {
                 showAppList(Constants.FLAG_SET_CLOCK_APP)
                 prefs.clockAppPackage = ""
@@ -507,7 +508,70 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         )
     }
 
+    private fun homeAppView(location: Int): View = when (location) {
+        1 -> binding.homeApp1
+        2 -> binding.homeApp2
+        3 -> binding.homeApp3
+        4 -> binding.homeApp4
+        5 -> binding.homeApp5
+        6 -> binding.homeApp6
+        7 -> binding.homeApp7
+        else -> binding.homeApp8
+    }
+
+    private fun onHomeAppLongClicked(anchor: View, location: Int) {
+        val hasApp = prefs.getAppName(location).isNotEmpty()
+        val isFolder = prefs.isFolder(location)
+        if (!hasApp && !isFolder) {
+            showAppList(location, false, true)
+            return
+        }
+        anchor.showPopupMenu(
+            configure = { menu ->
+                menu.add(android.view.Menu.NONE, 1, 0, R.string.change_app)
+                menu.add(android.view.Menu.NONE, 2, 1, R.string.add_to_folder)
+                if (isFolder) menu.add(android.view.Menu.NONE, 3, 2, R.string.remove_from_folder)
+            }
+        ) { item ->
+            when (item.itemId) {
+                1 -> showAppList(location, hasApp, true)
+                2 -> showAppList(Constants.FLAG_ADD_TO_FOLDER_BASE + location, false, false)
+                3 -> showRemoveFromFolderMenu(anchor, location)
+            }
+        }
+    }
+
+    private fun showRemoveFromFolderMenu(anchor: View, location: Int) {
+        val folderApps = prefs.getFolderApps(location)
+        if (folderApps.isEmpty()) return
+        anchor.showPopupMenu(
+            configure = { menu ->
+                folderApps.forEachIndexed { index, app ->
+                    menu.add(android.view.Menu.NONE, index, index, app.name)
+                }
+            }
+        ) { item ->
+            folderApps.removeAt(item.itemId)
+            prefs.setFolderApps(location, folderApps)
+            populateHomeScreen(false)
+        }
+    }
+
     private fun homeAppClicked(location: Int) {
+        val folderApps = prefs.getFolderApps(location)
+        if (folderApps.isNotEmpty()) {
+            homeAppView(location).showPopupMenu(
+                configure = { menu ->
+                    folderApps.forEachIndexed { index, app ->
+                        menu.add(android.view.Menu.NONE, index, index, app.name)
+                    }
+                }
+            ) { item ->
+                val app = folderApps[item.itemId]
+                launchApp(app.name, app.appPackage, app.activityClassName, app.user)
+            }
+            return
+        }
         launchAppOrShortcut(
             appName = prefs.getAppName(location),
             packageName = prefs.getAppPackage(location),

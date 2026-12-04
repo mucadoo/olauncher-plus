@@ -672,6 +672,59 @@ class Prefs(context: Context) {
 
     fun setAppRenameLabel(appPackage: String, renameLabel: String) = prefs.edit { putString(appPackage, renameLabel) }
 
+    data class HomeFolderApp(
+        val name: String,
+        val appPackage: String,
+        val activityClassName: String,
+        val user: String,
+    )
+
+    private fun folderKey(location: Int) = "HOME_FOLDER_APPS_$location"
+
+    fun isFolder(location: Int): Boolean = getFolderApps(location).isNotEmpty()
+
+    fun getFolderApps(location: Int): MutableList<HomeFolderApp> {
+        val raw = prefs.getString(folderKey(location), "") ?: ""
+        if (raw.isBlank()) return mutableListOf()
+        return try {
+            val arr = JSONArray(raw)
+            val list = mutableListOf<HomeFolderApp>()
+            for (i in 0 until arr.length()) {
+                val obj = arr.getJSONObject(i)
+                list.add(
+                    HomeFolderApp(
+                        name = obj.optString("name"),
+                        appPackage = obj.optString("pkg"),
+                        activityClassName = obj.optString("cls"),
+                        user = obj.optString("user"),
+                    )
+                )
+            }
+            list
+        } catch (_: Exception) {
+            mutableListOf()
+        }
+    }
+
+    fun setFolderApps(location: Int, apps: List<HomeFolderApp>) {
+        if (apps.isEmpty()) {
+            prefs.edit { remove(folderKey(location)) }
+            return
+        }
+        val arr = JSONArray()
+        apps.forEach { app ->
+            arr.put(
+                JSONObject().apply {
+                    put("name", app.name)
+                    put("pkg", app.appPackage)
+                    put("cls", app.activityClassName)
+                    put("user", app.user)
+                }
+            )
+        }
+        prefs.edit { putString(folderKey(location), arr.toString()) }
+    }
+
     fun exportToJson(): String {
         val root = JSONObject()
         for ((key, value) in prefs.all) {

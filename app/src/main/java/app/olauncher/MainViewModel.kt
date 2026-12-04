@@ -101,7 +101,39 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
             Constants.FLAG_SET_CLOCK_APP -> saveClockApp(appModel)
             Constants.FLAG_SET_CALENDAR_APP -> saveCalendarApp(appModel)
             Constants.FLAG_SET_SCREEN_TIME_APP -> saveScreenTimeApp(appModel)
+            in (Constants.FLAG_ADD_TO_FOLDER_BASE + 1)..(Constants.FLAG_ADD_TO_FOLDER_BASE + 8) ->
+                addAppToFolder(appModel, flag - Constants.FLAG_ADD_TO_FOLDER_BASE)
         }
+    }
+
+    private fun addAppToFolder(appModel: AppModel, position: Int) {
+        if (appModel !is AppModel.App) return
+        val folderApps = prefs.getFolderApps(position)
+        if (folderApps.isEmpty() && prefs.getAppPackage(position).isNotEmpty()) {
+            folderApps.add(
+                Prefs.HomeFolderApp(
+                    name = prefs.getAppName(position),
+                    appPackage = prefs.getAppPackage(position),
+                    activityClassName = prefs.getAppActivityClassName(position),
+                    user = prefs.getAppUser(position),
+                )
+            )
+        }
+        val alreadyExists = folderApps.any {
+            it.appPackage == appModel.appPackage && it.user == appModel.user.toString()
+        }
+        if (!alreadyExists) {
+            folderApps.add(
+                Prefs.HomeFolderApp(
+                    name = appModel.appLabel,
+                    appPackage = appModel.appPackage,
+                    activityClassName = appModel.activityClassName ?: "",
+                    user = appModel.user.toString(),
+                )
+            )
+        }
+        prefs.setFolderApps(position, folderApps)
+        refreshHome(false)
     }
 
     private fun launchShortcut(appModel: AppModel.PinnedShortcut) {
@@ -124,6 +156,7 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
     }
 
     private fun saveHomeApp(appModel: AppModel, position: Int) {
+        prefs.setFolderApps(position, emptyList())
         when (appModel) {
             is AppModel.PrivateSpaceHeader -> return
             is AppModel.App -> {
