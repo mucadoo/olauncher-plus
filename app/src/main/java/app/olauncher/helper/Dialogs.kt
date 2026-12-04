@@ -28,6 +28,16 @@ fun View.showPopupMenu(
     val popup = PopupMenu(context, this, Gravity.END)
     if (menuRes != 0) popup.menuInflater.inflate(menuRes, popup.menu)
     configure(popup.menu)
+    val visibleItems = (0 until popup.menu.size())
+        .map { popup.menu.getItem(it) }
+        .filter { it.isVisible }
+    if (visibleItems.size > 6) {
+        val labels = visibleItems.map { it.title ?: "" }.toTypedArray()
+        AlertDialog.Builder(context)
+            .setItems(labels) { _, which -> onItemClick(visibleItems[which]) }
+            .show()
+        return popup
+    }
     popup.setOnMenuItemClickListener { item ->
         onItemClick(item)
         true
