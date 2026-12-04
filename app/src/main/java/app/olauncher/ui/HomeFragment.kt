@@ -487,12 +487,124 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             binding.editModeBar.visibility = View.VISIBLE
             binding.addHomeApp.visibility = if (prefs.nextFreeHomeAppSlot() != null) View.VISIBLE else View.GONE
             binding.doneEditMode.visibility = View.VISIBLE
+            attachEditModeDragListeners(populatedCount)
         } else if (populatedCount == 0) {
             binding.editModeBar.visibility = View.VISIBLE
             binding.addHomeApp.visibility = View.VISIBLE
             binding.doneEditMode.visibility = View.GONE
+            attachNormalHomeAppListeners()
         } else {
             binding.editModeBar.visibility = View.GONE
+            attachNormalHomeAppListeners()
+        }
+    }
+
+    private fun attachNormalHomeAppListeners() {
+        val ctx = context ?: return
+        for (i in 1..12) {
+            val v = homeAppView(i)
+            v.translationY = 0f
+            v.alpha = 1f
+            v.scaleX = 1f
+            v.scaleY = 1f
+            v.setOnTouchListener(getViewSwipeTouchListener(ctx, v))
+        }
+    }
+
+    @android.annotation.SuppressLint("ClickableViewAccessibility")
+    private fun attachEditModeDragListeners(total: Int) {
+        val touchSlop = android.view.ViewConfiguration.get(requireContext()).scaledTouchSlop
+        for (i in 1..total) {
+            val initialView = homeAppView(i)
+            initialView.setOnTouchListener(object : View.OnTouchListener {
+                private var currentLoc = i
+                private var startRawY = 0f
+                private var moved = false
+
+                private fun resetAll() {
+                    for (k in 1..12) {
+                        homeAppView(k).apply {
+                            translationY = 0f
+                            alpha = 1f
+                            scaleX = 1f
+                            scaleY = 1f
+                        }
+                    }
+                }
+
+                private fun highlight(v: View) {
+                    v.alpha = 0.7f
+                    v.scaleX = 1.05f
+                    v.scaleY = 1.05f
+                }
+
+                private fun viewCenterY(v: View): Float {
+                    val loc = IntArray(2)
+                    v.getLocationOnScreen(loc)
+                    return loc[1] + v.height / 2f
+                }
+
+                override fun onTouch(v: View, event: MotionEvent): Boolean {
+                    when (event.actionMasked) {
+                        MotionEvent.ACTION_DOWN -> {
+                            currentLoc = i
+                            startRawY = event.rawY
+                            moved = false
+                            highlight(homeAppView(currentLoc))
+                            v.parent?.requestDisallowInterceptTouchEvent(true)
+                            return true
+                        }
+                        MotionEvent.ACTION_MOVE -> {
+                            val dy = event.rawY - startRawY
+                            if (kotlin.math.abs(dy) > touchSlop) moved = true
+                            val activeView = homeAppView(currentLoc)
+                            activeView.translationY = dy
+                            val activeCenterY = viewCenterY(activeView)
+
+                            if (currentLoc > 1) {
+                                val prevView = homeAppView(currentLoc - 1)
+                                if (activeCenterY < viewCenterY(prevView)) {
+                                    swapVisualAndPrefs(currentLoc, currentLoc - 1, event.rawY)
+                                }
+                            }
+                            if (currentLoc < total) {
+                                val nextView = homeAppView(currentLoc + 1)
+                                if (activeCenterY > viewCenterY(nextView)) {
+                                    swapVisualAndPrefs(currentLoc, currentLoc + 1, event.rawY)
+                                }
+                            }
+                            return true
+                        }
+                        MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
+                            v.parent?.requestDisallowInterceptTouchEvent(false)
+                            resetAll()
+                            if (!moved && event.actionMasked == MotionEvent.ACTION_UP) {
+                                showEditAppMenu(homeAppView(currentLoc), currentLoc)
+                            } else {
+                                populateHomeScreen(true)
+                            }
+                            return true
+                        }
+                    }
+                    return false
+                }
+
+                private fun swapVisualAndPrefs(from: Int, to: Int, rawY: Float) {
+                    prefs.swapHomeApps(from, to)
+                    val fromTv = homeAppView(from) as TextView
+                    val toTv = homeAppView(to) as TextView
+                    val tmp = fromTv.text
+                    fromTv.text = toTv.text
+                    toTv.text = tmp
+                    fromTv.translationY = 0f
+                    fromTv.alpha = 1f
+                    fromTv.scaleX = 1f
+                    fromTv.scaleY = 1f
+                    currentLoc = to
+                    startRawY = rawY
+                    highlight(toTv)
+                }
+            })
         }
     }
 
