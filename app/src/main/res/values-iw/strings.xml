@@ -232,4 +232,5 @@
     <string name="downloading_update">מוריד עדכון…</string>
     <string name="update_failed">העדכון נכשל</string>
     <string name="auto_open_single_result">פתח אוטומטית תוצאה יחידה</string>
+    <string name="advanced">מתקדם</string>
 </resources>

@@ -191,8 +191,25 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateSwipeApps()
         populateSwipeDownAction()
         populateLockHiddenApps()
+        initCollapsibleSections()
         initClickListeners()
         initObservers()
+    }
+
+    private fun initCollapsibleSections() {
+        setupSection(binding.sectionHomeHeader, binding.sectionHomeContent, binding.sectionHomeIndicator)
+        setupSection(binding.sectionAppDrawerHeader, binding.sectionAppDrawerContent, binding.sectionAppDrawerIndicator)
+        setupSection(binding.sectionAppearanceHeader, binding.sectionAppearanceContent, binding.sectionAppearanceIndicator)
+        setupSection(binding.sectionGesturesHeader, binding.sectionGesturesContent, binding.sectionGesturesIndicator)
+        setupSection(binding.sectionAdvancedHeader, binding.sectionAdvancedContent, binding.sectionAdvancedIndicator)
+    }
+
+    private fun setupSection(header: View, content: View, indicator: android.widget.TextView) {
+        header.setOnClickListener {
+            val expand = content.visibility != View.VISIBLE
+            content.visibility = if (expand) View.VISIBLE else View.GONE
+            indicator.text = if (expand) "−" else "+"
+        }
     }
 
     override fun onClick(view: View) {

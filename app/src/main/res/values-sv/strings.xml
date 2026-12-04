@@ -239,4 +239,5 @@
     <string name="downloading_update">Laddar ned uppdatering…</string>
     <string name="update_failed">Uppdateringen misslyckades</string>
     <string name="auto_open_single_result">Öppna automatiskt vid ett resultat</string>
+    <string name="advanced">Avancerat</string>
 </resources><!-- Swedish -->

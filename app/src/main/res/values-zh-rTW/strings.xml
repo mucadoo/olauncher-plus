@@ -233,4 +233,5 @@
     <string name="downloading_update">正在下載更新…</string>
     <string name="update_failed">更新失敗</string>
     <string name="auto_open_single_result">單一搜尋結果自動開啟</string>
+    <string name="advanced">進階</string>
 </resources><!-- Chinese (Taiwan) -->

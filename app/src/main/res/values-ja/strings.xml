@@ -238,4 +238,5 @@
     <string name="downloading_update">アップデートをダウンロード中…</string>
     <string name="update_failed">アップデートに失敗しました</string>
     <string name="auto_open_single_result">検索結果が1件なら自動で開く</string>
+    <string name="advanced">詳細設定</string>
 </resources> <!-- Japanese -->

@@ -236,4 +236,5 @@
     <string name="downloading_update">جارٍ تنزيل التحديث…</string>
     <string name="update_failed">فشل التحديث</string>
     <string name="auto_open_single_result">فتح تلقائي للنتيجة الوحيدة</string>
+    <string name="advanced">متقدم</string>
 </resources>

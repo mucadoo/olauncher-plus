@@ -239,4 +239,5 @@
     <string name="downloading_update">Ladataan päivitystä…</string>
     <string name="update_failed">Päivitys epäonnistui</string>
     <string name="auto_open_single_result">Avaa ainoa tulos automaattisesti</string>
+    <string name="advanced">Lisäasetukset</string>
 </resources>
