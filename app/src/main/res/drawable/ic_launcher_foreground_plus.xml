@@ -4,7 +4,17 @@
     android:height="108dp"
     android:viewportWidth="108"
     android:viewportHeight="108">
+    <!-- Outer O ring -->
     <path
-        android:fillColor="#00E676"
-        android:pathData="M50,32 C50,29.79 51.79,28 54,28 C56.21,28 58,29.79 58,32 L58,50 L76,50 C78.21,50 80,51.79 80,54 C80,56.21 78.21,58 76,58 L58,58 L58,76 C58,78.21 56.21,80 54,80 C51.79,80 50,78.21 50,76 L50,58 L32,58 C29.79,58 28,56.21 28,54 C28,51.79 29.79,50 32,50 L50,50 Z" />
+        android:fillColor="@android:color/transparent"
+        android:pathData="M54,27 A27,27 0 1,0 54,81 A27,27 0 1,0 54,27 Z"
+        android:strokeWidth="6.5"
+        android:strokeColor="#00E676" />
+    <!-- Plus inside the O -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:pathData="M54,42 L54,66 M42,54 L66,54"
+        android:strokeWidth="6"
+        android:strokeColor="#00E676"
+        android:strokeLineCap="round" />
 </vector>
