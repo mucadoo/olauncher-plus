@@ -12,6 +12,8 @@ A minimal, distraction-free Android launcher based on [Olauncher](https://github
 - **Battery % & date format**: Toggle battery percentage independently and choose from multiple date formats under **Settings → Home screen**.
 - **Configurable swipe-down gesture**: Map swipe down to Notifications, Google Search, App Drawer, or Off under **Settings → Gestures → Swipe down**.
 - **Backup & restore**: Export and import all launcher settings as JSON under **Settings → Backup settings / Restore settings**.
+- **App drawer A–Z index**: Quick-jump alphabet bar on the right edge of the app drawer (toggle under **Settings → Appearance → A–Z index**).
+- **Minimal weather**: Optional current temperature next to the date on the Home screen (off by default, toggle under **Settings → Home screen → Weather**).
 
 ## Building
 
