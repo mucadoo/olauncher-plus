@@ -147,15 +147,17 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun openWeatherApp() {
-        if (prefs.weatherAppPackage.isBlank())
+        if (prefs.weatherAppPackage.isBlank()) {
+            requireContext().showToast(getString(R.string.please_select_an_app))
             showAppList(Constants.FLAG_SET_WEATHER_APP)
-        else
+        } else {
             launchApp(
                 "Weather",
                 prefs.weatherAppPackage,
                 prefs.weatherAppClassName,
                 prefs.weatherAppUser
             )
+        }
     }
 
     // The date and weather share one TextView, so taps are routed by the character under the finger.

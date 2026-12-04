@@ -83,7 +83,7 @@ class AppDrawerFragment : BaseFragment() {
         binding.search.visibility = if (prefs.showAppDrawerSearch) View.VISIBLE else View.GONE
         if (flag == Constants.FLAG_HIDDEN_APPS)
             binding.search.queryHint = getString(R.string.hidden_apps)
-        else if (flag in Constants.FLAG_SET_HOME_APP_1..Constants.FLAG_SET_CALENDAR_APP)
+        else if (flag != Constants.FLAG_LAUNCH_APP)
             binding.search.queryHint = getString(R.string.please_select_an_app)
         try {
             searchTextView = binding.search.findViewById(R.id.search_src_text)
