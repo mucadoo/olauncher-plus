@@ -22,11 +22,14 @@ Source: https://www.tutorialspoint.com/how-to-handle-swipe-gestures-in-kotlin
 
 internal open class OnSwipeTouchListener(c: Context?) : OnTouchListener {
     private var longPressOn = false
+    private var viewHeight = 0
+    private val bottomExclusionPx = ((c?.resources?.displayMetrics?.density ?: 3f) * 56f)
 
     //    private var doubleTapOn = false
     private val gestureDetector: GestureDetector
 
     override fun onTouch(view: View, motionEvent: MotionEvent): Boolean {
+        viewHeight = view.height
         if (motionEvent.action == MotionEvent.ACTION_UP)
             longPressOn = false
         return gestureDetector.onTouchEvent(motionEvent)
@@ -88,7 +91,14 @@ internal open class OnSwipeTouchListener(c: Context?) : OnTouchListener {
                     }
                 } else {
                     if (abs(diffY) > SWIPE_THRESHOLD && abs(velocityY) > SWIPE_VELOCITY_THRESHOLD) {
-                        if (diffY < 0) onSwipeUp() else onSwipeDown()
+                        if (diffY < 0) {
+                            val startY = event1?.y ?: 0F
+                            if (viewHeight == 0 || startY < viewHeight - bottomExclusionPx) {
+                                onSwipeUp()
+                            }
+                        } else {
+                            onSwipeDown()
+                        }
                     }
                 }
             } catch (exception: Exception) {
