@@ -311,6 +311,21 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.clock.isVisible = Constants.DateTime.isTimeVisible(prefs.dateTimeVisibility)
         binding.date.isVisible = Constants.DateTime.isDateVisible(prefs.dateTimeVisibility)
 
+        when (prefs.clockFormat) {
+            1 -> {
+                binding.clock.format12Hour = "h:mm a"
+                binding.clock.format24Hour = "h:mm a"
+            }
+            2 -> {
+                binding.clock.format12Hour = "HH:mm"
+                binding.clock.format24Hour = "HH:mm"
+            }
+            else -> {
+                binding.clock.format12Hour = "h:mm"
+                binding.clock.format24Hour = "HH:mm"
+            }
+        }
+
         val dateFormat = SimpleDateFormat(prefs.dateFormat, Locale.getDefault())
         var dateText = dateFormat.format(Date())
 

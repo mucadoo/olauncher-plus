@@ -57,6 +57,7 @@ class Prefs(context: Context) {
     private val WALLPAPER_DIM = "WALLPAPER_DIM"
     private val SHOW_APP_ICONS = "SHOW_APP_ICONS"
     private val SHOW_APP_USAGE_IN_DRAWER = "SHOW_APP_USAGE_IN_DRAWER"
+    private val CLOCK_FORMAT = "CLOCK_FORMAT"
     private val PRO_MESSAGE_SHOWN = "PRO_MESSAGE_SHOWN"
     private val HIDE_SET_DEFAULT_LAUNCHER = "HIDE_SET_DEFAULT_LAUNCHER"
     private val SCREEN_TIME_LAST_UPDATED = "SCREEN_TIME_LAST_UPDATED"
@@ -295,6 +296,10 @@ class Prefs(context: Context) {
     var showAppUsageInDrawer: Boolean
         get() = prefs.getBoolean(SHOW_APP_USAGE_IN_DRAWER, false)
         set(value) = prefs.edit { putBoolean(SHOW_APP_USAGE_IN_DRAWER, value).apply() }
+
+    var clockFormat: Int
+        get() = prefs.getInt(CLOCK_FORMAT, 0)
+        set(value) = prefs.edit { putInt(CLOCK_FORMAT, value).apply() }
 
     var proMessageShown: Boolean
         get() = prefs.getBoolean(PRO_MESSAGE_SHOWN, false)

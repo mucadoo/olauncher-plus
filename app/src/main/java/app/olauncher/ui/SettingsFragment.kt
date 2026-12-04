@@ -149,6 +149,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateBattery()
         populateWeather()
         populateDateFormat()
+        populateClockFormat()
         populateStatusBar()
         populateDateTime()
         populateSwipeApps()
@@ -191,6 +192,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.showBatteryToggle -> toggleBattery()
             R.id.showWeatherToggle -> toggleWeather()
             R.id.dateFormatValue -> showDateFormatMenu(view)
+            R.id.clockFormatValue -> showClockFormatMenu(view)
             R.id.statusBar -> toggleStatusBar()
             R.id.dateTime -> showDateTimeMenu(view)
             R.id.appThemeText -> showAppThemeMenu(view, showSystem = false)
@@ -280,6 +282,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.showBatteryToggle.setOnClickListener(this)
         binding.showWeatherToggle.setOnClickListener(this)
         binding.dateFormatValue.setOnClickListener(this)
+        binding.clockFormatValue.setOnClickListener(this)
         binding.statusBar.setOnClickListener(this)
         binding.dateTime.setOnClickListener(this)
         binding.swipeLeftApp.setOnClickListener(this)
@@ -560,6 +563,35 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     private fun populateDateFormat() {
         val preview = SimpleDateFormat(prefs.dateFormat, Locale.getDefault()).format(Date()).replace(".,", ",")
         binding.dateFormatValue.text = preview
+    }
+
+    private fun showClockFormatMenu(anchor: View) {
+        val options = listOf(
+            0 to R.string.clock_system,
+            1 to R.string.clock_12h,
+            2 to R.string.clock_24h,
+        )
+        anchor.showPopupMenu(
+            configure = { menu ->
+                options.forEachIndexed { index, (id, labelRes) ->
+                    menu.add(Menu.NONE, id, index, labelRes)
+                }
+            }
+        ) { item ->
+            prefs.clockFormat = item.itemId
+            populateClockFormat()
+            viewModel.toggleDateTime()
+        }
+    }
+
+    private fun populateClockFormat() {
+        binding.clockFormatValue.text = getString(
+            when (prefs.clockFormat) {
+                1 -> R.string.clock_12h
+                2 -> R.string.clock_24h
+                else -> R.string.clock_system
+            }
+        )
     }
 
     private fun populateStatusBar() {
