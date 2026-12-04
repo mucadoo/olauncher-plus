@@ -6,16 +6,12 @@ A minimal, distraction-free Android launcher based on [Olauncher](https://github
 
 - **Configurable app list alignment**: Independently align the main app drawer list (Left, Center, or Right) under **Settings → Appearance → App list alignment**.
 - **Distraction-free (no nags)**: Removed unsolicited popups and prompts (review, rate, share, wallpaper, welcome, and promo dialogs).
-- **Instant Google Search**: Added a minimal search button at the bottom of the Home screen that launches Google Search directly with the search bar and keyboard focused.
-
-## Features (from Olauncher)
-
-- Minimal text-only home screen with up to 8 pinned apps
-- Swipe up for the app drawer with instant search & auto-launch
-- Swipe left / right for quick app shortcuts
-- Double tap to lock screen
-- Light, dark, and system themes, customizable text size, and bold font
-- Hidden apps and Private Space support
+- **Optional Google Search button**: Minimal search icon at the bottom of the Home screen (off by default, toggle under **Settings → Home screen → Google Search**) that opens Google Search with the search bar and keyboard focused.
+- **Home screen folders**: Long-press any home app slot to convert it into a folder, add apps, or remove apps; tap the folder to launch any app inside.
+- **Custom fonts**: Choose from Light, Sans, Condensed, Serif, or Monospace under **Settings → Appearance → Font**.
+- **Battery % & date format**: Toggle battery percentage independently and choose from multiple date formats under **Settings → Home screen**.
+- **Configurable swipe-down gesture**: Map swipe down to Notifications, Google Search, App Drawer, or Off under **Settings → Gestures → Swipe down**.
+- **Backup & restore**: Export and import all launcher settings as JSON under **Settings → Backup settings / Restore settings**.
 
 ## Building
 
@@ -25,4 +21,4 @@ A minimal, distraction-free Android launcher based on [Olauncher](https://github
 
 ## License
 
-Based on [Olauncher](https://github.com/tanujnotes/Olauncher) by [@tanujnotes](https://github.com/tanujnotes), licensed under [GNU GPLv3](LICENSE).
+Based on [Olauncher](https://github.com/tanujnotes/Olauncher) by [@tanujnotes](https://x.com/tanujnotes), licensed under [GNU GPLv3](LICENSE).
