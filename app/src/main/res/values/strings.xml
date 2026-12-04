@@ -80,6 +80,7 @@
     <string name="folder">Folder</string>
     <string name="alphabet_index">A–Z index</string>
     <string name="show_weather">Weather</string>
+    <string name="app_drawer_search_bar">App drawer search bar</string>
     <string name="swipe_left_app">Swipe left app</string>
     <string name="swipe_right_app">Swipe right app</string>
     <string name="_0">0</string>

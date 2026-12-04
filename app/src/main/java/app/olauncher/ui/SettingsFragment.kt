@@ -126,6 +126,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateAlignment()
         populateAppListAlignment()
         populateAlphabetIndex()
+        populateAppDrawerSearch()
         populateGoogleSearch()
         populateBattery()
         populateWeather()
@@ -161,6 +162,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.alignment -> showAlignmentMenu(view)
             R.id.appListAlignment -> showAppListAlignmentMenu(view)
             R.id.alphabetIndexToggle -> toggleAlphabetIndex()
+            R.id.appDrawerSearchToggle -> toggleAppDrawerSearch()
             R.id.googleSearchToggle -> toggleGoogleSearch()
             R.id.showBatteryToggle -> toggleBattery()
             R.id.showWeatherToggle -> toggleWeather()
@@ -241,6 +243,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.alignment.setOnClickListener(this)
         binding.appListAlignment.setOnClickListener(this)
         binding.alphabetIndexToggle.setOnClickListener(this)
+        binding.appDrawerSearchToggle.setOnClickListener(this)
         binding.googleSearchToggle.setOnClickListener(this)
         binding.showBatteryToggle.setOnClickListener(this)
         binding.showWeatherToggle.setOnClickListener(this)
@@ -433,6 +436,15 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateAlphabetIndex() {
         binding.alphabetIndexToggle.text = getString(if (prefs.showAlphabetIndex) R.string.on else R.string.off)
+    }
+
+    private fun toggleAppDrawerSearch() {
+        prefs.showAppDrawerSearch = !prefs.showAppDrawerSearch
+        populateAppDrawerSearch()
+    }
+
+    private fun populateAppDrawerSearch() {
+        binding.appDrawerSearchToggle.text = getString(if (prefs.showAppDrawerSearch) R.string.on else R.string.off)
     }
 
     private val dateFormats = listOf("EEE, d MMM", "EEEE, d MMM", "dd/MM/yyyy", "MMM d")

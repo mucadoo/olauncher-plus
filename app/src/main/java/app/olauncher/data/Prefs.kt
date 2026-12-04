@@ -48,6 +48,7 @@ class Prefs(context: Context) {
     private val BOLD_FONT = "BOLD_FONT"
     private val FONT_FAMILY = "FONT_FAMILY"
     private val SHOW_ALPHABET_INDEX = "SHOW_ALPHABET_INDEX"
+    private val SHOW_APP_DRAWER_SEARCH = "SHOW_APP_DRAWER_SEARCH"
     private val PRO_MESSAGE_SHOWN = "PRO_MESSAGE_SHOWN"
     private val HIDE_SET_DEFAULT_LAUNCHER = "HIDE_SET_DEFAULT_LAUNCHER"
     private val SCREEN_TIME_LAST_UPDATED = "SCREEN_TIME_LAST_UPDATED"
@@ -250,6 +251,10 @@ class Prefs(context: Context) {
     var showAlphabetIndex: Boolean
         get() = prefs.getBoolean(SHOW_ALPHABET_INDEX, true)
         set(value) = prefs.edit { putBoolean(SHOW_ALPHABET_INDEX, value).apply() }
+
+    var showAppDrawerSearch: Boolean
+        get() = prefs.getBoolean(SHOW_APP_DRAWER_SEARCH, true)
+        set(value) = prefs.edit { putBoolean(SHOW_APP_DRAWER_SEARCH, value).apply() }
 
     var proMessageShown: Boolean
         get() = prefs.getBoolean(PRO_MESSAGE_SHOWN, false)
