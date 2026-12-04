@@ -699,14 +699,25 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 menu.add(android.view.Menu.NONE, 1, 0, R.string.change_app)
                 menu.add(android.view.Menu.NONE, 2, 1, R.string.add_to_folder)
                 if (isFolder) menu.add(android.view.Menu.NONE, 3, 2, R.string.remove_from_folder)
+                menu.add(android.view.Menu.NONE, 4, 3, R.string.remove)
             }
         ) { item ->
             when (item.itemId) {
                 1 -> showAppList(homeAppFlag(location), hasApp, true)
                 2 -> showAppList(Constants.FLAG_ADD_TO_FOLDER_BASE + location, false, false)
                 3 -> showRemoveFromFolderMenu(anchor, location)
+                4 -> removeHomeApp(location)
             }
         }
+    }
+
+    private fun removeHomeApp(location: Int) {
+        prefs.setAppName(location, "")
+        prefs.setAppPackage(location, "")
+        prefs.setAppUser(location, "")
+        prefs.setAppActivityClassName(location, "")
+        prefs.setFolderApps(location, emptyList())
+        populateHomeScreen(false)
     }
 
     private fun showRemoveFromFolderMenu(anchor: View, location: Int) {

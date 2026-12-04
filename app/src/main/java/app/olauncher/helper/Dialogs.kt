@@ -31,7 +31,7 @@ fun View.showPopupMenu(
     val visibleItems = (0 until popup.menu.size())
         .map { popup.menu.getItem(it) }
         .filter { it.isVisible }
-    if (visibleItems.size > 6) {
+    if (visibleItems.size > 2) {
         val labels = visibleItems.map { it.title ?: "" }.toTypedArray()
         AlertDialog.Builder(context)
             .setItems(labels) { _, which -> onItemClick(visibleItems[which]) }
