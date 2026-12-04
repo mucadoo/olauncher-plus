@@ -1,4 +1,4 @@
-# Olauncher (Custom)
+# Olauncher Plus
 
 A minimal, distraction-free Android launcher based on [Olauncher](https://github.com/tanujnotes/Olauncher).
 
