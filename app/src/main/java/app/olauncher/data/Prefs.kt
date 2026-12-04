@@ -25,6 +25,8 @@ class Prefs(context: Context) {
     private val APP_LABEL_ALIGNMENT = "APP_LABEL_ALIGNMENT"
     private val STATUS_BAR = "STATUS_BAR"
     private val SHOW_GOOGLE_SEARCH = "SHOW_GOOGLE_SEARCH"
+    private val SHOW_BATTERY = "SHOW_BATTERY"
+    private val DATE_FORMAT = "DATE_FORMAT"
     private val DATE_TIME_VISIBILITY = "DATE_TIME_VISIBILITY"
     private val SWIPE_LEFT_ENABLED = "SWIPE_LEFT_ENABLED"
     private val SWIPE_RIGHT_ENABLED = "SWIPE_RIGHT_ENABLED"
@@ -184,6 +186,14 @@ class Prefs(context: Context) {
     var showGoogleSearch: Boolean
         get() = prefs.getBoolean(SHOW_GOOGLE_SEARCH, false)
         set(value) = prefs.edit { putBoolean(SHOW_GOOGLE_SEARCH, value).apply() }
+
+    var showBattery: Boolean
+        get() = prefs.getBoolean(SHOW_BATTERY, true)
+        set(value) = prefs.edit { putBoolean(SHOW_BATTERY, value).apply() }
+
+    var dateFormat: String
+        get() = prefs.getString(DATE_FORMAT, "EEE, d MMM").toString()
+        set(value) = prefs.edit { putString(DATE_FORMAT, value).apply() }
 
     var dateTimeVisibility: Int
         get() = prefs.getInt(DATE_TIME_VISIBILITY, Constants.DateTime.ON)

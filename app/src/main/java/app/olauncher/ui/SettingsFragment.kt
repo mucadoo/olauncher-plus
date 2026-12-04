@@ -47,6 +47,9 @@ import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.showStatusBar
 import app.olauncher.helper.showToast
 import app.olauncher.listener.DeviceAdmin
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListener {
 
@@ -90,6 +93,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateAlignment()
         populateAppListAlignment()
         populateGoogleSearch()
+        populateBattery()
+        populateDateFormat()
         populateStatusBar()
         populateDateTime()
         populateSwipeApps()
@@ -118,6 +123,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.alignment -> showAlignmentMenu(view)
             R.id.appListAlignment -> showAppListAlignmentMenu(view)
             R.id.googleSearchToggle -> toggleGoogleSearch()
+            R.id.showBatteryToggle -> toggleBattery()
+            R.id.dateFormatValue -> showDateFormatMenu(view)
             R.id.statusBar -> toggleStatusBar()
             R.id.dateTime -> showDateTimeMenu(view)
             R.id.appThemeText -> showAppThemeMenu(view, showSystem = false)
@@ -190,6 +197,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.alignment.setOnClickListener(this)
         binding.appListAlignment.setOnClickListener(this)
         binding.googleSearchToggle.setOnClickListener(this)
+        binding.showBatteryToggle.setOnClickListener(this)
+        binding.dateFormatValue.setOnClickListener(this)
         binding.statusBar.setOnClickListener(this)
         binding.dateTime.setOnClickListener(this)
         binding.swipeLeftApp.setOnClickListener(this)
@@ -367,6 +376,39 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateGoogleSearch() {
         binding.googleSearchToggle.text = getString(if (prefs.showGoogleSearch) R.string.on else R.string.off)
+    }
+
+    private val dateFormats = listOf("EEE, d MMM", "EEEE, d MMM", "dd/MM/yyyy", "MMM d")
+
+    private fun toggleBattery() {
+        prefs.showBattery = !prefs.showBattery
+        populateBattery()
+        viewModel.toggleDateTime()
+    }
+
+    private fun populateBattery() {
+        binding.showBatteryToggle.text = getString(if (prefs.showBattery) R.string.on else R.string.off)
+    }
+
+    private fun showDateFormatMenu(anchor: View) {
+        val now = Date()
+        anchor.showPopupMenu(
+            configure = { menu ->
+                dateFormats.forEachIndexed { index, pattern ->
+                    val preview = SimpleDateFormat(pattern, Locale.getDefault()).format(now).replace(".,", ",")
+                    menu.add(Menu.NONE, index, index, preview)
+                }
+            }
+        ) { item ->
+            prefs.dateFormat = dateFormats[item.itemId]
+            populateDateFormat()
+            viewModel.toggleDateTime()
+        }
+    }
+
+    private fun populateDateFormat() {
+        val preview = SimpleDateFormat(prefs.dateFormat, Locale.getDefault()).format(Date()).replace(".,", ",")
+        binding.dateFormatValue.text = preview
     }
 
     private fun populateStatusBar() {
