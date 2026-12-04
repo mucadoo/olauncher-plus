@@ -147,6 +147,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateMonochromeIcons()
         populateAppUsageDrawer()
         populateGoogleSearch()
+        populateSearchEngine()
         populateBattery()
         populateWeather()
         populateDateFormat()
@@ -191,6 +192,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.monochromeIconsToggle -> toggleMonochromeIcons()
             R.id.appUsageDrawerToggle -> toggleAppUsageDrawer()
             R.id.googleSearchToggle -> toggleGoogleSearch()
+            R.id.searchEngineValue -> showSearchEngineMenu(view)
             R.id.showBatteryToggle -> toggleBattery()
             R.id.showWeatherToggle -> toggleWeather()
             R.id.dateFormatValue -> showDateFormatMenu(view)
@@ -282,6 +284,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.monochromeIconsToggle.setOnClickListener(this)
         binding.appUsageDrawerToggle.setOnClickListener(this)
         binding.googleSearchToggle.setOnClickListener(this)
+        binding.searchEngineValue.setOnClickListener(this)
         binding.showBatteryToggle.setOnClickListener(this)
         binding.showWeatherToggle.setOnClickListener(this)
         binding.dateFormatValue.setOnClickListener(this)
@@ -468,6 +471,36 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateGoogleSearch() {
         binding.googleSearchToggle.text = getString(if (prefs.showGoogleSearch) R.string.on else R.string.off)
+    }
+
+    private fun showSearchEngineMenu(anchor: View) {
+        val engines = listOf(
+            0 to R.string.engine_google,
+            1 to R.string.engine_duckduckgo,
+            2 to R.string.engine_brave,
+            3 to R.string.engine_startpage,
+        )
+        anchor.showPopupMenu(
+            configure = { menu ->
+                engines.forEachIndexed { index, (id, labelRes) ->
+                    menu.add(Menu.NONE, id, index, labelRes)
+                }
+            }
+        ) { item ->
+            prefs.searchEngine = item.itemId
+            populateSearchEngine()
+        }
+    }
+
+    private fun populateSearchEngine() {
+        binding.searchEngineValue.text = getString(
+            when (prefs.searchEngine) {
+                1 -> R.string.engine_duckduckgo
+                2 -> R.string.engine_brave
+                3 -> R.string.engine_startpage
+                else -> R.string.engine_google
+            }
+        )
     }
 
     private fun toggleAlphabetIndex() {

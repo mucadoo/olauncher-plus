@@ -102,9 +102,18 @@ fun Context.resetLauncherViaFakeActivity() {
 }
 
 fun Context.openSearch(query: String? = null) {
-    val intent = Intent(Intent.ACTION_WEB_SEARCH)
-    intent.putExtra(SearchManager.QUERY, query ?: "")
-    startActivity(intent)
+    val q = query?.trim().orEmpty()
+    val encoded = android.net.Uri.encode(q)
+    when (app.olauncher.data.Prefs(this).searchEngine) {
+        1 -> openUrl("https://duckduckgo.com/?q=$encoded")
+        2 -> openUrl("https://search.brave.com/search?q=$encoded")
+        3 -> openUrl("https://www.startpage.com/do/search?q=$encoded")
+        else -> {
+            val intent = Intent(Intent.ACTION_WEB_SEARCH)
+            intent.putExtra(SearchManager.QUERY, q)
+            startActivity(intent)
+        }
+    }
 }
 
 fun Context.openGoogleSearch() {
