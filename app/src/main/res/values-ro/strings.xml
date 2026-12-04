@@ -247,4 +247,9 @@
     <string name="move_up">Mută în sus</string>
     <string name="move_down">Mută în jos</string>
     <string name="done">Gata</string>
+    <string name="new_folder">+ Dosar</string>
+    <string name="folder_name">Nume dosar</string>
+    <string name="move_to_folder">Mută în dosar</string>
+    <string name="edit_folder">Editează dosarul</string>
+    <string name="save">Salvează</string>
 </resources>

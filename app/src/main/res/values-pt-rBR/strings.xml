@@ -247,4 +247,9 @@
     <string name="move_up">Mover para cima</string>
     <string name="move_down">Mover para baixo</string>
     <string name="done">Concluído</string>
+    <string name="new_folder">+ Pasta</string>
+    <string name="folder_name">Nome da pasta</string>
+    <string name="move_to_folder">Mover para pasta</string>
+    <string name="edit_folder">Editar pasta</string>
+    <string name="save">Salvar</string>
 </resources><!-- Portuguese -->

@@ -247,4 +247,9 @@
     <string name="move_up">เลื่อนขึ้น</string>
     <string name="move_down">เลื่อนลง</string>
     <string name="done">เสร็จสิ้น</string>
+    <string name="new_folder">+ โฟลเดอร์</string>
+    <string name="folder_name">ชื่อโฟลเดอร์</string>
+    <string name="move_to_folder">ย้ายไปที่โฟลเดอร์</string>
+    <string name="edit_folder">แก้ไขโฟลเดอร์</string>
+    <string name="save">บันทึก</string>
 </resources>

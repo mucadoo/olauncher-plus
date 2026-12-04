@@ -240,6 +240,15 @@
                 android:text="@string/add_app" />
 
             <TextView
+                android:id="@+id/addHomeFolder"
+                style="@style/TextSmallBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:padding="10dp"
+                android:text="@string/new_folder" />
+
+            <TextView
                 android:id="@+id/doneEditMode"
                 style="@style/TextSmallBold"
                 android:layout_width="wrap_content"

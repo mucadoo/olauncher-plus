@@ -245,4 +245,9 @@
     <string name="move_up">Subir</string>
     <string name="move_down">Bajar</string>
     <string name="done">Listo</string>
+    <string name="new_folder">+ Carpeta</string>
+    <string name="folder_name">Nombre de carpeta</string>
+    <string name="move_to_folder">Mover a carpeta</string>
+    <string name="edit_folder">Editar carpeta</string>
+    <string name="save">Guardar</string>
 </resources><!-- Spanish -->

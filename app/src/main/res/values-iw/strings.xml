@@ -240,4 +240,9 @@
     <string name="move_up">הזז למעלה</string>
     <string name="move_down">הזז למטה</string>
     <string name="done">סיום</string>
+    <string name="new_folder">+ תיקייה</string>
+    <string name="folder_name">שם תיקייה</string>
+    <string name="move_to_folder">העבר לתיקייה</string>
+    <string name="edit_folder">ערוך תיקייה</string>
+    <string name="save">שמור</string>
 </resources>

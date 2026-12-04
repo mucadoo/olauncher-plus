@@ -247,4 +247,9 @@
     <string name="move_up">Siirrä ylös</string>
     <string name="move_down">Siirrä alas</string>
     <string name="done">Valmis</string>
+    <string name="new_folder">+ Kansio</string>
+    <string name="folder_name">Kansion nimi</string>
+    <string name="move_to_folder">Siirrä kansioon</string>
+    <string name="edit_folder">Muokkaa kansiota</string>
+    <string name="save">Tallenna</string>
 </resources>

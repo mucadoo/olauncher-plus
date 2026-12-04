@@ -244,4 +244,9 @@
     <string name="move_up">تحريك لأعلى</string>
     <string name="move_down">تحريك لأسفل</string>
     <string name="done">تم</string>
+    <string name="new_folder">+ مجلد</string>
+    <string name="folder_name">اسم المجلد</string>
+    <string name="move_to_folder">نقل إلى مجلد</string>
+    <string name="edit_folder">تعديل المجلد</string>
+    <string name="save">حفظ</string>
 </resources>

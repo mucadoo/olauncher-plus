@@ -247,4 +247,9 @@
     <string name="move_up">Posunout nahoru</string>
     <string name="move_down">Posunout dolů</string>
     <string name="done">Hotovo</string>
+    <string name="new_folder">+ Složka</string>
+    <string name="folder_name">Název složky</string>
+    <string name="move_to_folder">Přesunout do složky</string>
+    <string name="edit_folder">Upravit složku</string>
+    <string name="save">Uložit</string>
 </resources>

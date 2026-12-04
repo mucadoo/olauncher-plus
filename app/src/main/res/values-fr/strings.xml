@@ -245,4 +245,9 @@
     <string name="move_up">Monter</string>
     <string name="move_down">Descendre</string>
     <string name="done">Terminé</string>
+    <string name="new_folder">+ Dossier</string>
+    <string name="folder_name">Nom du dossier</string>
+    <string name="move_to_folder">Déplacer vers un dossier</string>
+    <string name="edit_folder">Modifier le dossier</string>
+    <string name="save">Enregistrer</string>
 </resources><!-- French -->

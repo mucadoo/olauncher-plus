@@ -247,4 +247,9 @@
     <string name="move_up">Flyt op</string>
     <string name="move_down">Flyt ned</string>
     <string name="done">Færdig</string>
+    <string name="new_folder">+ Mappe</string>
+    <string name="folder_name">Mappenavn</string>
+    <string name="move_to_folder">Flyt til mappe</string>
+    <string name="edit_folder">Rediger mappe</string>
+    <string name="save">Gem</string>
 </resources>

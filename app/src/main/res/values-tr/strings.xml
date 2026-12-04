@@ -247,4 +247,9 @@
     <string name="move_up">Yukarı taşı</string>
     <string name="move_down">Aşağı taşı</string>
     <string name="done">Bitti</string>
+    <string name="new_folder">+ Klasör</string>
+    <string name="folder_name">Klasör adı</string>
+    <string name="move_to_folder">Klasöre taşı</string>
+    <string name="edit_folder">Klasörü düzenle</string>
+    <string name="save">Kaydet</string>
 </resources><!-- Turkish -->

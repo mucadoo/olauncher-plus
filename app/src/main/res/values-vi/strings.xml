@@ -247,4 +247,9 @@
     <string name="move_up">Di chuyển lên</string>
     <string name="move_down">Di chuyển xuống</string>
     <string name="done">Xong</string>
+    <string name="new_folder">+ Thư mục</string>
+    <string name="folder_name">Tên thư mục</string>
+    <string name="move_to_folder">Chuyển vào thư mục</string>
+    <string name="edit_folder">Chỉnh sửa thư mục</string>
+    <string name="save">Lưu</string>
 </resources>

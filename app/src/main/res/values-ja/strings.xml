@@ -246,4 +246,9 @@
     <string name="move_up">上へ移動</string>
     <string name="move_down">下へ移動</string>
     <string name="done">完了</string>
+    <string name="new_folder">+ フォルダ</string>
+    <string name="folder_name">フォルダ名</string>
+    <string name="move_to_folder">フォルダに移動</string>
+    <string name="edit_folder">フォルダを編集</string>
+    <string name="save">保存</string>
 </resources> <!-- Japanese -->

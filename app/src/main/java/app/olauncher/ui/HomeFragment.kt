@@ -301,6 +301,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             val slot = prefs.nextFreeHomeAppSlot() ?: return@setOnClickListener
             showAppList(homeAppFlag(slot), false, true)
         }
+        binding.addHomeFolder.setOnClickListener {
+            val slot = prefs.nextFreeHomeAppSlot() ?: return@setOnClickListener
+            promptFolderNameAndPickApps(slot, "", emptyList())
+        }
         binding.doneEditMode.setOnClickListener {
             isEditMode = false
             populateHomeScreen(true)
@@ -490,12 +494,15 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
         if (isEditMode) {
             binding.editModeBar.visibility = View.VISIBLE
-            binding.addHomeApp.visibility = if (prefs.nextFreeHomeAppSlot() != null) View.VISIBLE else View.GONE
+            val hasFreeSlot = prefs.nextFreeHomeAppSlot() != null
+            binding.addHomeApp.visibility = if (hasFreeSlot) View.VISIBLE else View.GONE
+            binding.addHomeFolder.visibility = if (hasFreeSlot) View.VISIBLE else View.GONE
             binding.doneEditMode.visibility = View.VISIBLE
             attachEditModeDragListeners(populatedCount)
         } else if (populatedCount == 0) {
             binding.editModeBar.visibility = View.VISIBLE
             binding.addHomeApp.visibility = View.VISIBLE
+            binding.addHomeFolder.visibility = View.VISIBLE
             binding.doneEditMode.visibility = View.GONE
             attachNormalHomeAppListeners()
         } else {
@@ -793,16 +800,22 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         anchor.showPopupMenu(
             configure = { menu ->
                 menu.add(android.view.Menu.NONE, 5, 0, R.string.edit_home_apps)
-                menu.add(android.view.Menu.NONE, 1, 1, R.string.change_app)
-                menu.add(android.view.Menu.NONE, 2, 2, R.string.add_to_folder)
-                if (isFolder) menu.add(android.view.Menu.NONE, 3, 3, R.string.remove_from_folder)
-                menu.add(android.view.Menu.NONE, 4, 4, R.string.remove)
+                if (isFolder) {
+                    menu.add(android.view.Menu.NONE, 2, 1, R.string.edit_folder)
+                } else {
+                    menu.add(android.view.Menu.NONE, 1, 1, R.string.change_app)
+                    menu.add(android.view.Menu.NONE, 2, 2, R.string.move_to_folder)
+                }
+                menu.add(android.view.Menu.NONE, 4, 3, R.string.remove)
             }
         ) { item ->
             when (item.itemId) {
                 1 -> showAppList(homeAppFlag(location), hasApp, true)
-                2 -> showAppList(Constants.FLAG_ADD_TO_FOLDER_BASE + location, false, false)
-                3 -> showRemoveFromFolderMenu(anchor, location)
+                2 -> if (isFolder) {
+                    promptFolderNameAndPickApps(location, prefs.getAppName(location), prefs.getFolderApps(location))
+                } else {
+                    showMoveToFolderDialog(location)
+                }
                 4 -> removeHomeApp(location)
                 5 -> {
                     isEditMode = true
@@ -819,10 +832,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             configure = { menu ->
                 if (location > 1) menu.add(android.view.Menu.NONE, 1, 0, R.string.move_up)
                 if (location < total) menu.add(android.view.Menu.NONE, 2, 1, R.string.move_down)
-                menu.add(android.view.Menu.NONE, 3, 2, R.string.change_app)
-                menu.add(android.view.Menu.NONE, 4, 3, R.string.add_to_folder)
-                if (isFolder) menu.add(android.view.Menu.NONE, 5, 4, R.string.remove_from_folder)
-                menu.add(android.view.Menu.NONE, 6, 5, R.string.remove)
+                if (isFolder) {
+                    menu.add(android.view.Menu.NONE, 4, 2, R.string.edit_folder)
+                } else {
+                    menu.add(android.view.Menu.NONE, 3, 2, R.string.change_app)
+                    menu.add(android.view.Menu.NONE, 4, 3, R.string.move_to_folder)
+                }
+                menu.add(android.view.Menu.NONE, 6, 4, R.string.remove)
             }
         ) { item ->
             when (item.itemId) {
@@ -835,11 +851,122 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                     populateHomeScreen(true)
                 }
                 3 -> showAppList(homeAppFlag(location), true, true)
-                4 -> showAppList(Constants.FLAG_ADD_TO_FOLDER_BASE + location, false, false)
-                5 -> showRemoveFromFolderMenu(anchor, location)
+                4 -> if (isFolder) {
+                    promptFolderNameAndPickApps(location, prefs.getAppName(location), prefs.getFolderApps(location))
+                } else {
+                    showMoveToFolderDialog(location)
+                }
                 6 -> removeHomeApp(location)
             }
         }
+    }
+
+    private fun showMoveToFolderDialog(location: Int) {
+        val existingFolders = (1..12).filter { it != location && prefs.isFolder(it) }
+        val labels = existingFolders.map {
+            prefs.getAppName(it).ifEmpty { getString(R.string.folder) }
+        } + getString(R.string.new_folder)
+
+        val currentApp = Prefs.HomeFolderApp(
+            name = prefs.getAppName(location),
+            appPackage = prefs.getAppPackage(location),
+            activityClassName = prefs.getAppActivityClassName(location),
+            user = prefs.getAppUser(location),
+        )
+
+        androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle(R.string.move_to_folder)
+            .setItems(labels.toTypedArray()) { _, which ->
+                if (which < existingFolders.size) {
+                    val targetSlot = existingFolders[which]
+                    val apps = prefs.getFolderApps(targetSlot)
+                    if (apps.none { it.appPackage == currentApp.appPackage && it.user == currentApp.user }) {
+                        apps.add(currentApp)
+                        prefs.setFolderApps(targetSlot, apps)
+                    }
+                    prefs.clearHomeApp(location)
+                    prefs.compactHomeApps()
+                    populateHomeScreen(true)
+                } else {
+                    promptFolderNameAndPickApps(location, "", listOf(currentApp))
+                }
+            }
+            .show()
+    }
+
+    private fun promptFolderNameAndPickApps(
+        slot: Int,
+        initialName: String,
+        preselected: List<Prefs.HomeFolderApp>,
+    ) {
+        val input = android.widget.EditText(requireContext()).apply {
+            hint = getString(R.string.folder_name)
+            setText(initialName)
+            setSingleLine()
+            val pad = 20.dpToPx()
+            setPadding(pad, pad, pad, pad)
+        }
+        androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle(if (initialName.isEmpty()) R.string.new_folder else R.string.edit_folder)
+            .setView(input)
+            .setPositiveButton(R.string.okay) { _, _ ->
+                val name = input.text.toString().trim().ifEmpty { getString(R.string.folder) }
+                showFolderAppsChecklist(slot, name, preselected)
+            }
+            .setNegativeButton(R.string.close, null)
+            .show()
+    }
+
+    private fun showFolderAppsChecklist(
+        slot: Int,
+        folderName: String,
+        preselected: List<Prefs.HomeFolderApp>,
+    ) {
+        val allApps = (viewModel.appList.value ?: emptyList())
+            .filterIsInstance<app.olauncher.data.AppModel.App>()
+            .sortedBy { it.appLabel.lowercase() }
+        if (allApps.isEmpty()) {
+            viewModel.getAppList(true)
+            return
+        }
+        val preKeys = preselected.map { "${it.appPackage}|${it.user}" }.toSet()
+        val labels = allApps.map { it.appLabel }.toTypedArray()
+        val checked = BooleanArray(allApps.size) { idx ->
+            val app = allApps[idx]
+            "${app.appPackage}|${app.user}" in preKeys
+        }
+
+        androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle(folderName)
+            .setMultiChoiceItems(labels, checked) { _, which, isChecked ->
+                checked[which] = isChecked
+            }
+            .setPositiveButton(R.string.save) { _, _ ->
+                val selected = allApps.indices
+                    .filter { checked[it] }
+                    .map { idx ->
+                        val app = allApps[idx]
+                        Prefs.HomeFolderApp(
+                            name = app.appLabel,
+                            appPackage = app.appPackage,
+                            activityClassName = app.activityClassName ?: "",
+                            user = app.user.toString(),
+                        )
+                    }
+                when (selected.size) {
+                    0 -> removeHomeApp(slot)
+                    else -> {
+                        prefs.setAppName(slot, folderName)
+                        prefs.setAppPackage(slot, selected.first().appPackage)
+                        prefs.setAppActivityClassName(slot, selected.first().activityClassName)
+                        prefs.setAppUser(slot, selected.first().user)
+                        prefs.setFolderApps(slot, selected)
+                        populateHomeScreen(true)
+                    }
+                }
+            }
+            .setNegativeButton(R.string.close, null)
+            .show()
     }
 
     private fun removeHomeApp(location: Int) {

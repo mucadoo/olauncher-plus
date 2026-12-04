@@ -246,4 +246,9 @@
     <string name="move_up">Przesuń w górę</string>
     <string name="move_down">Przesuń w dół</string>
     <string name="done">Gotowe</string>
+    <string name="new_folder">+ Folder</string>
+    <string name="folder_name">Nazwa folderu</string>
+    <string name="move_to_folder">Przenieś do folderu</string>
+    <string name="edit_folder">Edytuj folder</string>
+    <string name="save">Zapisz</string>
 </resources><!-- Polish -->

@@ -241,4 +241,9 @@
     <string name="move_up">上移</string>
     <string name="move_down">下移</string>
     <string name="done">完成</string>
+    <string name="new_folder">+ 資料夾</string>
+    <string name="folder_name">資料夾名稱</string>
+    <string name="move_to_folder">移至資料夾</string>
+    <string name="edit_folder">編輯資料夾</string>
+    <string name="save">儲存</string>
 </resources><!-- Chinese (Taiwan) -->

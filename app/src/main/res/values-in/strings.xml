@@ -246,4 +246,9 @@
     <string name="move_up">Pindah ke atas</string>
     <string name="move_down">Pindah ke bawah</string>
     <string name="done">Selesai</string>
+    <string name="new_folder">+ Folder</string>
+    <string name="folder_name">Nama folder</string>
+    <string name="move_to_folder">Pindahkan ke folder</string>
+    <string name="edit_folder">Edit folder</string>
+    <string name="save">Simpan</string>
 </resources><!-- Indonesian -->

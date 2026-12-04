@@ -247,4 +247,9 @@
     <string name="move_up">ऊपर ले जाएं</string>
     <string name="move_down">नीचे ले जाएं</string>
     <string name="done">हो गया</string>
+    <string name="new_folder">+ फ़ोल्डर</string>
+    <string name="folder_name">फ़ोल्डर का नाम</string>
+    <string name="move_to_folder">फ़ोल्डर में ले जाएं</string>
+    <string name="edit_folder">फ़ोल्डर संपादित करें</string>
+    <string name="save">सहेजें</string>
 </resources>

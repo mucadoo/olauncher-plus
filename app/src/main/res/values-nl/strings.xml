@@ -248,4 +248,9 @@
     <string name="move_up">Omhoog verplaatsen</string>
     <string name="move_down">Omlaag verplaatsen</string>
     <string name="done">Klaar</string>
+    <string name="new_folder">+ Map</string>
+    <string name="folder_name">Mapnaam</string>
+    <string name="move_to_folder">Verplaatsen naar map</string>
+    <string name="edit_folder">Map bewerken</string>
+    <string name="save">Opslaan</string>
 </resources><!-- Dutch -->

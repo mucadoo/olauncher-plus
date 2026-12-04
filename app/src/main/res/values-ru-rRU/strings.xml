@@ -246,4 +246,9 @@
     <string name="move_up">Переместить вверх</string>
     <string name="move_down">Переместить вниз</string>
     <string name="done">Готово</string>
+    <string name="new_folder">+ Папка</string>
+    <string name="folder_name">Название папки</string>
+    <string name="move_to_folder">Переместить в папку</string>
+    <string name="edit_folder">Изменить папку</string>
+    <string name="save">Сохранить</string>
 </resources><!-- Russian -->

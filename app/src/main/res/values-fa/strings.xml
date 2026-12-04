@@ -246,4 +246,9 @@
     <string name="move_up">انتقال به بالا</string>
     <string name="move_down">انتقال به پایین</string>
     <string name="done">انجام شد</string>
+    <string name="new_folder">+ پوشه</string>
+    <string name="folder_name">نام پوشه</string>
+    <string name="move_to_folder">انتقال به پوشه</string>
+    <string name="edit_folder">ویرایش پوشه</string>
+    <string name="save">ذخیره</string>
 </resources>

@@ -248,4 +248,9 @@
     <string name="move_up">Mozgatás fel</string>
     <string name="move_down">Mozgatás le</string>
     <string name="done">Kész</string>
+    <string name="new_folder">+ Mappa</string>
+    <string name="folder_name">Mappa neve</string>
+    <string name="move_to_folder">Áthelyezés mappába</string>
+    <string name="edit_folder">Mappa szerkesztése</string>
+    <string name="save">Mentés</string>
 </resources><!-- Hungarian -->

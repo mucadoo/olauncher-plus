@@ -247,4 +247,9 @@
     <string name="move_up">Flytta upp</string>
     <string name="move_down">Flytta ned</string>
     <string name="done">Klar</string>
+    <string name="new_folder">+ Mapp</string>
+    <string name="folder_name">Mappnamn</string>
+    <string name="move_to_folder">Flytta till mapp</string>
+    <string name="edit_folder">Redigera mapp</string>
+    <string name="save">Spara</string>
 </resources><!-- Swedish -->

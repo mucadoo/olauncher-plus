@@ -247,4 +247,9 @@
     <string name="move_up">Pomakni gore</string>
     <string name="move_down">Pomakni dolje</string>
     <string name="done">Gotovo</string>
+    <string name="new_folder">+ Mapa</string>
+    <string name="folder_name">Naziv mape</string>
+    <string name="move_to_folder">Premjesti u mapu</string>
+    <string name="edit_folder">Uredi mapu</string>
+    <string name="save">Spremi</string>
 </resources><!-- Croatian -->

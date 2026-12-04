@@ -245,4 +245,9 @@
     <string name="move_up">Sposta su</string>
     <string name="move_down">Sposta giù</string>
     <string name="done">Fine</string>
+    <string name="new_folder">+ Cartella</string>
+    <string name="folder_name">Nome cartella</string>
+    <string name="move_to_folder">Sposta nella cartella</string>
+    <string name="edit_folder">Modifica cartella</string>
+    <string name="save">Salva</string>
 </resources><!-- Italian -->

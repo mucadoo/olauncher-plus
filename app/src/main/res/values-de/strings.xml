@@ -246,4 +246,9 @@
     <string name="move_up">Nach oben</string>
     <string name="move_down">Nach unten</string>
     <string name="done">Fertig</string>
+    <string name="new_folder">+ Ordner</string>
+    <string name="folder_name">Ordnername</string>
+    <string name="move_to_folder">In Ordner verschieben</string>
+    <string name="edit_folder">Ordner bearbeiten</string>
+    <string name="save">Speichern</string>
 </resources>
