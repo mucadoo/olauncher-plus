@@ -124,6 +124,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateBoldFont()
         populateFontFamily()
         populateAlignment()
+        populateHomeAppSpacing()
         populateAppListAlignment()
         populateAlphabetIndex()
         populateAppDrawerSearch()
@@ -160,6 +161,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.dailyWallpaperUrl -> requireContext().openUrl(prefs.dailyWallpaperUrl)
             R.id.dailyWallpaper -> toggleDailyWallpaperUpdate()
             R.id.alignment -> showAlignmentMenu(view)
+            R.id.homeAppSpacingValue -> showHomeAppSpacingMenu(view)
             R.id.appListAlignment -> showAppListAlignmentMenu(view)
             R.id.alphabetIndexToggle -> toggleAlphabetIndex()
             R.id.appDrawerSearchToggle -> toggleAppDrawerSearch()
@@ -241,6 +243,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.dailyWallpaperUrl.setOnClickListener(this)
         binding.dailyWallpaper.setOnClickListener(this)
         binding.alignment.setOnClickListener(this)
+        binding.homeAppSpacingValue.setOnClickListener(this)
         binding.appListAlignment.setOnClickListener(this)
         binding.alphabetIndexToggle.setOnClickListener(this)
         binding.appDrawerSearchToggle.setOnClickListener(this)
@@ -798,6 +801,34 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             Gravity.CENTER -> binding.alignment.text = getString(R.string.center)
             Gravity.END -> binding.alignment.text = getString(R.string.right)
         }
+    }
+
+    private fun showHomeAppSpacingMenu(anchor: View) {
+        val options = listOf(
+            0 to R.string.spacing_compact,
+            1 to R.string.spacing_normal,
+            2 to R.string.spacing_relaxed,
+        )
+        anchor.showPopupMenu(
+            configure = { menu ->
+                options.forEachIndexed { index, (id, labelRes) ->
+                    menu.add(Menu.NONE, id, index, labelRes)
+                }
+            }
+        ) { item ->
+            prefs.homeAppSpacing = item.itemId
+            populateHomeAppSpacing()
+        }
+    }
+
+    private fun populateHomeAppSpacing() {
+        binding.homeAppSpacingValue.text = getString(
+            when (prefs.homeAppSpacing) {
+                0 -> R.string.spacing_compact
+                2 -> R.string.spacing_relaxed
+                else -> R.string.spacing_normal
+            }
+        )
     }
 
     private fun updateAppListAlignment(gravity: Int) {

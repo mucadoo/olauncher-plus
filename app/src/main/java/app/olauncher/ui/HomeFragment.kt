@@ -85,6 +85,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     override fun onResume() {
         super.onResume()
         populateHomeScreen(false)
+        applyHomeAppSpacing()
         binding.googleSearch.isVisible = prefs.showGoogleSearch
         viewModel.isOlauncherDefault()
         if (prefs.showStatusBar) showStatusBar()
@@ -524,6 +525,18 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             ),
             Constants.FLAG_LAUNCH_APP
         )
+    }
+
+    private fun applyHomeAppSpacing() {
+        val paddingPx = when (prefs.homeAppSpacing) {
+            0 -> 8.dpToPx()
+            2 -> 22.dpToPx()
+            else -> 14.dpToPx()
+        }
+        for (i in 1..8) {
+            val v = homeAppView(i)
+            v.setPadding(v.paddingLeft, paddingPx, v.paddingRight, paddingPx)
+        }
     }
 
     private fun homeAppView(location: Int): View = when (location) {
