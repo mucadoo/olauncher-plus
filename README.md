@@ -23,6 +23,10 @@ A minimal, distraction-free Android launcher based on [Olauncher](https://github
 - **Optional app icons**: Show minimal app icons in the app drawer (**Settings → Appearance → App icons**).
 - **Daily app usage time**: Display today's usage time next to apps in the drawer (**Settings → Appearance → App usage time**).
 - **Up to 12 home screen apps**: Expanded pinned home screen slots from 8 to 12.
+- **Custom clock format**: Choose System, 12-hour, or 24-hour clock format (**Settings → Home screen → Clock format**).
+- **Monochrome app icons**: Optional grayscale filter for app drawer icons (**Settings → Appearance → Monochrome icons**).
+- **Custom search engine**: Choose Google, DuckDuckGo, Brave, or Startpage (**Settings → Home screen → Search engine**).
+- **App drawer sort order**: Sort the app list by A–Z, Z–A, or Most used (**Settings → Appearance → App list sort**).
 
 ## Building
 
