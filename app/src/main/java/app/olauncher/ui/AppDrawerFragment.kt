@@ -252,6 +252,16 @@ class AppDrawerFragment : BaseFragment() {
 
         binding.recyclerView.layoutManager = linearLayoutManager
         binding.recyclerView.adapter = adapter
+        binding.alphabetIndex.visibility = if (prefs.showAlphabetIndex) View.VISIBLE else View.GONE
+        binding.alphabetIndex.onLetterSelected = { letter ->
+            val index = adapter.appFilteredList.indexOfFirst { app ->
+                app.appLabel.isNotEmpty() && app.appLabel.first().uppercaseChar() >= letter
+            }
+            if (index >= 0) {
+                binding.search.hideKeyboard()
+                linearLayoutManager.scrollToPositionWithOffset(index, 0)
+            }
+        }
         binding.recyclerView.addOnScrollListener(getRecyclerViewOnScrollListener())
         binding.recyclerView.itemAnimator = null
         if (requireContext().isEinkDisplay())

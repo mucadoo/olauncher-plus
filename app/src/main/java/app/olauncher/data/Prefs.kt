@@ -44,6 +44,7 @@ class Prefs(context: Context) {
     private val TEXT_SIZE_SCALE = "TEXT_SIZE_SCALE"
     private val BOLD_FONT = "BOLD_FONT"
     private val FONT_FAMILY = "FONT_FAMILY"
+    private val SHOW_ALPHABET_INDEX = "SHOW_ALPHABET_INDEX"
     private val PRO_MESSAGE_SHOWN = "PRO_MESSAGE_SHOWN"
     private val HIDE_SET_DEFAULT_LAUNCHER = "HIDE_SET_DEFAULT_LAUNCHER"
     private val SCREEN_TIME_LAST_UPDATED = "SCREEN_TIME_LAST_UPDATED"
@@ -230,6 +231,10 @@ class Prefs(context: Context) {
     var fontFamily: Int
         get() = prefs.getInt(FONT_FAMILY, Constants.FontFamily.LIGHT)
         set(value) = prefs.edit { putInt(FONT_FAMILY, value).apply() }
+
+    var showAlphabetIndex: Boolean
+        get() = prefs.getBoolean(SHOW_ALPHABET_INDEX, true)
+        set(value) = prefs.edit { putBoolean(SHOW_ALPHABET_INDEX, value).apply() }
 
     var proMessageShown: Boolean
         get() = prefs.getBoolean(PRO_MESSAGE_SHOWN, false)

@@ -125,6 +125,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateFontFamily()
         populateAlignment()
         populateAppListAlignment()
+        populateAlphabetIndex()
         populateGoogleSearch()
         populateBattery()
         populateDateFormat()
@@ -158,6 +159,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.dailyWallpaper -> toggleDailyWallpaperUpdate()
             R.id.alignment -> showAlignmentMenu(view)
             R.id.appListAlignment -> showAppListAlignmentMenu(view)
+            R.id.alphabetIndexToggle -> toggleAlphabetIndex()
             R.id.googleSearchToggle -> toggleGoogleSearch()
             R.id.showBatteryToggle -> toggleBattery()
             R.id.dateFormatValue -> showDateFormatMenu(view)
@@ -236,6 +238,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.dailyWallpaper.setOnClickListener(this)
         binding.alignment.setOnClickListener(this)
         binding.appListAlignment.setOnClickListener(this)
+        binding.alphabetIndexToggle.setOnClickListener(this)
         binding.googleSearchToggle.setOnClickListener(this)
         binding.showBatteryToggle.setOnClickListener(this)
         binding.dateFormatValue.setOnClickListener(this)
@@ -418,6 +421,15 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateGoogleSearch() {
         binding.googleSearchToggle.text = getString(if (prefs.showGoogleSearch) R.string.on else R.string.off)
+    }
+
+    private fun toggleAlphabetIndex() {
+        prefs.showAlphabetIndex = !prefs.showAlphabetIndex
+        populateAlphabetIndex()
+    }
+
+    private fun populateAlphabetIndex() {
+        binding.alphabetIndexToggle.text = getString(if (prefs.showAlphabetIndex) R.string.on else R.string.off)
     }
 
     private val dateFormats = listOf("EEE, d MMM", "EEEE, d MMM", "dd/MM/yyyy", "MMM d")
