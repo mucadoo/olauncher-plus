@@ -663,6 +663,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun onHomeAppLongClicked(anchor: View, location: Int) {
+        if (isEditMode) {
+            showEditAppMenu(anchor, location)
+            return
+        }
         val hasApp = prefs.getAppName(location).isNotEmpty()
         val isFolder = prefs.isFolder(location)
         if (!hasApp && !isFolder) {
