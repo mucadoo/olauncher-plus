@@ -19,6 +19,10 @@ A minimal, distraction-free Android launcher based on [Olauncher](https://github
 - **OLED black & custom text colors**: Pure `#000000` OLED black mode and custom text accent colors (Default, Green, Amber, Blue, Rose) under **Settings → Appearance**.
 - **Biometric / PIN lock for hidden apps**: Require device authentication before viewing hidden apps (**Settings → Gestures → Lock hidden apps**).
 - **Unread notification dots**: Minimal dot (`•`) next to apps with unread notifications (**Settings → Appearance → Notification dots**).
+- **Wallpaper dim**: Dim the home screen wallpaper (Off, Light, Medium, Dark) for better text contrast (**Settings → Appearance → Wallpaper dim**).
+- **Optional app icons**: Show minimal app icons in the app drawer (**Settings → Appearance → App icons**).
+- **Daily app usage time**: Display today's usage time next to apps in the drawer (**Settings → Appearance → App usage time**).
+- **Up to 12 home screen apps**: Expanded pinned home screen slots from 8 to 12.
 
 ## Building
 
