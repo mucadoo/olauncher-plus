@@ -16,6 +16,7 @@ import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
 import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.os.bundleOf
 import androidx.lifecycle.ViewModelProvider
@@ -62,6 +63,37 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     private val binding get() = _binding!!
     private val showPentastic = System.currentTimeMillis() % 2 == 0L
     private var dialog: OlDialog? = null
+
+    private val exportBackupLauncher =
+        registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
+            if (uri == null) return@registerForActivityResult
+            try {
+                requireContext().contentResolver.openOutputStream(uri)?.use { out ->
+                    out.write(prefs.exportToJson().toByteArray(Charsets.UTF_8))
+                }
+                requireContext().showToast(R.string.backup_saved)
+            } catch (e: Exception) {
+                e.printStackTrace()
+                requireContext().showToast(R.string.backup_failed)
+            }
+        }
+
+    private val importBackupLauncher =
+        registerForActivityResult(ActivityResultContracts.OpenDocument()) { uri ->
+            if (uri == null) return@registerForActivityResult
+            try {
+                val json = requireContext().contentResolver.openInputStream(uri)?.bufferedReader()?.use { it.readText() }
+                if (json != null && prefs.importFromJson(json)) {
+                    requireContext().showToast(R.string.backup_restored)
+                    requireActivity().recreate()
+                } else {
+                    requireContext().showToast(R.string.backup_failed)
+                }
+            } catch (e: Exception) {
+                e.printStackTrace()
+                requireContext().showToast(R.string.backup_failed)
+            }
+        }
 
     override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?, savedInstanceState: Bundle?): View {
         _binding = FragmentSettingsBinding.inflate(inflater, container, false)
@@ -112,6 +144,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         when (view.id) {
             R.id.olauncherHiddenApps -> showHiddenApps()
             R.id.moreFeatures -> viewModel.showDialog.postValue(Constants.Dialog.PRO_MESSAGE)
+            R.id.backupSettings -> exportBackupLauncher.launch("olauncher_backup.json")
+            R.id.restoreSettings -> importBackupLauncher.launch(arrayOf("application/json", "*/*"))
             R.id.screenTimeOnOff -> viewModel.showDialog.postValue(Constants.Dialog.DIGITAL_WELLBEING)
             R.id.appInfo -> openAppInfo(requireContext(), Process.myUserHandle(), BuildConfig.APPLICATION_ID)
             R.id.setLauncher -> viewModel.resetLauncherLiveData.call()
@@ -190,6 +224,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.setLauncher.setOnClickListener(this)
         binding.aboutOlauncher.setOnClickListener(this)
         binding.moreFeatures.setOnClickListener(this)
+        binding.backupSettings.setOnClickListener(this)
+        binding.restoreSettings.setOnClickListener(this)
         binding.autoShowKeyboard.setOnClickListener(this)
         binding.toggleLock.setOnClickListener(this)
         // Home button for recents feature disabled

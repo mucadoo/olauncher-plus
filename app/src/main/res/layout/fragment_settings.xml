@@ -90,6 +90,26 @@
                     android:layout_marginBottom="8dp"
                     android:text="@string/more_features" />
 
+                <TextView
+                    android:id="@+id/backupSettings"
+                    style="@style/TextSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/backup_settings" />
+
+                <TextView
+                    android:id="@+id/restoreSettings"
+                    style="@style/TextSmall"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="16dp"
+                    android:layout_marginBottom="8dp"
+                    android:text="@string/restore_settings" />
+
             </LinearLayout>
 
             <LinearLayout

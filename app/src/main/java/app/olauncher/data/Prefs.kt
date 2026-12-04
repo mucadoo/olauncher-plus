@@ -5,6 +5,8 @@ import android.content.SharedPreferences
 import android.view.Gravity
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.edit
+import org.json.JSONArray
+import org.json.JSONObject
 
 class Prefs(context: Context) {
     private val PREFS_FILENAME = "app.olauncher"
@@ -669,4 +671,73 @@ class Prefs(context: Context) {
     fun getAppRenameLabel(appPackage: String): String = prefs.getString(appPackage, "").toString()
 
     fun setAppRenameLabel(appPackage: String, renameLabel: String) = prefs.edit { putString(appPackage, renameLabel) }
+
+    fun exportToJson(): String {
+        val root = JSONObject()
+        for ((key, value) in prefs.all) {
+            if (value == null) continue
+            val entry = JSONObject()
+            when (value) {
+                is Boolean -> {
+                    entry.put("type", "boolean")
+                    entry.put("value", value)
+                }
+                is Int -> {
+                    entry.put("type", "int")
+                    entry.put("value", value)
+                }
+                is Long -> {
+                    entry.put("type", "long")
+                    entry.put("value", value)
+                }
+                is Float -> {
+                    entry.put("type", "float")
+                    entry.put("value", value.toDouble())
+                }
+                is String -> {
+                    entry.put("type", "string")
+                    entry.put("value", value)
+                }
+                is Set<*> -> {
+                    entry.put("type", "string_set")
+                    val arr = JSONArray()
+                    value.filterIsInstance<String>().forEach { arr.put(it) }
+                    entry.put("value", arr)
+                }
+            }
+            if (entry.has("type")) root.put(key, entry)
+        }
+        return root.toString(2)
+    }
+
+    fun importFromJson(json: String): Boolean {
+        return try {
+            val root = JSONObject(json)
+            prefs.edit {
+                clear()
+                val keys = root.keys()
+                while (keys.hasNext()) {
+                    val key = keys.next()
+                    val entry = root.optJSONObject(key) ?: continue
+                    when (entry.optString("type")) {
+                        "boolean" -> putBoolean(key, entry.getBoolean("value"))
+                        "int" -> putInt(key, entry.getInt("value"))
+                        "long" -> putLong(key, entry.getLong("value"))
+                        "float" -> putFloat(key, entry.getDouble("value").toFloat())
+                        "string" -> putString(key, entry.getString("value"))
+                        "string_set" -> {
+                            val arr = entry.getJSONArray("value")
+                            val set = mutableSetOf<String>()
+                            for (i in 0 until arr.length()) set.add(arr.getString(i))
+                            putStringSet(key, set)
+                        }
+                    }
+                }
+            }
+            true
+        } catch (e: Exception) {
+            e.printStackTrace()
+            false
+        }
+    }
 }
