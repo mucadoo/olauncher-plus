@@ -238,4 +238,6 @@
     <string name="update_failed">Échec de la mise à jour</string>
     <string name="auto_open_single_result">Ouvrir automatiquement si un seul résultat</string>
     <string name="advanced">Avancé</string>
+    <string name="weather_icon">Icône météo</string>
+    <string name="weather_unit">Unité de température</string>
 </resources><!-- French -->

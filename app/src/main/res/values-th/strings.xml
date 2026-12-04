@@ -240,4 +240,6 @@
     <string name="update_failed">การอัปเดตล้มเหลว</string>
     <string name="auto_open_single_result">เปิดอัตโนมัติเมื่อมีผลลัพธ์เดียว</string>
     <string name="advanced">ขั้นสูง</string>
+    <string name="weather_icon">ไอคอนสภาพอากาศ</string>
+    <string name="weather_unit">หน่วยอุณหภูมิ</string>
 </resources>

@@ -239,4 +239,6 @@
     <string name="update_failed">Update fehlgeschlagen</string>
     <string name="auto_open_single_result">Einzelnes Ergebnis automatisch öffnen</string>
     <string name="advanced">Erweitert</string>
+    <string name="weather_icon">Wettersymbol</string>
+    <string name="weather_unit">Temperatureinheit</string>
 </resources>

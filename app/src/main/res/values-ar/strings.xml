@@ -237,4 +237,6 @@
     <string name="update_failed">فشل التحديث</string>
     <string name="auto_open_single_result">فتح تلقائي للنتيجة الوحيدة</string>
     <string name="advanced">متقدم</string>
+    <string name="weather_icon">أيقونة الطقس</string>
+    <string name="weather_unit">وحدة الحرارة</string>
 </resources>

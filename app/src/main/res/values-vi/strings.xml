@@ -240,4 +240,6 @@
     <string name="update_failed">Cập nhật thất bại</string>
     <string name="auto_open_single_result">Tự động mở khi có một kết quả</string>
     <string name="advanced">Nâng cao</string>
+    <string name="weather_icon">Biểu tượng thời tiết</string>
+    <string name="weather_unit">Đơn vị nhiệt độ</string>
 </resources>

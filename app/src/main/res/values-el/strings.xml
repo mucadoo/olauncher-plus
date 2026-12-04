@@ -240,4 +240,6 @@
     <string name="update_failed">Η ενημέρωση απέτυχε</string>
     <string name="auto_open_single_result">Αυτόματο άνοιγμα μοναδικού αποτελέσματος</string>
     <string name="advanced">Για προχωρημένους</string>
+    <string name="weather_icon">Εικονίδιο καιρού</string>
+    <string name="weather_unit">Μονάδα θερμοκρασίας</string>
 </resources>

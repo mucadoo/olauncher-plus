@@ -233,4 +233,6 @@
     <string name="update_failed">업데이트 실패</string>
     <string name="auto_open_single_result">검색 결과가 하나면 자동 실행</string>
     <string name="advanced">고급</string>
+    <string name="weather_icon">날씨 아이콘</string>
+    <string name="weather_unit">온도 단위</string>
 </resources>

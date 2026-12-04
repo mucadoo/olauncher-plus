@@ -239,4 +239,6 @@
     <string name="update_failed">Помилка оновлення</string>
     <string name="auto_open_single_result">Автовідкриття єдиного результату</string>
     <string name="advanced">Додатково</string>
+    <string name="weather_icon">Значок погоди</string>
+    <string name="weather_unit">Одиниця температури</string>
 </resources><!-- Ukrainian -->

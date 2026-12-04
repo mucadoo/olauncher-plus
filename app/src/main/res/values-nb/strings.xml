@@ -240,4 +240,6 @@
     <string name="update_failed">Oppdatering mislyktes</string>
     <string name="auto_open_single_result">Åpne automatisk ved ett resultat</string>
     <string name="advanced">Avansert</string>
+    <string name="weather_icon">Værikon</string>
+    <string name="weather_unit">Temperaturenhet</string>
 </resources>

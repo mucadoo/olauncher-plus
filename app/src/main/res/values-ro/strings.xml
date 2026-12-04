@@ -240,4 +240,6 @@
     <string name="update_failed">Actualizarea a eșuat</string>
     <string name="auto_open_single_result">Deschide automat rezultatul unic</string>
     <string name="advanced">Avansat</string>
+    <string name="weather_icon">Pictogramă vreme</string>
+    <string name="weather_unit">Unitate de temperatură</string>
 </resources>

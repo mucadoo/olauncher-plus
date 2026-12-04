@@ -234,4 +234,6 @@
     <string name="update_failed">更新失敗</string>
     <string name="auto_open_single_result">單一搜尋結果自動開啟</string>
     <string name="advanced">進階</string>
+    <string name="weather_icon">天氣圖示</string>
+    <string name="weather_unit">溫度單位</string>
 </resources><!-- Chinese (Taiwan) -->

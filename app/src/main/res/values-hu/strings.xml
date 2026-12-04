@@ -241,4 +241,6 @@
     <string name="update_failed">A frissítés sikertelen</string>
     <string name="auto_open_single_result">Egyetlen találat automatikus megnyitása</string>
     <string name="advanced">Speciális</string>
+    <string name="weather_icon">Időjárás ikon</string>
+    <string name="weather_unit">Hőmérséklet mértékegysége</string>
 </resources><!-- Hungarian -->

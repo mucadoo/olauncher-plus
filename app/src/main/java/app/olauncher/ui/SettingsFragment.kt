@@ -62,18 +62,13 @@ import org.xmlpull.v1.XmlPullParser
 import java.util.Date
 import java.util.Locale
 
-private const val WEATHER_UNIT_ITEM = 100
-
 // Weather display formats: menu id to label. Ids match Prefs.weatherFormat, see WeatherHelper.
 private val weatherFormats = listOf(
     1 to R.string.weather_temp,
-    2 to R.string.weather_icon_temp,
     3 to R.string.weather_cond_temp,
     4 to R.string.weather_temp_humidity,
     5 to R.string.weather_minmax,
-    6 to R.string.weather_icon_minmax,
     7 to R.string.weather_temp_minmax,
-    8 to R.string.weather_icon_temp_minmax,
 )
 
 class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListener {
@@ -184,6 +179,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateSearchEngine()
         populateBattery()
         populateWeather()
+        populateWeatherIcon()
+        populateWeatherUnit()
         populateDateFormat()
         populateClockFormat()
         populateStatusBar()
@@ -245,6 +242,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.searchEngineValue -> showSearchEngineMenu(view)
             R.id.showBatteryToggle -> toggleBattery()
             R.id.showWeatherToggle -> showWeatherMenu(view)
+            R.id.weatherIconToggle -> toggleWeatherIcon()
+            R.id.weatherUnitToggle -> toggleWeatherUnit()
             R.id.dateFormatValue -> showDateFormatMenu(view)
             R.id.clockFormatValue -> showClockFormatMenu(view)
             R.id.statusBar -> toggleStatusBar()
@@ -321,6 +320,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.searchEngineValue.setOnClickListener(this)
         binding.showBatteryToggle.setOnClickListener(this)
         binding.showWeatherToggle.setOnClickListener(this)
+        binding.weatherIconToggle.setOnClickListener(this)
+        binding.weatherUnitToggle.setOnClickListener(this)
         binding.dateFormatValue.setOnClickListener(this)
         binding.clockFormatValue.setOnClickListener(this)
         binding.statusBar.setOnClickListener(this)
@@ -713,24 +714,39 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 weatherFormats.forEachIndexed { index, (format, labelRes) ->
                     menu.add(Menu.NONE, format, index + 1, getString(labelRes))
                 }
-                menu.add(Menu.NONE, WEATHER_UNIT_ITEM, weatherFormats.size + 1, getString(R.string.weather_switch_unit))
             }
         ) { item ->
             when (item.itemId) {
                 0 -> {
                     prefs.showWeather = false
                     populateWeather()
-                }
-                WEATHER_UNIT_ITEM -> {
-                    prefs.weatherUnit = if (prefs.weatherUnit == 0) 1 else 0
-                    prefs.weatherLastUpdated = 0L
-                    prefs.weatherCache = ""
-                    populateWeather()
+                    viewModel.toggleDateTime()
                 }
                 else -> selectWeatherFormat(item.itemId)
             }
-            viewModel.toggleDateTime()
         }
+    }
+
+    private fun toggleWeatherIcon() {
+        prefs.showWeatherIcon = !prefs.showWeatherIcon
+        populateWeatherIcon()
+        viewModel.toggleDateTime()
+    }
+
+    private fun populateWeatherIcon() {
+        binding.weatherIconToggle.text = getString(if (prefs.showWeatherIcon) R.string.on else R.string.off)
+    }
+
+    private fun toggleWeatherUnit() {
+        prefs.weatherUnit = if (prefs.weatherUnit == 0) 1 else 0
+        prefs.weatherLastUpdated = 0L
+        prefs.weatherCache = ""
+        populateWeatherUnit()
+        viewModel.toggleDateTime()
+    }
+
+    private fun populateWeatherUnit() {
+        binding.weatherUnitToggle.text = if (prefs.weatherUnit == 1) "°F" else "°C"
     }
 
     // Weather needs the approximate location, so ask for it the first time a weather format is picked.
@@ -760,9 +776,14 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             binding.showWeatherToggle.text = getString(R.string.off)
             return
         }
-        val label = getString(weatherFormats.firstOrNull { it.first == prefs.weatherFormat }?.second ?: R.string.weather_temp)
-        val unit = if (prefs.weatherUnit == 1) "°F" else "°C"
-        binding.showWeatherToggle.text = "$label ($unit)"
+        val normalized = when (prefs.weatherFormat) {
+            2 -> 1
+            6 -> 5
+            8 -> 7
+            else -> prefs.weatherFormat
+        }
+        val label = getString(weatherFormats.firstOrNull { it.first == normalized }?.second ?: R.string.weather_temp)
+        binding.showWeatherToggle.text = label
     }
 
     private fun showDateFormatMenu(anchor: View) {

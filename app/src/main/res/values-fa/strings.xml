@@ -239,4 +239,6 @@
     <string name="update_failed">به‌روزرسانی ناموفق بود</string>
     <string name="auto_open_single_result">باز کردن خودکار تنها نتیجه</string>
     <string name="advanced">پیشرفته</string>
+    <string name="weather_icon">آیکون آب‌وهوا</string>
+    <string name="weather_unit">واحد دما</string>
 </resources>

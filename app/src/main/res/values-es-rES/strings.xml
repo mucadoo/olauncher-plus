@@ -238,4 +238,6 @@
     <string name="update_failed">Error al actualizar</string>
     <string name="auto_open_single_result">Abrir automáticamente si hay un resultado</string>
     <string name="advanced">Avanzado</string>
+    <string name="weather_icon">Icono del tiempo</string>
+    <string name="weather_unit">Unidad de temperatura</string>
 </resources><!-- Spanish -->

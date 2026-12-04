@@ -240,4 +240,6 @@
     <string name="update_failed">Aktualizace se nezdařila</string>
     <string name="auto_open_single_result">Automaticky otevřít jediný výsledek</string>
     <string name="advanced">Pokročilé</string>
+    <string name="weather_icon">Ikona počasí</string>
+    <string name="weather_unit">Jednotka teploty</string>
 </resources>

@@ -240,4 +240,6 @@
     <string name="update_failed">अपडेट विफल रहा</string>
     <string name="auto_open_single_result">एकमात्र परिणाम स्वतः खोलें</string>
     <string name="advanced">उन्नत</string>
+    <string name="weather_icon">मौसम आइकन</string>
+    <string name="weather_unit">तापमान इकाई</string>
 </resources>

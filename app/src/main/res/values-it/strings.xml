@@ -238,4 +238,6 @@
     <string name="update_failed">Aggiornamento non riuscito</string>
     <string name="auto_open_single_result">Apri automaticamente risultato unico</string>
     <string name="advanced">Avanzate</string>
+    <string name="weather_icon">Icona meteo</string>
+    <string name="weather_unit">Unità di temperatura</string>
 </resources><!-- Italian -->

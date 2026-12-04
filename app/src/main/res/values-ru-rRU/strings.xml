@@ -239,4 +239,6 @@
     <string name="update_failed">Ошибка обновления</string>
     <string name="auto_open_single_result">Автооткрытие единственного результата</string>
     <string name="advanced">Дополнительно</string>
+    <string name="weather_icon">Значок погоды</string>
+    <string name="weather_unit">Единица температуры</string>
 </resources><!-- Russian -->

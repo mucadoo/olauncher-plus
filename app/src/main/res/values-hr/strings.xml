@@ -240,4 +240,6 @@
     <string name="update_failed">Ažuriranje nije uspjelo</string>
     <string name="auto_open_single_result">Automatski otvori jedini rezultat</string>
     <string name="advanced">Napredno</string>
+    <string name="weather_icon">Ikona vremena</string>
+    <string name="weather_unit">Jedinica temperature</string>
 </resources><!-- Croatian -->

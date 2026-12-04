@@ -239,4 +239,6 @@
     <string name="update_failed">Pembaruan gagal</string>
     <string name="auto_open_single_result">Buka otomatis hasil tunggal</string>
     <string name="advanced">Lanjutan</string>
+    <string name="weather_icon">Ikon cuaca</string>
+    <string name="weather_unit">Satuan suhu</string>
 </resources><!-- Indonesian -->

@@ -240,4 +240,6 @@
     <string name="update_failed">Güncelleme başarısız</string>
     <string name="auto_open_single_result">Tek sonucu otomatik aç</string>
     <string name="advanced">Gelişmiş</string>
+    <string name="weather_icon">Hava durumu simgesi</string>
+    <string name="weather_unit">Sıcaklık birimi</string>
 </resources><!-- Turkish -->

@@ -404,7 +404,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         val context = requireContext()
         line.append(" · ")
         val start = line.length
-        if (WeatherHelper.showsIcon(prefs.weatherFormat)) {
+        if (prefs.showWeatherIcon) {
             WeatherHelper.icon(context, weather)?.let { icon ->
                 val size = (binding.date.textSize * 0.9f).roundToInt()
                 icon.setBounds(0, 0, size, size)

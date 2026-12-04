@@ -240,4 +240,6 @@
     <string name="update_failed">Falha na atualização</string>
     <string name="auto_open_single_result">Abrir automaticamente resultado único</string>
     <string name="advanced">Avançado</string>
+    <string name="weather_icon">Ícone do clima</string>
+    <string name="weather_unit">Unidade de temperatura</string>
 </resources><!-- Portuguese -->

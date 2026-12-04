@@ -233,4 +233,6 @@
     <string name="update_failed">העדכון נכשל</string>
     <string name="auto_open_single_result">פתח אוטומטית תוצאה יחידה</string>
     <string name="advanced">מתקדם</string>
+    <string name="weather_icon">סמל מזג אוויר</string>
+    <string name="weather_unit">יחידת טמפרטורה</string>
 </resources>

@@ -239,4 +239,6 @@
     <string name="update_failed">アップデートに失敗しました</string>
     <string name="auto_open_single_result">検索結果が1件なら自動で開く</string>
     <string name="advanced">詳細設定</string>
+    <string name="weather_icon">天気アイコン</string>
+    <string name="weather_unit">温度の単位</string>
 </resources> <!-- Japanese -->

@@ -239,4 +239,6 @@
     <string name="update_failed">更新失败</string>
     <string name="auto_open_single_result">单个搜索结果自动打开</string>
     <string name="advanced">高级</string>
+    <string name="weather_icon">天气图标</string>
+    <string name="weather_unit">温度单位</string>
 </resources><!-- Chinese -->

@@ -239,4 +239,6 @@
     <string name="update_failed">Aktualizacja nie powiodła się</string>
     <string name="auto_open_single_result">Automatycznie otwieraj jedyny wynik</string>
     <string name="advanced">Zaawansowane</string>
+    <string name="weather_icon">Ikona pogody</string>
+    <string name="weather_unit">Jednostka temperatury</string>
 </resources><!-- Polish -->

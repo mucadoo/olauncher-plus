@@ -269,4 +269,6 @@
     <string name="update_failed">Update failed</string>
     <string name="auto_open_single_result">Auto-open single result</string>
     <string name="advanced">Advanced</string>
+    <string name="weather_icon">Weather icon</string>
+    <string name="weather_unit">Temperature unit</string>
 </resources>
