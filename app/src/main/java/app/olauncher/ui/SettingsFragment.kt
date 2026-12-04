@@ -89,6 +89,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateBoldFont()
         populateAlignment()
         populateAppListAlignment()
+        populateGoogleSearch()
         populateStatusBar()
         populateDateTime()
         populateSwipeApps()
@@ -116,6 +117,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.dailyWallpaper -> toggleDailyWallpaperUpdate()
             R.id.alignment -> showAlignmentMenu(view)
             R.id.appListAlignment -> showAppListAlignmentMenu(view)
+            R.id.googleSearchToggle -> toggleGoogleSearch()
             R.id.statusBar -> toggleStatusBar()
             R.id.dateTime -> showDateTimeMenu(view)
             R.id.appThemeText -> showAppThemeMenu(view, showSystem = false)
@@ -187,6 +189,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.dailyWallpaper.setOnClickListener(this)
         binding.alignment.setOnClickListener(this)
         binding.appListAlignment.setOnClickListener(this)
+        binding.googleSearchToggle.setOnClickListener(this)
         binding.statusBar.setOnClickListener(this)
         binding.dateTime.setOnClickListener(this)
         binding.swipeLeftApp.setOnClickListener(this)
@@ -355,6 +358,15 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     private fun toggleStatusBar() {
         prefs.showStatusBar = !prefs.showStatusBar
         populateStatusBar()
+    }
+
+    private fun toggleGoogleSearch() {
+        prefs.showGoogleSearch = !prefs.showGoogleSearch
+        populateGoogleSearch()
+    }
+
+    private fun populateGoogleSearch() {
+        binding.googleSearchToggle.text = getString(if (prefs.showGoogleSearch) R.string.on else R.string.off)
     }
 
     private fun populateStatusBar() {

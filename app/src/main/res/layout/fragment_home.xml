@@ -218,5 +218,6 @@
         android:alpha="0.7"
         android:contentDescription="@string/google_search"
         android:padding="12dp"
-        android:src="@drawable/ic_search" />
+        android:src="@drawable/ic_search"
+        android:visibility="gone" />
 </FrameLayout>
