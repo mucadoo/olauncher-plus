@@ -102,7 +102,8 @@ class MainActivity : AppCompatActivity() {
         }
         onBackPressedDispatcher.addCallback(this, onBackPressedCallback)
 
-        if (prefs.firstOpen) {
+        val isFirstOpen = prefs.firstOpen
+        if (isFirstOpen) {
             viewModel.firstOpen(true)
             prefs.firstOpen = false
             prefs.firstOpenTime = System.currentTimeMillis()
@@ -111,6 +112,7 @@ class MainActivity : AppCompatActivity() {
         }
 
         initObservers(viewModel)
+        if (isFirstOpen) viewModel.showDialog.postValue(Constants.Dialog.ABOUT)
         viewModel.getAppList()
         registerShortcutCallback()
         setupOrientation()
@@ -215,6 +217,10 @@ class MainActivity : AppCompatActivity() {
         }
         viewModel.showDialog.observe(this) {
             when (it) {
+                Constants.Dialog.ABOUT -> {
+                    showMessage(R.string.app_name, R.string.welcome_message, R.string.okay) {}
+                }
+
                 Constants.Dialog.HIDDEN -> {
                     showMessage(R.string.hidden_apps, R.string.hidden_apps_message, R.string.okay) {
                     }

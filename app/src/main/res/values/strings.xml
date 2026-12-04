@@ -115,6 +115,7 @@
     <string name="sort_az">A–Z</string>
     <string name="sort_za">Z–A</string>
     <string name="sort_most_used">Most used</string>
+    <string name="welcome_message">• Swipe up for all apps\n• Long-press home screen for settings\n• Long-press any pinned app to change or create a folder</string>
     <string name="swipe_left_app">Swipe left app</string>
     <string name="swipe_right_app">Swipe right app</string>
     <string name="_0">0</string>
