@@ -57,6 +57,7 @@
     <string name="center">Center</string>
     <string name="home_layout_alignment">App alignment</string>
     <string name="app_list_alignment">App list alignment</string>
+    <string name="google_search">Google Search</string>
     <string name="swipe_left_app">Swipe left app</string>
     <string name="swipe_right_app">Swipe right app</string>
     <string name="_0">0</string>

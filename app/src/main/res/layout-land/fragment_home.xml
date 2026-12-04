@@ -205,4 +205,16 @@
         android:maxLines="1"
         android:text="@string/set_as_default_launcher_u"
         android:visibility="gone" />
+
+    <!-- Minimal Google Search trigger -->
+    <ImageView
+        android:id="@+id/googleSearch"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|center_horizontal"
+        android:layout_marginBottom="24dp"
+        android:alpha="0.7"
+        android:contentDescription="@string/google_search"
+        android:padding="12dp"
+        android:src="@drawable/ic_search" />
 </FrameLayout>

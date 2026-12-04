@@ -107,6 +107,32 @@ fun Context.openSearch(query: String? = null) {
     startActivity(intent)
 }
 
+fun Context.openGoogleSearch() {
+    val googlePackage = "com.google.android.googlequicksearchbox"
+    val intents = listOf(
+        Intent(SearchManager.INTENT_ACTION_GLOBAL_SEARCH).apply {
+            setPackage(googlePackage)
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        },
+        Intent(Intent.ACTION_WEB_SEARCH).apply {
+            setPackage(googlePackage)
+            putExtra(SearchManager.QUERY, "")
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        },
+        Intent(Intent.ACTION_WEB_SEARCH).apply {
+            putExtra(SearchManager.QUERY, "")
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+    )
+    for (intent in intents) {
+        try {
+            startActivity(intent)
+            return
+        } catch (_: Exception) {
+        }
+    }
+}
+
 private var isEinkDevice: Boolean? = null
 
 fun Context.isEinkDisplay(): Boolean {
