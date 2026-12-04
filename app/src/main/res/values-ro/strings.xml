@@ -242,4 +242,9 @@
     <string name="advanced">Avansat</string>
     <string name="weather_icon">Pictogramă vreme</string>
     <string name="weather_unit">Unitate de temperatură</string>
+    <string name="edit_home_apps">Editează aplicațiile de start</string>
+    <string name="add_app">+ Adaugă aplicație</string>
+    <string name="move_up">Mută în sus</string>
+    <string name="move_down">Mută în jos</string>
+    <string name="done">Gata</string>
 </resources>

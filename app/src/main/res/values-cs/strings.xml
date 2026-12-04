@@ -242,4 +242,9 @@
     <string name="advanced">Pokročilé</string>
     <string name="weather_icon">Ikona počasí</string>
     <string name="weather_unit">Jednotka teploty</string>
+    <string name="edit_home_apps">Upravit aplikace na ploše</string>
+    <string name="add_app">+ Přidat aplikaci</string>
+    <string name="move_up">Posunout nahoru</string>
+    <string name="move_down">Posunout dolů</string>
+    <string name="done">Hotovo</string>
 </resources>

@@ -241,4 +241,9 @@
     <string name="advanced">Erweitert</string>
     <string name="weather_icon">Wettersymbol</string>
     <string name="weather_unit">Temperatureinheit</string>
+    <string name="edit_home_apps">Startbildschirm-Apps bearbeiten</string>
+    <string name="add_app">+ App hinzufügen</string>
+    <string name="move_up">Nach oben</string>
+    <string name="move_down">Nach unten</string>
+    <string name="done">Fertig</string>
 </resources>

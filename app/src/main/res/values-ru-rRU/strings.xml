@@ -241,4 +241,9 @@
     <string name="advanced">Дополнительно</string>
     <string name="weather_icon">Значок погоды</string>
     <string name="weather_unit">Единица температуры</string>
+    <string name="edit_home_apps">Изменить приложения на главном экране</string>
+    <string name="add_app">+ Добавить приложение</string>
+    <string name="move_up">Переместить вверх</string>
+    <string name="move_down">Переместить вниз</string>
+    <string name="done">Готово</string>
 </resources><!-- Russian -->

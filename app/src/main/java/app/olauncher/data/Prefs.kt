@@ -744,6 +744,51 @@ class Prefs(context: Context) {
 
     fun isFolder(location: Int): Boolean = getFolderApps(location).isNotEmpty()
 
+    fun isHomeSlotPopulated(location: Int): Boolean =
+        getAppName(location).isNotEmpty() || isFolder(location)
+
+    fun nextFreeHomeAppSlot(): Int? =
+        (1..12).firstOrNull { !isHomeSlotPopulated(it) }
+
+    fun clearHomeApp(location: Int) {
+        setAppName(location, "")
+        setAppPackage(location, "")
+        setAppUser(location, "")
+        setAppActivityClassName(location, "")
+        setIsShortcut(location, false)
+        setShortcutId(location, "")
+        setFolderApps(location, emptyList())
+    }
+
+    fun swapHomeApps(a: Int, b: Int) {
+        if (a == b || a !in 1..12 || b !in 1..12) return
+        val aName = getAppName(a); val aPkg = getAppPackage(a); val aUser = getAppUser(a)
+        val aCls = getAppActivityClassName(a) ?: ""; val aShort = getIsShortcut(a)
+        val aShortId = getShortcutId(a); val aFolder = getFolderApps(a)
+
+        setAppName(a, getAppName(b)); setAppPackage(a, getAppPackage(b)); setAppUser(a, getAppUser(b))
+        setAppActivityClassName(a, getAppActivityClassName(b) ?: ""); setIsShortcut(a, getIsShortcut(b))
+        setShortcutId(a, getShortcutId(b)); setFolderApps(a, getFolderApps(b))
+
+        setAppName(b, aName); setAppPackage(b, aPkg); setAppUser(b, aUser)
+        setAppActivityClassName(b, aCls); setIsShortcut(b, aShort)
+        setShortcutId(b, aShortId); setFolderApps(b, aFolder)
+    }
+
+    fun compactHomeApps() {
+        var write = 1
+        for (read in 1..12) {
+            if (isHomeSlotPopulated(read)) {
+                if (write != read) {
+                    swapHomeApps(write, read)
+                    clearHomeApp(read)
+                }
+                write++
+            }
+        }
+        homeAppsNum = write - 1
+    }
+
     fun getFolderApps(location: Int): MutableList<HomeFolderApp> {
         val raw = prefs.getString(folderKey(location), "") ?: ""
         if (raw.isBlank()) return mutableListOf()

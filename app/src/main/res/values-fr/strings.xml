@@ -240,4 +240,9 @@
     <string name="advanced">Avancé</string>
     <string name="weather_icon">Icône météo</string>
     <string name="weather_unit">Unité de température</string>
+    <string name="edit_home_apps">Modifier les applis d’accueil</string>
+    <string name="add_app">+ Ajouter une appli</string>
+    <string name="move_up">Monter</string>
+    <string name="move_down">Descendre</string>
+    <string name="done">Terminé</string>
 </resources><!-- French -->

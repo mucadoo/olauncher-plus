@@ -243,4 +243,9 @@
     <string name="advanced">Speciális</string>
     <string name="weather_icon">Időjárás ikon</string>
     <string name="weather_unit">Hőmérséklet mértékegysége</string>
+    <string name="edit_home_apps">Kezdőképernyő alkalmazásainak szerkesztése</string>
+    <string name="add_app">+ Alkalmazás hozzáadása</string>
+    <string name="move_up">Mozgatás fel</string>
+    <string name="move_down">Mozgatás le</string>
+    <string name="done">Kész</string>
 </resources><!-- Hungarian -->

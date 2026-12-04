@@ -241,4 +241,9 @@
     <string name="advanced">Lanjutan</string>
     <string name="weather_icon">Ikon cuaca</string>
     <string name="weather_unit">Satuan suhu</string>
+    <string name="edit_home_apps">Edit aplikasi beranda</string>
+    <string name="add_app">+ Tambah aplikasi</string>
+    <string name="move_up">Pindah ke atas</string>
+    <string name="move_down">Pindah ke bawah</string>
+    <string name="done">Selesai</string>
 </resources><!-- Indonesian -->

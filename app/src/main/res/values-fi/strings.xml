@@ -242,4 +242,9 @@
     <string name="advanced">Lisäasetukset</string>
     <string name="weather_icon">Sääkuvake</string>
     <string name="weather_unit">Lämpötilayksikkö</string>
+    <string name="edit_home_apps">Muokkaa aloitusnäytön sovelluksia</string>
+    <string name="add_app">+ Lisää sovellus</string>
+    <string name="move_up">Siirrä ylös</string>
+    <string name="move_down">Siirrä alas</string>
+    <string name="done">Valmis</string>
 </resources>

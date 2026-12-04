@@ -235,4 +235,9 @@
     <string name="advanced">고급</string>
     <string name="weather_icon">날씨 아이콘</string>
     <string name="weather_unit">온도 단위</string>
+    <string name="edit_home_apps">홈 앱 편집</string>
+    <string name="add_app">+ 앱 추가</string>
+    <string name="move_up">위로 이동</string>
+    <string name="move_down">아래로 이동</string>
+    <string name="done">완료</string>
 </resources>

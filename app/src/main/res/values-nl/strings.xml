@@ -243,4 +243,9 @@
     <string name="advanced">Geavanceerd</string>
     <string name="weather_icon">Weerpictogram</string>
     <string name="weather_unit">Temperatuureenheid</string>
+    <string name="edit_home_apps">Startscherm-apps bewerken</string>
+    <string name="add_app">+ App toevoegen</string>
+    <string name="move_up">Omhoog verplaatsen</string>
+    <string name="move_down">Omlaag verplaatsen</string>
+    <string name="done">Klaar</string>
 </resources><!-- Dutch -->

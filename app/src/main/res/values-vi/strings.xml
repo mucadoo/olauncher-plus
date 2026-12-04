@@ -242,4 +242,9 @@
     <string name="advanced">Nâng cao</string>
     <string name="weather_icon">Biểu tượng thời tiết</string>
     <string name="weather_unit">Đơn vị nhiệt độ</string>
+    <string name="edit_home_apps">Chỉnh sửa ứng dụng màn hình chính</string>
+    <string name="add_app">+ Thêm ứng dụng</string>
+    <string name="move_up">Di chuyển lên</string>
+    <string name="move_down">Di chuyển xuống</string>
+    <string name="done">Xong</string>
 </resources>

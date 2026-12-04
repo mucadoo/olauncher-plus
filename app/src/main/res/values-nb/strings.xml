@@ -242,4 +242,9 @@
     <string name="advanced">Avansert</string>
     <string name="weather_icon">Værikon</string>
     <string name="weather_unit">Temperaturenhet</string>
+    <string name="edit_home_apps">Rediger startskjermapper</string>
+    <string name="add_app">+ Legg til app</string>
+    <string name="move_up">Flytt opp</string>
+    <string name="move_down">Flytt ned</string>
+    <string name="done">Ferdig</string>
 </resources>

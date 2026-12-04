@@ -68,6 +68,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     private var weatherTextRange: IntRange? = null
     private var lastDateTouchX = 0f
     private var lastDateTouchY = 0f
+    private var isEditMode = false
     private lateinit var deviceManager: DevicePolicyManager
 
     private var _binding: FragmentHomeBinding? = null
@@ -242,6 +243,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         viewModel.refreshHome.observe(viewLifecycleOwner) {
             populateHomeScreen(it)
         }
+        viewModel.enterEditMode.observe(viewLifecycleOwner) {
+            isEditMode = true
+            populateHomeScreen(true)
+        }
         viewModel.isOlauncherDefault.observe(viewLifecycleOwner, Observer {
             if (it != true) {
                 if (prefs.dailyWallpaper && prefs.appTheme == AppCompatDelegate.MODE_NIGHT_YES) {
@@ -292,6 +297,14 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         // binding.recents.setOnClickListener(this)
         binding.clock.setOnClickListener(this)
         binding.date.setOnClickListener(this)
+        binding.addHomeApp.setOnClickListener {
+            val slot = prefs.nextFreeHomeAppSlot() ?: return@setOnClickListener
+            showAppList(homeAppFlag(slot), false, true)
+        }
+        binding.doneEditMode.setOnClickListener {
+            isEditMode = false
+            populateHomeScreen(true)
+        }
         binding.clock.setOnLongClickListener(this)
         binding.date.setOnLongClickListener(this)
         binding.date.setOnTouchListener { _, event ->
@@ -449,78 +462,37 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun populateHomeScreen(appCountUpdated: Boolean) {
-        if (appCountUpdated) hideHomeApps()
+        hideHomeApps()
         populateDateTime()
 
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q)
             populateScreenTime()
 
-        val homeAppsNum = prefs.homeAppsNum
-        if (homeAppsNum == 0) return
-
-        for (i in 1..homeAppsNum.coerceAtMost(12)) {
+        prefs.compactHomeApps()
+        var populatedCount = 0
+        for (i in 1..12) {
+            if (!prefs.isHomeSlotPopulated(i)) continue
             val tv = homeAppView(i) as TextView
             tv.visibility = View.VISIBLE
             if (!setHomeAppText(tv, prefs.getAppName(i), prefs.getAppPackage(i), prefs.getAppUser(i), prefs.getIsShortcut(i), prefs.getShortcutId(i))) {
-                prefs.setAppName(i, "")
-                prefs.setAppPackage(i, "")
+                prefs.clearHomeApp(i)
+                tv.visibility = View.GONE
+            } else {
+                populatedCount++
+                if (isEditMode) tv.text = "↕ ${tv.text}"
             }
         }
-        return
 
-        binding.homeApp1.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp1, prefs.appName1, prefs.appPackage1, prefs.appUser1, prefs.isShortcut1, prefs.shortcutId1)) {
-            prefs.appName1 = ""
-            prefs.appPackage1 = ""
-        }
-        if (homeAppsNum == 1) return
-
-        binding.homeApp2.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp2, prefs.appName2, prefs.appPackage2, prefs.appUser2, prefs.isShortcut2, prefs.shortcutId2)) {
-            prefs.appName2 = ""
-            prefs.appPackage2 = ""
-        }
-        if (homeAppsNum == 2) return
-
-        binding.homeApp3.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp3, prefs.appName3, prefs.appPackage3, prefs.appUser3, prefs.isShortcut3, prefs.shortcutId3)) {
-            prefs.appName3 = ""
-            prefs.appPackage3 = ""
-        }
-        if (homeAppsNum == 3) return
-
-        binding.homeApp4.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp4, prefs.appName4, prefs.appPackage4, prefs.appUser4, prefs.isShortcut4, prefs.shortcutId4)) {
-            prefs.appName4 = ""
-            prefs.appPackage4 = ""
-        }
-        if (homeAppsNum == 4) return
-
-        binding.homeApp5.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp5, prefs.appName5, prefs.appPackage5, prefs.appUser5, prefs.isShortcut5, prefs.shortcutId5)) {
-            prefs.appName5 = ""
-            prefs.appPackage5 = ""
-        }
-        if (homeAppsNum == 5) return
-
-        binding.homeApp6.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp6, prefs.appName6, prefs.appPackage6, prefs.appUser6, prefs.isShortcut6, prefs.shortcutId6)) {
-            prefs.appName6 = ""
-            prefs.appPackage6 = ""
-        }
-        if (homeAppsNum == 6) return
-
-        binding.homeApp7.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp7, prefs.appName7, prefs.appPackage7, prefs.appUser7, prefs.isShortcut7, prefs.shortcutId7)) {
-            prefs.appName7 = ""
-            prefs.appPackage7 = ""
-        }
-        if (homeAppsNum == 7) return
-
-        binding.homeApp8.visibility = View.VISIBLE
-        if (!setHomeAppText(binding.homeApp8, prefs.appName8, prefs.appPackage8, prefs.appUser8, prefs.isShortcut8, prefs.shortcutId8)) {
-            prefs.appName8 = ""
-            prefs.appPackage8 = ""
+        if (isEditMode) {
+            binding.editModeBar.visibility = View.VISIBLE
+            binding.addHomeApp.visibility = if (prefs.nextFreeHomeAppSlot() != null) View.VISIBLE else View.GONE
+            binding.doneEditMode.visibility = View.VISIBLE
+        } else if (populatedCount == 0) {
+            binding.editModeBar.visibility = View.VISIBLE
+            binding.addHomeApp.visibility = View.VISIBLE
+            binding.doneEditMode.visibility = View.GONE
+        } else {
+            binding.editModeBar.visibility = View.GONE
         }
     }
 
@@ -699,10 +671,11 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         }
         anchor.showPopupMenu(
             configure = { menu ->
-                menu.add(android.view.Menu.NONE, 1, 0, R.string.change_app)
-                menu.add(android.view.Menu.NONE, 2, 1, R.string.add_to_folder)
-                if (isFolder) menu.add(android.view.Menu.NONE, 3, 2, R.string.remove_from_folder)
-                menu.add(android.view.Menu.NONE, 4, 3, R.string.remove)
+                menu.add(android.view.Menu.NONE, 5, 0, R.string.edit_home_apps)
+                menu.add(android.view.Menu.NONE, 1, 1, R.string.change_app)
+                menu.add(android.view.Menu.NONE, 2, 2, R.string.add_to_folder)
+                if (isFolder) menu.add(android.view.Menu.NONE, 3, 3, R.string.remove_from_folder)
+                menu.add(android.view.Menu.NONE, 4, 4, R.string.remove)
             }
         ) { item ->
             when (item.itemId) {
@@ -710,17 +683,48 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 2 -> showAppList(Constants.FLAG_ADD_TO_FOLDER_BASE + location, false, false)
                 3 -> showRemoveFromFolderMenu(anchor, location)
                 4 -> removeHomeApp(location)
+                5 -> {
+                    isEditMode = true
+                    populateHomeScreen(true)
+                }
+            }
+        }
+    }
+
+    private fun showEditAppMenu(anchor: View, location: Int) {
+        val total = (1..12).count { prefs.isHomeSlotPopulated(it) }
+        val isFolder = prefs.isFolder(location)
+        anchor.showPopupMenu(
+            configure = { menu ->
+                if (location > 1) menu.add(android.view.Menu.NONE, 1, 0, R.string.move_up)
+                if (location < total) menu.add(android.view.Menu.NONE, 2, 1, R.string.move_down)
+                menu.add(android.view.Menu.NONE, 3, 2, R.string.change_app)
+                menu.add(android.view.Menu.NONE, 4, 3, R.string.add_to_folder)
+                if (isFolder) menu.add(android.view.Menu.NONE, 5, 4, R.string.remove_from_folder)
+                menu.add(android.view.Menu.NONE, 6, 5, R.string.remove)
+            }
+        ) { item ->
+            when (item.itemId) {
+                1 -> {
+                    prefs.swapHomeApps(location, location - 1)
+                    populateHomeScreen(true)
+                }
+                2 -> {
+                    prefs.swapHomeApps(location, location + 1)
+                    populateHomeScreen(true)
+                }
+                3 -> showAppList(homeAppFlag(location), true, true)
+                4 -> showAppList(Constants.FLAG_ADD_TO_FOLDER_BASE + location, false, false)
+                5 -> showRemoveFromFolderMenu(anchor, location)
+                6 -> removeHomeApp(location)
             }
         }
     }
 
     private fun removeHomeApp(location: Int) {
-        prefs.setAppName(location, "")
-        prefs.setAppPackage(location, "")
-        prefs.setAppUser(location, "")
-        prefs.setAppActivityClassName(location, "")
-        prefs.setFolderApps(location, emptyList())
-        populateHomeScreen(false)
+        prefs.clearHomeApp(location)
+        prefs.compactHomeApps()
+        populateHomeScreen(true)
     }
 
     private fun showRemoveFromFolderMenu(anchor: View, location: Int) {
@@ -740,6 +744,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun homeAppClicked(location: Int) {
+        if (isEditMode) {
+            showEditAppMenu(homeAppView(location), location)
+            return
+        }
         val folderApps = prefs.getFolderApps(location)
         if (folderApps.isNotEmpty()) {
             homeAppView(location).showPopupMenu(

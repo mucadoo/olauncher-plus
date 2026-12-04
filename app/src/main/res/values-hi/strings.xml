@@ -242,4 +242,9 @@
     <string name="advanced">उन्नत</string>
     <string name="weather_icon">मौसम आइकन</string>
     <string name="weather_unit">तापमान इकाई</string>
+    <string name="edit_home_apps">होम ऐप्स संपादित करें</string>
+    <string name="add_app">+ ऐप जोड़ें</string>
+    <string name="move_up">ऊपर ले जाएं</string>
+    <string name="move_down">नीचे ले जाएं</string>
+    <string name="done">हो गया</string>
 </resources>

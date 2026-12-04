@@ -241,4 +241,9 @@
     <string name="advanced">پیشرفته</string>
     <string name="weather_icon">آیکون آب‌وهوا</string>
     <string name="weather_unit">واحد دما</string>
+    <string name="edit_home_apps">ویرایش برنامه‌های صفحه اصلی</string>
+    <string name="add_app">+ افزودن برنامه</string>
+    <string name="move_up">انتقال به بالا</string>
+    <string name="move_down">انتقال به پایین</string>
+    <string name="done">انجام شد</string>
 </resources>

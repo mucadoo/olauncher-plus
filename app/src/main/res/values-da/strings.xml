@@ -242,4 +242,9 @@
     <string name="advanced">Avanceret</string>
     <string name="weather_icon">Vejrikon</string>
     <string name="weather_unit">Temperaturenhed</string>
+    <string name="edit_home_apps">Rediger startskærmsapps</string>
+    <string name="add_app">+ Tilføj app</string>
+    <string name="move_up">Flyt op</string>
+    <string name="move_down">Flyt ned</string>
+    <string name="done">Færdig</string>
 </resources>

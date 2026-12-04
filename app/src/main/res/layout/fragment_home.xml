@@ -223,6 +223,32 @@
             android:tag="12"
             android:visibility="gone" />
 
+        <LinearLayout
+            android:id="@+id/editModeBar"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/addHomeApp"
+                style="@style/TextSmallBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:padding="10dp"
+                android:text="@string/add_app" />
+
+            <TextView
+                android:id="@+id/doneEditMode"
+                style="@style/TextSmallBold"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:padding="10dp"
+                android:text="@string/done" />
+        </LinearLayout>
+
     </LinearLayout>
 
     <TextView

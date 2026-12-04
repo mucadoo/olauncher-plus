@@ -223,7 +223,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             // Home button for recents feature disabled
             // R.id.homeButtonRecents -> toggleHomeButtonRecents()
             R.id.autoShowKeyboard -> toggleKeyboardText()
-            R.id.homeAppsNum -> showHomeAppsNumMenu(view)
+            R.id.homeAppsNum -> {
+                viewModel.enterEditMode.call()
+                findNavController().popBackStack(R.id.mainFragment, false)
+            }
             R.id.dailyWallpaperUrl -> requireContext().openUrl(prefs.dailyWallpaperUrl)
             R.id.dailyWallpaper -> toggleDailyWallpaperUpdate()
             R.id.wallpaperDimValue -> showWallpaperDimMenu(view)

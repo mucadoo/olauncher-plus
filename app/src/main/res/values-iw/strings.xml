@@ -235,4 +235,9 @@
     <string name="advanced">מתקדם</string>
     <string name="weather_icon">סמל מזג אוויר</string>
     <string name="weather_unit">יחידת טמפרטורה</string>
+    <string name="edit_home_apps">ערוך אפליקציות במסך הבית</string>
+    <string name="add_app">+ הוסף אפליקציה</string>
+    <string name="move_up">הזז למעלה</string>
+    <string name="move_down">הזז למטה</string>
+    <string name="done">סיום</string>
 </resources>

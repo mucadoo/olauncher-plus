@@ -242,4 +242,9 @@
     <string name="advanced">ขั้นสูง</string>
     <string name="weather_icon">ไอคอนสภาพอากาศ</string>
     <string name="weather_unit">หน่วยอุณหภูมิ</string>
+    <string name="edit_home_apps">แก้ไขแอปหน้าจอหลัก</string>
+    <string name="add_app">+ เพิ่มแอป</string>
+    <string name="move_up">เลื่อนขึ้น</string>
+    <string name="move_down">เลื่อนลง</string>
+    <string name="done">เสร็จสิ้น</string>
 </resources>

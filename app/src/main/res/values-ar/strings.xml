@@ -239,4 +239,9 @@
     <string name="advanced">متقدم</string>
     <string name="weather_icon">أيقونة الطقس</string>
     <string name="weather_unit">وحدة الحرارة</string>
+    <string name="edit_home_apps">تعديل تطبيقات الشاشة الرئيسية</string>
+    <string name="add_app">+ إضافة تطبيق</string>
+    <string name="move_up">تحريك لأعلى</string>
+    <string name="move_down">تحريك لأسفل</string>
+    <string name="done">تم</string>
 </resources>

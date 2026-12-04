@@ -241,4 +241,9 @@
     <string name="advanced">Zaawansowane</string>
     <string name="weather_icon">Ikona pogody</string>
     <string name="weather_unit">Jednostka temperatury</string>
+    <string name="edit_home_apps">Edytuj aplikacje ekranu głównego</string>
+    <string name="add_app">+ Dodaj aplikację</string>
+    <string name="move_up">Przesuń w górę</string>
+    <string name="move_down">Przesuń w dół</string>
+    <string name="done">Gotowe</string>
 </resources><!-- Polish -->

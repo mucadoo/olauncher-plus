@@ -241,4 +241,9 @@
     <string name="advanced">Додатково</string>
     <string name="weather_icon">Значок погоди</string>
     <string name="weather_unit">Одиниця температури</string>
+    <string name="edit_home_apps">Змінити застосунки на головному екрані</string>
+    <string name="add_app">+ Додати застосунок</string>
+    <string name="move_up">Перемістити вгору</string>
+    <string name="move_down">Перемістити вниз</string>
+    <string name="done">Готово</string>
 </resources><!-- Ukrainian -->

@@ -241,4 +241,9 @@
     <string name="advanced">詳細設定</string>
     <string name="weather_icon">天気アイコン</string>
     <string name="weather_unit">温度の単位</string>
+    <string name="edit_home_apps">ホームアプリを編集</string>
+    <string name="add_app">+ アプリを追加</string>
+    <string name="move_up">上へ移動</string>
+    <string name="move_down">下へ移動</string>
+    <string name="done">完了</string>
 </resources> <!-- Japanese -->
