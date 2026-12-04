@@ -95,6 +95,10 @@
     <string name="lock_hidden_apps">Lock hidden apps</string>
     <string name="authenticate_to_continue">Authenticate to continue</string>
     <string name="notification_dots">Notification dots</string>
+    <string name="wallpaper_dim">Wallpaper dim</string>
+    <string name="dim_light">Light</string>
+    <string name="dim_medium">Medium</string>
+    <string name="dim_dark">Dark</string>
     <string name="swipe_left_app">Swipe left app</string>
     <string name="swipe_right_app">Swipe right app</string>
     <string name="_0">0</string>

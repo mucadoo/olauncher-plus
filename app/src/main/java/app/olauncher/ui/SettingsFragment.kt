@@ -130,6 +130,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         // Home button for recents feature disabled
         // populateHomeButtonRecents()
         populateWallpaperText()
+        populateWallpaperDim()
         populateAppThemeText()
         populateOledBlack()
         populateTextColor()
@@ -175,6 +176,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.homeAppsNum -> showHomeAppsNumMenu(view)
             R.id.dailyWallpaperUrl -> requireContext().openUrl(prefs.dailyWallpaperUrl)
             R.id.dailyWallpaper -> toggleDailyWallpaperUpdate()
+            R.id.wallpaperDimValue -> showWallpaperDimMenu(view)
             R.id.alignment -> showAlignmentMenu(view)
             R.id.homeAppSpacingValue -> showHomeAppSpacingMenu(view)
             R.id.appListAlignment -> showAppListAlignmentMenu(view)
@@ -261,6 +263,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.screenTimeOnOff.setOnClickListener(this)
         binding.dailyWallpaperUrl.setOnClickListener(this)
         binding.dailyWallpaper.setOnClickListener(this)
+        binding.wallpaperDimValue.setOnClickListener(this)
         binding.alignment.setOnClickListener(this)
         binding.homeAppSpacingValue.setOnClickListener(this)
         binding.appListAlignment.setOnClickListener(this)
@@ -904,6 +907,36 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     private fun populateWallpaperText() {
         if (prefs.dailyWallpaper) binding.dailyWallpaper.text = getString(R.string.on)
         else binding.dailyWallpaper.text = getString(R.string.off)
+    }
+
+    private fun showWallpaperDimMenu(anchor: View) {
+        val options = listOf(
+            0 to R.string.off,
+            1 to R.string.dim_light,
+            2 to R.string.dim_medium,
+            3 to R.string.dim_dark,
+        )
+        anchor.showPopupMenu(
+            configure = { menu ->
+                options.forEachIndexed { index, (id, labelRes) ->
+                    menu.add(Menu.NONE, id, index, labelRes)
+                }
+            }
+        ) { item ->
+            prefs.wallpaperDim = item.itemId
+            populateWallpaperDim()
+        }
+    }
+
+    private fun populateWallpaperDim() {
+        binding.wallpaperDimValue.text = getString(
+            when (prefs.wallpaperDim) {
+                1 -> R.string.dim_light
+                2 -> R.string.dim_medium
+                3 -> R.string.dim_dark
+                else -> R.string.off
+            }
+        )
     }
 
     private fun updateHomeBottomAlignment() {

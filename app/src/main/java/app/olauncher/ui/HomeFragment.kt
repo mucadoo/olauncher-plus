@@ -86,6 +86,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         super.onResume()
         populateHomeScreen(false)
         applyHomeAppSpacing()
+        applyWallpaperDim()
         binding.googleSearch.isVisible = prefs.showGoogleSearch
         viewModel.isOlauncherDefault()
         if (prefs.showStatusBar) showStatusBar()
@@ -525,6 +526,16 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             ),
             Constants.FLAG_LAUNCH_APP
         )
+    }
+
+    private fun applyWallpaperDim() {
+        val alpha = when (prefs.wallpaperDim) {
+            1 -> 64
+            2 -> 128
+            3 -> 192
+            else -> 0
+        }
+        binding.mainLayout.setBackgroundColor(android.graphics.Color.argb(alpha, 0, 0, 0))
     }
 
     private fun applyHomeAppSpacing() {
