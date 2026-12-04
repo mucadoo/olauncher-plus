@@ -1,43 +1,28 @@
-![Olauncher](https://repository-images.githubusercontent.com/278638069/db0acb80-661b-11eb-803e-926cae5dccb4)
+# Olauncher (Custom)
 
+A minimal, distraction-free Android launcher based on [Olauncher](https://github.com/tanujnotes/Olauncher).
 
-# Olauncher | Minimal AF Launcher
-AF stands for Ad-Free! :D
+## Customizations
 
-[<img src="https://play.google.com/intl/en_us/badges/static/images/badges/en_badge_web_generic.png"
-    alt="Get it on Play Store"
-    height="80" align="middle">](https://play.google.com/store/apps/details?id=app.olauncher)
-[<img src="https://fdroid.gitlab.io/artwork/badge/get-it-on.png"
-    alt="Get it on F-Droid"
-    height="80" align="middle">](https://f-droid.org/packages/app.olauncher)
-[<img src="https://gitlab.com/IzzyOnDroid/repo/-/raw/master/assets/IzzyOnDroidButtonGreyBorder_nofont.png"
-    alt="Get it on IzzyOnDroid"
-    height="54" hspace="13" align="middle">](https://apt.izzysoft.de/packages/app.olauncher)
+- **Configurable app list alignment**: Independently align the main app drawer list (Left, Center, or Right) under **Settings → Appearance → App list alignment**.
+- **Distraction-free (no nags)**: Removed unsolicited popups and prompts (review, rate, share, wallpaper, welcome, and promo dialogs).
+- **Instant Google Search**: Added a minimal search button at the bottom of the Home screen that launches Google Search directly with the search bar and keyboard focused.
 
-#### Install using [Play Store,](https://play.google.com/store/apps/details?id=app.olauncher) [F-Droid,](https://f-droid.org/packages/app.olauncher) [IzzyOnDroid](https://apt.izzysoft.de/packages/app.olauncher) or the [latest APK.](https://github.com/tanujnotes/Olauncher/releases/)
+## Features (from Olauncher)
 
-To maintain the simplicity of the launcher, a few niche features are available but hidden.
+- Minimal text-only home screen with up to 8 pinned apps
+- Swipe up for the app drawer with instant search & auto-launch
+- Swipe left / right for quick app shortcuts
+- Double tap to lock screen
+- Light, dark, and system themes, customizable text size, and bold font
+- Hidden apps and Private Space support
 
-Please check out the **[About](https://tanujnotes.substack.com/p/olauncher-minimal-af-launcher?utm_source=github)** page in the Olauncher settings for a complete list of features and **FAQs**.
+## Building
 
-##
+```bash
+./gradlew assembleDebug
+```
 
-License: [GNU GPLv3](https://www.gnu.org/licenses/gpl-3.0.en.html)
+## License
 
-Developer: [@tanujnotes](https://x.com/tanujnotes)
-
-##
-
-### Other apps from team Olauncher:
-
-- [Pro Launcher](https://play.google.com/store/apps/details?id=app.prolauncher) - Pro version of Olauncher with extra features like widgets, weather, folders, etc.
-
-- [Note to Self](https://play.google.com/store/apps/details?id=com.makenotetoself) - Free and [open source](https://github.com/jeerovan/ntsapp) notes app with chat like interface and end-to-end encryption.
-
-- [Pentastic](https://play.google.com/store/apps/details?id=app.pentastic) - Free and [open source](https://github.com/tanujnotes/Pentastic). A minimal tasks, notes and reminders app.
-
-- [Supernova](https://github.com/tanujnotes/Supernova) - Free and [open source](https://github.com/tanujnotes/Supernova) alternative of Nova Launcher.
-
-##
-
-Thank you!
+Based on [Olauncher](https://github.com/tanujnotes/Olauncher) by [@tanujnotes](https://github.com/tanujnotes), licensed under [GNU GPLv3](LICENSE).
