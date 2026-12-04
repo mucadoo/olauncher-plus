@@ -48,6 +48,14 @@ object Constants {
         const val OFF = 3
     }
 
+    object FontFamily {
+        const val LIGHT = 0
+        const val SANS = 1
+        const val CONDENSED = 2
+        const val SERIF = 3
+        const val MONOSPACE = 4
+    }
+
     object CharacterIndicator {
         const val SHOW = 102
         const val HIDE = 101

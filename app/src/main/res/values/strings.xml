@@ -63,6 +63,12 @@
     <string name="swipe_down_action">Swipe down</string>
     <string name="notifications">Notifications</string>
     <string name="app_drawer">App drawer</string>
+    <string name="font_family">Font</string>
+    <string name="font_light">Light</string>
+    <string name="font_sans">Sans</string>
+    <string name="font_condensed">Condensed</string>
+    <string name="font_serif">Serif</string>
+    <string name="font_monospace">Monospace</string>
     <string name="swipe_left_app">Swipe left app</string>
     <string name="swipe_right_app">Swipe right app</string>
     <string name="_0">0</string>

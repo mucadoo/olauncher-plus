@@ -71,6 +71,12 @@ class MainActivity : AppCompatActivity() {
         AppCompatDelegate.setDefaultNightMode(prefs.appTheme)
         super.onCreate(savedInstanceState)
         if (prefs.boldFont) theme.applyStyle(R.style.BoldFontOverlay, true)
+        when (prefs.fontFamily) {
+            Constants.FontFamily.SANS -> theme.applyStyle(R.style.FontSansOverlay, true)
+            Constants.FontFamily.CONDENSED -> theme.applyStyle(R.style.FontCondensedOverlay, true)
+            Constants.FontFamily.SERIF -> theme.applyStyle(R.style.FontSerifOverlay, true)
+            Constants.FontFamily.MONOSPACE -> theme.applyStyle(R.style.FontMonospaceOverlay, true)
+        }
         if (isEinkDisplay() || isSystemAnimationsDisabled()) theme.applyStyle(R.style.NoAnimationOverlay, true)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)

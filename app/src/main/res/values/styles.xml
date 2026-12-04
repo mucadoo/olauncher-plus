@@ -58,6 +58,22 @@
         <item name="mainFontFamily">sans-serif</item>
     </style>
 
+    <style name="FontSansOverlay">
+        <item name="mainFontFamily">sans-serif</item>
+    </style>
+
+    <style name="FontCondensedOverlay">
+        <item name="mainFontFamily">sans-serif-condensed</item>
+    </style>
+
+    <style name="FontSerifOverlay">
+        <item name="mainFontFamily">serif</item>
+    </style>
+
+    <style name="FontMonospaceOverlay">
+        <item name="mainFontFamily">monospace</item>
+    </style>
+
     <style name="WindowAnimationTransition">
         <item name="android:windowEnterAnimation">@android:anim/fade_in</item>
         <item name="android:windowExitAnimation">@android:anim/fade_out</item>

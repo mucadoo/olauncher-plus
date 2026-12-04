@@ -90,6 +90,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateAppThemeText()
         populateTextSize()
         populateBoldFont()
+        populateFontFamily()
         populateAlignment()
         populateAppListAlignment()
         populateGoogleSearch()
@@ -131,6 +132,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.appThemeText -> showAppThemeMenu(view, showSystem = false)
             R.id.textSizeValue -> showTextSizeDialog()
             R.id.boldFont -> toggleBoldFont()
+            R.id.fontFamilyValue -> showFontFamilyMenu(view)
 
             R.id.swipeLeftApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_LEFT_APP)
             R.id.swipeRightApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_RIGHT_APP)
@@ -209,6 +211,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.appThemeText.setOnClickListener(this)
         binding.textSizeValue.setOnClickListener(this)
         binding.boldFont.setOnClickListener(this)
+        binding.fontFamilyValue.setOnClickListener(this)
 
         binding.share.setOnClickListener(this)
         binding.rate.setOnClickListener(this)
@@ -653,6 +656,40 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateBoldFont() {
         binding.boldFont.text = getString(if (prefs.boldFont) R.string.on else R.string.off)
+    }
+
+    private fun showFontFamilyMenu(anchor: View) {
+        val fonts = listOf(
+            Constants.FontFamily.LIGHT to R.string.font_light,
+            Constants.FontFamily.SANS to R.string.font_sans,
+            Constants.FontFamily.CONDENSED to R.string.font_condensed,
+            Constants.FontFamily.SERIF to R.string.font_serif,
+            Constants.FontFamily.MONOSPACE to R.string.font_monospace,
+        )
+        anchor.showPopupMenu(
+            configure = { menu ->
+                fonts.forEachIndexed { index, (id, labelRes) ->
+                    menu.add(Menu.NONE, id, index, labelRes)
+                }
+            }
+        ) { item ->
+            if (prefs.fontFamily == item.itemId) return@showPopupMenu
+            prefs.fontFamily = item.itemId
+            populateFontFamily()
+            requireActivity().recreate()
+        }
+    }
+
+    private fun populateFontFamily() {
+        binding.fontFamilyValue.text = getString(
+            when (prefs.fontFamily) {
+                Constants.FontFamily.SANS -> R.string.font_sans
+                Constants.FontFamily.CONDENSED -> R.string.font_condensed
+                Constants.FontFamily.SERIF -> R.string.font_serif
+                Constants.FontFamily.MONOSPACE -> R.string.font_monospace
+                else -> R.string.font_light
+            }
+        )
     }
 
     private fun populateScreenTimeOnOff() {
