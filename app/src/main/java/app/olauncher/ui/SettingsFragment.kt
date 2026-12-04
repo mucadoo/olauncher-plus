@@ -120,6 +120,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         // populateHomeButtonRecents()
         populateWallpaperText()
         populateAppThemeText()
+        populateOledBlack()
+        populateTextColor()
         populateTextSize()
         populateBoldFont()
         populateFontFamily()
@@ -172,6 +174,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.statusBar -> toggleStatusBar()
             R.id.dateTime -> showDateTimeMenu(view)
             R.id.appThemeText -> showAppThemeMenu(view, showSystem = false)
+            R.id.oledBlackToggle -> toggleOledBlack()
+            R.id.textColorValue -> showTextColorMenu(view)
             R.id.textSizeValue -> showTextSizeDialog()
             R.id.boldFont -> toggleBoldFont()
             R.id.fontFamilyValue -> showFontFamilyMenu(view)
@@ -257,6 +261,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.swipeRightApp.setOnClickListener(this)
         binding.swipeDownAction.setOnClickListener(this)
         binding.appThemeText.setOnClickListener(this)
+        binding.oledBlackToggle.setOnClickListener(this)
+        binding.textColorValue.setOnClickListener(this)
         binding.textSizeValue.setOnClickListener(this)
         binding.boldFont.setOnClickListener(this)
         binding.fontFamilyValue.setOnClickListener(this)
@@ -722,6 +728,50 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateTextSize() {
         binding.textSizeValue.text = formatScale(prefs.textSizeScale)
+    }
+
+    private fun toggleOledBlack() {
+        prefs.oledBlack = !prefs.oledBlack
+        populateOledBlack()
+        requireActivity().recreate()
+    }
+
+    private fun populateOledBlack() {
+        binding.oledBlackToggle.text = getString(if (prefs.oledBlack) R.string.on else R.string.off)
+    }
+
+    private fun showTextColorMenu(anchor: View) {
+        val colors = listOf(
+            0 to R.string.color_default,
+            1 to R.string.color_green,
+            2 to R.string.color_amber,
+            3 to R.string.color_blue,
+            4 to R.string.color_rose,
+        )
+        anchor.showPopupMenu(
+            configure = { menu ->
+                colors.forEachIndexed { index, (id, labelRes) ->
+                    menu.add(Menu.NONE, id, index, labelRes)
+                }
+            }
+        ) { item ->
+            if (prefs.textColorAccent == item.itemId) return@showPopupMenu
+            prefs.textColorAccent = item.itemId
+            populateTextColor()
+            requireActivity().recreate()
+        }
+    }
+
+    private fun populateTextColor() {
+        binding.textColorValue.text = getString(
+            when (prefs.textColorAccent) {
+                1 -> R.string.color_green
+                2 -> R.string.color_amber
+                3 -> R.string.color_blue
+                4 -> R.string.color_rose
+                else -> R.string.color_default
+            }
+        )
     }
 
     private fun toggleBoldFont() {

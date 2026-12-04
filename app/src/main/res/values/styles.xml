@@ -74,6 +74,28 @@
         <item name="mainFontFamily">monospace</item>
     </style>
 
+    <style name="OledBlackOverlay">
+        <item name="primaryShadeColor">#FF000000</item>
+        <item name="primaryShadeDarkColor">#FF000000</item>
+        <item name="dialogShadeColor">#FF000000</item>
+    </style>
+
+    <style name="TextAccentGreenOverlay">
+        <item name="primaryColor">#FF4CAF50</item>
+    </style>
+
+    <style name="TextAccentAmberOverlay">
+        <item name="primaryColor">#FFFFB300</item>
+    </style>
+
+    <style name="TextAccentBlueOverlay">
+        <item name="primaryColor">#FF42A5F5</item>
+    </style>
+
+    <style name="TextAccentRoseOverlay">
+        <item name="primaryColor">#FFEF5350</item>
+    </style>
+
     <style name="WindowAnimationTransition">
         <item name="android:windowEnterAnimation">@android:anim/fade_in</item>
         <item name="android:windowExitAnimation">@android:anim/fade_out</item>

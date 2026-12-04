@@ -85,6 +85,13 @@
     <string name="spacing_compact">Compact</string>
     <string name="spacing_normal">Normal</string>
     <string name="spacing_relaxed">Relaxed</string>
+    <string name="oled_black">OLED black</string>
+    <string name="text_color">Text color</string>
+    <string name="color_default">Default</string>
+    <string name="color_green">Green</string>
+    <string name="color_amber">Amber</string>
+    <string name="color_blue">Blue</string>
+    <string name="color_rose">Rose</string>
     <string name="swipe_left_app">Swipe left app</string>
     <string name="swipe_right_app">Swipe right app</string>
     <string name="_0">0</string>

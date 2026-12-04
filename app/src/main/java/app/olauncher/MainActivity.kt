@@ -77,6 +77,13 @@ class MainActivity : AppCompatActivity() {
             Constants.FontFamily.SERIF -> theme.applyStyle(R.style.FontSerifOverlay, true)
             Constants.FontFamily.MONOSPACE -> theme.applyStyle(R.style.FontMonospaceOverlay, true)
         }
+        if (prefs.oledBlack) theme.applyStyle(R.style.OledBlackOverlay, true)
+        when (prefs.textColorAccent) {
+            1 -> theme.applyStyle(R.style.TextAccentGreenOverlay, true)
+            2 -> theme.applyStyle(R.style.TextAccentAmberOverlay, true)
+            3 -> theme.applyStyle(R.style.TextAccentBlueOverlay, true)
+            4 -> theme.applyStyle(R.style.TextAccentRoseOverlay, true)
+        }
         if (isEinkDisplay() || isSystemAnimationsDisabled()) theme.applyStyle(R.style.NoAnimationOverlay, true)
         binding = ActivityMainBinding.inflate(layoutInflater)
         setContentView(binding.root)

@@ -50,6 +50,8 @@ class Prefs(context: Context) {
     private val SHOW_ALPHABET_INDEX = "SHOW_ALPHABET_INDEX"
     private val SHOW_APP_DRAWER_SEARCH = "SHOW_APP_DRAWER_SEARCH"
     private val HOME_APP_SPACING = "HOME_APP_SPACING"
+    private val OLED_BLACK = "OLED_BLACK"
+    private val TEXT_COLOR_ACCENT = "TEXT_COLOR_ACCENT"
     private val PRO_MESSAGE_SHOWN = "PRO_MESSAGE_SHOWN"
     private val HIDE_SET_DEFAULT_LAUNCHER = "HIDE_SET_DEFAULT_LAUNCHER"
     private val SCREEN_TIME_LAST_UPDATED = "SCREEN_TIME_LAST_UPDATED"
@@ -260,6 +262,14 @@ class Prefs(context: Context) {
     var homeAppSpacing: Int
         get() = prefs.getInt(HOME_APP_SPACING, 1)
         set(value) = prefs.edit { putInt(HOME_APP_SPACING, value).apply() }
+
+    var oledBlack: Boolean
+        get() = prefs.getBoolean(OLED_BLACK, false)
+        set(value) = prefs.edit { putBoolean(OLED_BLACK, value).apply() }
+
+    var textColorAccent: Int
+        get() = prefs.getInt(TEXT_COLOR_ACCENT, 0)
+        set(value) = prefs.edit { putInt(TEXT_COLOR_ACCENT, value).apply() }
 
     var proMessageShown: Boolean
         get() = prefs.getBoolean(PRO_MESSAGE_SHOWN, false)
