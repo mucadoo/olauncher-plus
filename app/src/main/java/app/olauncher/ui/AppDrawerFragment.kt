@@ -147,6 +147,22 @@ class AppDrawerFragment : BaseFragment() {
         return result
     }
 
+    private fun getTodaysUsageMillisByPackage(): Map<String, Long> {
+        return try {
+            val usm = requireContext().getSystemService(Context.USAGE_STATS_SERVICE) as android.app.usage.UsageStatsManager
+            val cal = java.util.Calendar.getInstance().apply {
+                set(java.util.Calendar.HOUR_OF_DAY, 0)
+                set(java.util.Calendar.MINUTE, 0)
+                set(java.util.Calendar.SECOND, 0)
+                set(java.util.Calendar.MILLISECOND, 0)
+            }
+            usm.queryAndAggregateUsageStats(cal.timeInMillis, System.currentTimeMillis())
+                .mapValues { it.value.totalTimeInForeground }
+        } catch (_: Exception) {
+            emptyMap()
+        }
+    }
+
     private fun getTodaysUsageByPackage(): Map<String, String> {
         return try {
             val usm = requireContext().getSystemService(Context.USAGE_STATS_SERVICE) as android.app.usage.UsageStatsManager
@@ -334,7 +350,18 @@ class AppDrawerFragment : BaseFragment() {
 
     private fun updateCombinedAppList() {
         val apps = currentAppList ?: return
-        val combined = apps.toMutableList()
+        val sortedApps = when (prefs.appDrawerSortOrder) {
+            1 -> apps.sortedByDescending { it.appLabel.lowercase() }
+            2 -> {
+                val usageMillis = getTodaysUsageMillisByPackage()
+                apps.sortedWith(
+                    compareByDescending<AppModel> { usageMillis[it.appPackage] ?: 0L }
+                        .thenBy { it.appLabel.lowercase() }
+                )
+            }
+            else -> apps
+        }
+        val combined = sortedApps.toMutableList()
 
         if (flag == Constants.FLAG_LAUNCH_APP && currentPrivateSpaceAvailable) {
             combined.add(AppModel.PrivateSpaceHeader(isLocked = currentPrivateSpaceLocked))

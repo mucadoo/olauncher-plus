@@ -60,6 +60,7 @@ class Prefs(context: Context) {
     private val CLOCK_FORMAT = "CLOCK_FORMAT"
     private val MONOCHROME_ICONS = "MONOCHROME_ICONS"
     private val SEARCH_ENGINE = "SEARCH_ENGINE"
+    private val APP_DRAWER_SORT_ORDER = "APP_DRAWER_SORT_ORDER"
     private val PRO_MESSAGE_SHOWN = "PRO_MESSAGE_SHOWN"
     private val HIDE_SET_DEFAULT_LAUNCHER = "HIDE_SET_DEFAULT_LAUNCHER"
     private val SCREEN_TIME_LAST_UPDATED = "SCREEN_TIME_LAST_UPDATED"
@@ -310,6 +311,10 @@ class Prefs(context: Context) {
     var searchEngine: Int
         get() = prefs.getInt(SEARCH_ENGINE, 0)
         set(value) = prefs.edit { putInt(SEARCH_ENGINE, value).apply() }
+
+    var appDrawerSortOrder: Int
+        get() = prefs.getInt(APP_DRAWER_SORT_ORDER, 0)
+        set(value) = prefs.edit { putInt(APP_DRAWER_SORT_ORDER, value).apply() }
 
     var proMessageShown: Boolean
         get() = prefs.getBoolean(PRO_MESSAGE_SHOWN, false)

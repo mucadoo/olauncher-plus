@@ -111,6 +111,10 @@
     <string name="engine_duckduckgo">DuckDuckGo</string>
     <string name="engine_brave">Brave</string>
     <string name="engine_startpage">Startpage</string>
+    <string name="app_drawer_sort">App list sort</string>
+    <string name="sort_az">A–Z</string>
+    <string name="sort_za">Z–A</string>
+    <string name="sort_most_used">Most used</string>
     <string name="swipe_left_app">Swipe left app</string>
     <string name="swipe_right_app">Swipe right app</string>
     <string name="_0">0</string>

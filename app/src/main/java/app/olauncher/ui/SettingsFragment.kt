@@ -140,6 +140,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateAlignment()
         populateHomeAppSpacing()
         populateAppListAlignment()
+        populateAppDrawerSort()
         populateAlphabetIndex()
         populateAppDrawerSearch()
         populateNotificationDots()
@@ -185,6 +186,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.alignment -> showAlignmentMenu(view)
             R.id.homeAppSpacingValue -> showHomeAppSpacingMenu(view)
             R.id.appListAlignment -> showAppListAlignmentMenu(view)
+            R.id.appDrawerSortValue -> showAppDrawerSortMenu(view)
             R.id.alphabetIndexToggle -> toggleAlphabetIndex()
             R.id.appDrawerSearchToggle -> toggleAppDrawerSearch()
             R.id.notificationDotsToggle -> toggleNotificationDots()
@@ -277,6 +279,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.alignment.setOnClickListener(this)
         binding.homeAppSpacingValue.setOnClickListener(this)
         binding.appListAlignment.setOnClickListener(this)
+        binding.appDrawerSortValue.setOnClickListener(this)
         binding.alphabetIndexToggle.setOnClickListener(this)
         binding.appDrawerSearchToggle.setOnClickListener(this)
         binding.notificationDotsToggle.setOnClickListener(this)
@@ -1100,6 +1103,37 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             Gravity.CENTER -> binding.appListAlignment.text = getString(R.string.center)
             Gravity.END -> binding.appListAlignment.text = getString(R.string.right)
         }
+    }
+
+    private fun showAppDrawerSortMenu(anchor: View) {
+        val options = listOf(
+            0 to R.string.sort_az,
+            1 to R.string.sort_za,
+            2 to R.string.sort_most_used,
+        )
+        anchor.showPopupMenu(
+            configure = { menu ->
+                options.forEachIndexed { index, (id, labelRes) ->
+                    menu.add(Menu.NONE, id, index, labelRes)
+                }
+            }
+        ) { item ->
+            if (item.itemId == 2 && !requireContext().appUsagePermissionGranted()) {
+                startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
+            }
+            prefs.appDrawerSortOrder = item.itemId
+            populateAppDrawerSort()
+        }
+    }
+
+    private fun populateAppDrawerSort() {
+        binding.appDrawerSortValue.text = getString(
+            when (prefs.appDrawerSortOrder) {
+                1 -> R.string.sort_za
+                2 -> R.string.sort_most_used
+                else -> R.string.sort_az
+            }
+        )
     }
 
     // Home button for recents feature disabled
