@@ -31,34 +31,40 @@ fun View.showPopupMenu(
     val visibleItems = (0 until popup.menu.size())
         .map { popup.menu.getItem(it) }
         .filter { it.isVisible }
+    // Long lists use ListPopupWindow (anchored to this view) so translucent
+    // status/nav bars can't shift dialog touch targets off by one row.
     if (visibleItems.size > 2) {
-        val dialog = OlDialog(context)
-        val density = context.resources.displayMetrics.density
-        val padH = (20 * density).toInt()
-        val padV = (14 * density).toInt()
-        val container = android.widget.LinearLayout(context).apply {
-            orientation = android.widget.LinearLayout.VERTICAL
-            setPadding(0, (8 * density).toInt(), 0, (8 * density).toInt())
-        }
-        visibleItems.forEach { item ->
-            val tv = android.widget.TextView(context).apply {
-                text = item.title
-                textSize = 18f
-                setTextColor(context.getColorFromAttr(app.olauncher.R.attr.primaryColor))
-                setPadding(padH, padV, padH, padV)
-                setOnClickListener {
-                    dialog.dismiss()
-                    onItemClick(item)
-                }
+        val labels = visibleItems.map { it.title?.toString().orEmpty() }
+        val listPopup = androidx.appcompat.widget.ListPopupWindow(context).apply {
+            anchorView = this@showPopupMenu
+            isModal = true
+            setAdapter(
+                android.widget.ArrayAdapter(
+                    context,
+                    android.R.layout.simple_list_item_1,
+                    labels
+                )
+            )
+            width = androidx.appcompat.widget.ListPopupWindow.WRAP_CONTENT
+            val maxHeight = (context.resources.displayMetrics.heightPixels * 0.6f).toInt()
+            height = androidx.appcompat.widget.ListPopupWindow.WRAP_CONTENT
+            setContentWidth(
+                (labels.maxOfOrNull { it.length } ?: 12)
+                    .coerceAtLeast(12)
+                    .let { (it * 14 * context.resources.displayMetrics.density).toInt() }
+                    .coerceIn(
+                        (160 * context.resources.displayMetrics.density).toInt(),
+                        context.resources.displayMetrics.widthPixels - (32 * context.resources.displayMetrics.density).toInt()
+                    )
+            )
+            // Cap height after measuring by using a fixed max when list is long.
+            if (visibleItems.size > 8) height = maxHeight
+            setOnItemClickListener { _, _, position, _ ->
+                dismiss()
+                onItemClick(visibleItems[position])
             }
-            container.addView(tv)
         }
-        val scroll = android.widget.ScrollView(context).apply {
-            isVerticalScrollBarEnabled = true
-            addView(container)
-        }
-        dialog.setView(scroll)
-        dialog.showRespectingStatusBar()
+        listPopup.show()
         return popup
     }
     popup.setOnMenuItemClickListener { item ->
@@ -67,6 +73,19 @@ fun View.showPopupMenu(
     }
     popup.show()
     return popup
+}
+
+/** Clears translucent/fullscreen flags that cause dialog list taps to hit the wrong row. */
+fun android.app.Dialog.fixTouchOffsetAfterShow() {
+    window?.apply {
+        clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_STATUS)
+        clearFlags(WindowManager.LayoutParams.FLAG_TRANSLUCENT_NAVIGATION)
+        clearFlags(WindowManager.LayoutParams.FLAG_LAYOUT_NO_LIMITS)
+        addFlags(WindowManager.LayoutParams.FLAG_DRAWS_SYSTEM_BAR_BACKGROUNDS)
+        if (android.os.Build.VERSION.SDK_INT >= android.os.Build.VERSION_CODES.R) {
+            setDecorFitsSystemWindows(true)
+        }
+    }
 }
 
 /**
@@ -87,7 +106,8 @@ class OlDialog(context: Context) : AlertDialog(context) {
             window.hideStatusBar()
             window.clearFlags(WindowManager.LayoutParams.FLAG_NOT_FOCUSABLE)
         }
-        blur = window?.let { WindowBlur(it).apply { fadeIn() } }
+        fixTouchOffsetAfterShow()
+        blur = this.window?.let { WindowBlur(it).apply { fadeIn() } }
     }
 
     override fun dismiss() {

@@ -47,6 +47,7 @@ import app.olauncher.helper.openCameraApp
 import app.olauncher.helper.openDialerApp
 import app.olauncher.helper.openGoogleSearch
 import app.olauncher.helper.setPlainWallpaperByTheme
+import app.olauncher.helper.fixTouchOffsetAfterShow
 import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.showToast
 import app.olauncher.helper.WeatherData
@@ -964,6 +965,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 }
             }
             .show()
+            .fixTouchOffsetAfterShow()
     }
 
     private fun promptFolderNameAndPickApps(
@@ -987,6 +989,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             }
             .setNegativeButton(R.string.close, null)
             .show()
+            .fixTouchOffsetAfterShow()
     }
 
     private fun showFolderAppsChecklist(
@@ -1094,6 +1097,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             }
             .setNegativeButton(R.string.close, null)
             .show()
+            .fixTouchOffsetAfterShow()
     }
 
     private fun removeHomeApp(location: Int) {
