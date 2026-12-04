@@ -1,5 +1,7 @@
 package app.olauncher.ui
 
+import android.app.Activity
+import android.app.KeyguardManager
 import android.app.admin.DevicePolicyManager
 import android.content.ComponentName
 import android.content.Context
@@ -63,6 +65,15 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     private val binding get() = _binding!!
     private val showPentastic = System.currentTimeMillis() % 2 == 0L
     private var dialog: OlDialog? = null
+    private var pendingAuthAction: (() -> Unit)? = null
+
+    private val confirmCredentialLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK) {
+                pendingAuthAction?.invoke()
+            }
+            pendingAuthAction = null
+        }
 
     private val exportBackupLauncher =
         registerForActivityResult(ActivityResultContracts.CreateDocument("application/json")) { uri ->
@@ -138,6 +149,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateDateTime()
         populateSwipeApps()
         populateSwipeDownAction()
+        populateLockHiddenApps()
         populateActionHints()
         initClickListeners()
         initObservers()
@@ -183,6 +195,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.swipeLeftApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_LEFT_APP)
             R.id.swipeRightApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_RIGHT_APP)
             R.id.swipeDownAction -> showSwipeDownActionMenu(view)
+            R.id.lockHiddenAppsToggle -> toggleLockHiddenApps()
 
             R.id.aboutOlauncher -> {
                 prefs.aboutClicked = true
@@ -260,6 +273,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.swipeLeftApp.setOnClickListener(this)
         binding.swipeRightApp.setOnClickListener(this)
         binding.swipeDownAction.setOnClickListener(this)
+        binding.lockHiddenAppsToggle.setOnClickListener(this)
         binding.appThemeText.setOnClickListener(this)
         binding.oledBlackToggle.setOnClickListener(this)
         binding.textColorValue.setOnClickListener(this)
@@ -530,11 +544,49 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             requireContext().showToast(getString(R.string.no_hidden_apps))
             return
         }
-        viewModel.getHiddenApps()
-        findNavController().navigate(
-            R.id.action_settingsFragment_to_appListFragment,
-            bundleOf(Constants.Key.FLAG to Constants.FLAG_HIDDEN_APPS)
+        val openHidden = {
+            viewModel.getHiddenApps()
+            findNavController().navigate(
+                R.id.action_settingsFragment_to_appListFragment,
+                bundleOf(Constants.Key.FLAG to Constants.FLAG_HIDDEN_APPS)
+            )
+        }
+        if (prefs.lockHiddenApps) {
+            authenticateDevice(openHidden)
+        } else {
+            openHidden()
+        }
+    }
+
+    private fun toggleLockHiddenApps() {
+        if (prefs.lockHiddenApps) {
+            authenticateDevice {
+                prefs.lockHiddenApps = false
+                populateLockHiddenApps()
+            }
+        } else {
+            prefs.lockHiddenApps = true
+            populateLockHiddenApps()
+        }
+    }
+
+    private fun populateLockHiddenApps() {
+        binding.lockHiddenAppsToggle.text = getString(if (prefs.lockHiddenApps) R.string.on else R.string.off)
+    }
+
+    @Suppress("DEPRECATION")
+    private fun authenticateDevice(onSuccess: () -> Unit) {
+        val keyguard = requireContext().getSystemService(Context.KEYGUARD_SERVICE) as KeyguardManager
+        val intent = keyguard.createConfirmDeviceCredentialIntent(
+            getString(R.string.hidden_apps),
+            getString(R.string.authenticate_to_continue)
         )
+        if (intent == null) {
+            onSuccess()
+        } else {
+            pendingAuthAction = onSuccess
+            confirmCredentialLauncher.launch(intent)
+        }
     }
 
     private fun checkAdminPermission() {

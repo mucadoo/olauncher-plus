@@ -92,6 +92,8 @@
     <string name="color_amber">Amber</string>
     <string name="color_blue">Blue</string>
     <string name="color_rose">Rose</string>
+    <string name="lock_hidden_apps">Lock hidden apps</string>
+    <string name="authenticate_to_continue">Authenticate to continue</string>
     <string name="swipe_left_app">Swipe left app</string>
     <string name="swipe_right_app">Swipe right app</string>
     <string name="_0">0</string>
