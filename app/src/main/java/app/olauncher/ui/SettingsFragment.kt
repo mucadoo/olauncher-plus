@@ -89,6 +89,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateTextSize()
         populateBoldFont()
         populateAlignment()
+        populateAppListAlignment()
         populateStatusBar()
         populateDateTime()
         populateSwipeApps()
@@ -115,6 +116,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.dailyWallpaperUrl -> requireContext().openUrl(prefs.dailyWallpaperUrl)
             R.id.dailyWallpaper -> toggleDailyWallpaperUpdate()
             R.id.alignment -> showAlignmentMenu(view)
+            R.id.appListAlignment -> showAppListAlignmentMenu(view)
             R.id.statusBar -> toggleStatusBar()
             R.id.dateTime -> showDateTimeMenu(view)
             R.id.appThemeText -> showAppThemeMenu(view, showSystem = false)
@@ -150,6 +152,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         when (view.id) {
             R.id.alignment -> {
                 prefs.appLabelAlignment = prefs.homeAlignment
+                populateAppListAlignment()
                 findNavController().navigate(R.id.action_settingsFragment_to_appListFragment)
                 requireContext().showToast(getString(R.string.alignment_changed))
             }
@@ -184,6 +187,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.dailyWallpaperUrl.setOnClickListener(this)
         binding.dailyWallpaper.setOnClickListener(this)
         binding.alignment.setOnClickListener(this)
+        binding.appListAlignment.setOnClickListener(this)
         binding.statusBar.setOnClickListener(this)
         binding.dateTime.setOnClickListener(this)
         binding.swipeLeftApp.setOnClickListener(this)
@@ -260,6 +264,19 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 R.id.alignmentCenter -> viewModel.updateHomeAlignment(Gravity.CENTER)
                 R.id.alignmentRight -> viewModel.updateHomeAlignment(Gravity.END)
                 R.id.alignmentBottom -> updateHomeBottomAlignment()
+            }
+        }
+    }
+
+    private fun showAppListAlignmentMenu(anchor: View) {
+        anchor.showPopupMenu(
+            R.menu.alignment,
+            configure = { menu -> menu.findItem(R.id.alignmentBottom).isVisible = false }
+        ) { item ->
+            when (item.itemId) {
+                R.id.alignmentLeft -> updateAppListAlignment(Gravity.START)
+                R.id.alignmentCenter -> updateAppListAlignment(Gravity.CENTER)
+                R.id.alignmentRight -> updateAppListAlignment(Gravity.END)
             }
         }
     }
@@ -623,6 +640,19 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             Gravity.START -> binding.alignment.text = getString(R.string.left)
             Gravity.CENTER -> binding.alignment.text = getString(R.string.center)
             Gravity.END -> binding.alignment.text = getString(R.string.right)
+        }
+    }
+
+    private fun updateAppListAlignment(gravity: Int) {
+        prefs.appLabelAlignment = gravity
+        populateAppListAlignment()
+    }
+
+    private fun populateAppListAlignment() {
+        when (prefs.appLabelAlignment) {
+            Gravity.START -> binding.appListAlignment.text = getString(R.string.left)
+            Gravity.CENTER -> binding.appListAlignment.text = getString(R.string.center)
+            Gravity.END -> binding.appListAlignment.text = getString(R.string.right)
         }
     }
 
