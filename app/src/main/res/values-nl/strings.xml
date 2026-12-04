@@ -65,8 +65,6 @@
         \n\nZoek in de instellingen van je telefoon naar Digital Wellbeing en schakel het in.</string>
     <string name="app_usage_message">Om je schermtijd op het startscherm te tonen of te verbergen, geef of weiger de toestemming voor app-gebruik.
         \n\nOpmerking: er worden geen app-gebruiksgegevens verzameld. Alles wordt op je apparaat verwerkt.</string>
-    <string name="pro_message">Olauncher heeft ook een pro-versie genaamd Pro Launcher. Deze heeft extra functies zoals weer, widgets, lettertypen, mappen, AMOLED-achtergronden enz.
-        \n\nHet is ook de beste manier om de ontwikkelaars van Olauncher te steunen. Bekijk het eens!</string>
     <string name="wallpaper_message">Olauncher biedt dagelijks mooie nieuwe achtergronden. Geef je startscherm iedere dag een frisse nieuwe look, gratis!
         \n\nWil je het proberen?</string>
     <string name="accessibility_service_description">De toegankelijkheidstoestemming is vereist om het gebaar dubbel tikken om te vergrendelen mogelijk te maken. Gegevens die Olauncher via deze service verkrijgt, verlaten je apparaat niet.</string>
@@ -132,7 +130,6 @@
     <string name="alignment_changed">Uitlijning gewijzigd ✅</string>
     <string name="home_screen">Startscherm</string>
     <string name="hey">Hoi</string>
-    <string name="more_features">Meer functies…</string>
     <string name="new_year_wish">Op een jaar beter dan ooit tevoren. Gelukkig nieuwjaar!</string>
     <string name="new_year_wish_1">Het maakt niet uit hoe januari is verlopen. Je hebt nog de rest van het jaar om het beter te doen dan ooit.</string>
     <string name="cheers">Proost!</string>

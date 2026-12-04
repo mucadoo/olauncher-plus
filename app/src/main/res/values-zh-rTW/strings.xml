@@ -60,7 +60,6 @@
     <string name="keyboard_message">嗨，在 Olauncher 中，使用鍵盤搜尋並開啟應用程式是最快的方式。可以請您先讓這項功能維持開啟幾天，再決定是否關閉嗎？\n\n選擇權一直都在您手上。</string>
     <string name="digital_wellbeing_message">若想限制特定應用程式的使用時間，可以使用 Android 的 [數位健康] 功能。請在手機設定中搜尋 [數位健康] 並啟用這項功能。</string>
     <string name="app_usage_message">若要在主畫面顯示或隱藏螢幕使用時間，請允許或拒絕應用程式使用情況存取權。\n\n注意：Olauncher 不會收集任何應用程式使用情況資料，所有處理都在裝置上完成。</string>
-    <string name="pro_message">Olauncher 也有名為 Pro Launcher 的專業版，另外提供天氣、小工具、字型、資料夾、AMOLED 桌布等功能。\n\n這也是贊助 Olauncher 開發人員最棒的方式，歡迎看看！</string>
     <string name="wallpaper_message">Olauncher 每天都會提供精美的新桌布，免費讓主畫面天天煥然一新！\n\n想試試看嗎？</string>
     <string name="accessibility_service_description">必須啟用無障礙服務，才能使用 [輕觸兩下鎖定螢幕] 手勢。Olauncher 透過這項服務取得的任何資料都不會離開裝置。</string>
     <string name="support_olauncher_for_free">使用 Amazon 聯盟行銷連結，不需額外花費也能贊助 Olauncher。</string>
@@ -125,7 +124,6 @@
     <string name="alignment_changed">已變更對齊方式 ✅</string>
     <string name="home_screen">主畫面</string>
     <string name="hey">嗨</string>
-    <string name="more_features">更多功能…</string>
     <string name="new_year_wish">祝新的一年比以往都更美好。新年快樂！</string>
     <string name="new_year_wish_1">無論一月過得如何，今年剩下的日子仍能過得比以往更好。</string>
     <string name="cheers">乾杯！</string>

@@ -169,7 +169,6 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     override fun onClick(view: View) {
         when (view.id) {
             R.id.olauncherHiddenApps -> showHiddenApps()
-            R.id.moreFeatures -> viewModel.showDialog.postValue(Constants.Dialog.PRO_MESSAGE)
             R.id.backupSettings -> exportBackupLauncher.launch("olauncher_backup.json")
             R.id.restoreSettings -> importBackupLauncher.launch(arrayOf("application/json", "*/*"))
             R.id.screenTimeOnOff -> viewModel.showDialog.postValue(Constants.Dialog.DIGITAL_WELLBEING)
@@ -264,7 +263,6 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.appInfo.setOnClickListener(this)
         binding.setLauncher.setOnClickListener(this)
         binding.aboutOlauncher.setOnClickListener(this)
-        binding.moreFeatures.setOnClickListener(this)
         binding.backupSettings.setOnClickListener(this)
         binding.restoreSettings.setOnClickListener(this)
         binding.autoShowKeyboard.setOnClickListener(this)

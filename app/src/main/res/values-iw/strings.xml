@@ -112,7 +112,6 @@
     <string name="adapter_hide">הסתרה</string>
     <string name="are_you_using_your_phone_or_is_your_phone_using_you">האם אתם משתמשים בטלפון, או שהוא משתמש בכם?</string>
     <string name="hey">היי</string>
-    <string name="more_features">עוד תכונות…</string>
     <string name="new_year_wish">לעבר שנה טובה יותר מכל מה שקדם. שנה טובה!</string>
     <string name="new_year_wish_1">לא משנה איך עבר ינואר. עדיין יש לך את שאר השנה להצליח יותר מתמיד</string>
     <string name="cheers">לחיים!</string>
@@ -126,7 +125,6 @@
     <string name="home_screen">מסך הבית</string>
     <string name="digital_wellbeing_message">אם ברצונכם להגדיר מגבלות זמן ליישומים מסוימים, תכונת Digital Wellbeing של אנדרואיד יכולה לעזור בכך. חפשו את Digital Wellbeing בהגדרות הטלפון והפעילו אותה.</string>
     <string name="app_usage_message">כדי להציג/להסתיר את זמן המסך במסך הבית, נא לאפשר או לבטל את הרשאת השימוש ביישומים.\n\nהערה: לא נאספים נתוני שימוש ביישומים. הכל מעובד במכשיר שלכם.</string>
-    <string name="pro_message">ל־Olauncher יש גם גרסת Pro בשם Pro Launcher. יש בה תכונות נוספות כמו מזג אוויר, ווידג\'טים, גופנים, תיקיות, טפטים ל־AMOLED ועוד.\n\nזו גם הדרך הטובה ביותר לתמוך במפתחי Olauncher. כדאי לבדוק!</string>
     <string name="notification_bar">שורת ההתראות</string>
     <string name="private_space">מרחב פרטי</string>
     <string name="invalid_pin_request">בקשת הצמדה לא חוקית</string>

@@ -64,8 +64,6 @@
     <string name="digital_wellbeing_message">Hvis du vil angive tidsbegrænsninger for bestemte apps, kan Androids funktion Digital velvære hjælpe dig med det. Søg venligst efter Digital velvære i din telefons indstillinger, og aktivér den.</string>
     <string name="app_usage_message">For at vise/skjule din skærmtid på startskærmen skal du give eller fjerne tilladelsen til appforbrug.
         \n\nBemærk: Ingen appforbrugsdata indsamles. Alt behandles på din egen enhed.</string>
-    <string name="pro_message">Olauncher har også en pro-udgave kaldet Pro Launcher. Den har ekstra funktioner som vejr, widgets, skrifttyper, mapper, AMOLED-baggrunde og mere.
-        \n\nDet er også den bedste måde at støtte udviklerne bag Olauncher på. Tjek den ud!</string>
     <string name="wallpaper_message">Olauncher tilbyder smukke nye baggrundsbilleder hver dag. Giv din startskærm et nyt look hver dag, helt gratis!
         \n\nVil du prøve det?</string>
     <string name="accessibility_service_description">Tilgængelighedstilladelsen er nødvendig for at aktivere bevægelsen - dobbelttryk for at låse. Ingen data indhentet af Olauncher via denne tjeneste forlader din enhed.</string>
@@ -132,7 +130,6 @@
     <string name="alignment_changed">Justering ændret ✅</string>
     <string name="home_screen">Startskærm</string>
     <string name="hey">Hej</string>
-    <string name="more_features">Flere funktioner…</string>
     <string name="new_year_wish">Her er til et år, der bliver bedre end noget andet. Godt nytår!</string>
     <string name="new_year_wish_1">Det er lige meget, hvordan januar gik. Du har stadig resten af året til at gøre det bedre end nogensinde.</string>
     <string name="cheers">Skål!</string>

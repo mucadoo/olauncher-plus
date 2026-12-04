@@ -64,8 +64,6 @@
     <string name="digital_wellbeing_message">Jos haluat asettaa aikarajoja tietyille sovelluksille, Androidin Digitaalinen hyvinvointi -toiminto voi auttaa sinua siinä. Etsi Digitaalinen hyvinvointi puhelimesi asetuksista ja ota se käyttöön.</string>
     <string name="app_usage_message">Näyttääksesi/piilottaaksesi ruutuajan aloitusnäytöllä, salli tai kiellä sovellusten käyttöoikeus.
         \n\nHuomio: Sovellusten käyttötietoja ei kerätä. Kaikki käsitellään laitteellasi.</string>
-    <string name="pro_message">Olauncherista on olemassa myös pro-versio nimeltä Pro Launcher. Siinä on lisäominaisuuksia, kuten sää, widgetit, fontit, kansiot, AMOLED-taustakuvat ja muuta.
-        \n\nSe on myös paras tapa tukea Olauncherin kehittäjiä. Tutustu siihen!</string>
     <string name="wallpaper_message">Olauncher tarjoaa kauniita uusia taustakuvia päivittäin. Anna aloitusnäytöllesi uusi ilme joka päivä, ilmaiseksi!
         \n\nHaluatko kokeilla?</string>
     <string name="accessibility_service_description">Esteettömyysoikeus vaaditaan Lukitse kaksoisnapautuksella -eleen käyttöönottoon. Mitään Olauncherin tämän palvelun kautta hankkimaa tietoa ei lähetetä laitteestasi pois.</string>
@@ -132,7 +130,6 @@
     <string name="alignment_changed">Tasaus muutettu ✅</string>
     <string name="home_screen">Aloitusnäyttö</string>
     <string name="hey">Hei</string>
-    <string name="more_features">Lisää ominaisuuksia…</string>
     <string name="new_year_wish">Tässä malja vuodelle, joka on parempi kuin mikään aiempi. Hyvää uutta vuotta!</string>
     <string name="new_year_wish_1">Sillä ei ole väliä, miten tammikuu meni. Sinulla on vielä koko loppuvuosi tehdäksesi paremmin kuin koskaan.</string>
     <string name="cheers">Kippis!</string>

@@ -68,7 +68,6 @@
     <string name="keyboard_message">سلام، صفحه‌کلید سریع‌ترین راه برای یافتن و اجرای برنامه‌ها در Olauncher است. می‌توانیم از شما خواهش کنیم این گزینه را چند روز دیگر روشن نگه دارید و سپس تصمیم بگیرید؟\n\nانتخاب همیشه با شماست.</string>
     <string name="digital_wellbeing_message">اگر می‌خواهید برای برنامه‌های خاصی محدودیت زمانی تعیین کنید، قابلیت Digital Wellbeing در Android می‌تواند به شما کمک کند. لطفاً Digital Wellbeing را در تنظیمات گوشی خود جستجو و فعال کنید.</string>
     <string name="app_usage_message">برای نمایش یا پنهان کردن مدت‌زمان استفاده از صفحه در صفحهٔ اصلی، لطفاً مجوز دسترسی به داده‌های استفاده را مجاز یا غیرمجاز کنید.\n\nنکته: هیچ داده‌ای از استفادهٔ برنامه‌ها جمع‌آوری نمی‌شود. همه‌چیز در دستگاه شما پردازش می‌شود.</string>
-    <string name="pro_message">برنامهٔ Olauncher یک نسخهٔ حرفه‌ای به نام Pro Launcher هم دارد. این نسخه قابلیت‌های بیشتری مانند آب‌وهوا، ابزارک‌ها، فونت‌ها، پوشه‌ها، تصاویر زمینهٔ AMOLED و غیره دارد.\n\nاین همچنین بهترین راه برای حمایت از توسعه‌دهندگان Olauncher است. حتماً آن را بررسی کنید!</string>
     <string name="wallpaper_message">برنامهٔ Olauncher هر روز تصاویر زمینهٔ زیبای جدیدی ارائه می‌دهد. هر روز به صفحهٔ اصلی خود جلوه‌ای تازه ببخشید، کاملاً رایگان!\n\nمی‌خواهید امتحانش کنید؟</string>
     <string name="accessibility_service_description">برای فعال کردن حرکت «دو ضربه برای قفل»، مجوز دسترس‌پذیری لازم است. هیچ داده‌ای که Olauncher از طریق این سرویس به دست می‌آورد از دستگاه شما خارج نخواهد شد.</string>
     <string name="support_olauncher_for_free">حمایت رایگان از Olauncher با استفاده از پیوند همکاری در فروش ما در Amazon.</string>
@@ -134,7 +133,6 @@
     <string name="alignment_changed">چینش تغییر کرد ✅</string>
     <string name="home_screen">صفحهٔ اصلی</string>
     <string name="hey">سلام</string>
-    <string name="more_features">قابلیت‌های بیشتر…</string>
     <string name="new_year_wish">به امید سالی بهتر از همیشه. سال نو مبارک!</string>
     <string name="new_year_wish_1">مهم نیست ژانویه چطور گذشت. هنوز بقیهٔ سال را فرصت دارید تا بهتر از همیشه عمل کنید.</string>
     <string name="cheers">به سلامتی!</string>
