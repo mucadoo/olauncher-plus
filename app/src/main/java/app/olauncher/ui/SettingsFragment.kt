@@ -26,6 +26,7 @@ import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
 import androidx.core.os.bundleOf
 import androidx.lifecycle.ViewModelProvider
+import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
 import app.olauncher.BuildConfig
 import app.olauncher.MainViewModel
@@ -50,10 +51,15 @@ import app.olauncher.helper.rateApp
 import app.olauncher.helper.setPlainWallpaper
 import app.olauncher.helper.shareApp
 import app.olauncher.helper.OlDialog
+import app.olauncher.helper.ReleaseInfo
+import app.olauncher.helper.UpdateCheckStatus
+import app.olauncher.helper.UpdateHelper
+import app.olauncher.helper.showMessageDialog
 import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.showStatusBar
 import app.olauncher.helper.showToast
 import app.olauncher.listener.DeviceAdmin
+import kotlinx.coroutines.launch
 import java.text.SimpleDateFormat
 import org.xmlpull.v1.XmlPullParser
 import java.util.Date
@@ -161,6 +167,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateWallpaperDim()
         populateAppThemeText()
         populateLanguageText()
+        populateAutoUpdate()
         populateOledBlack()
         populateTextColor()
         populateTextSize()
@@ -200,6 +207,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.olauncherHiddenApps -> showHiddenApps()
             R.id.backupSettings -> exportBackupLauncher.launch("olauncher_backup.json")
             R.id.restoreSettings -> importBackupLauncher.launch(arrayOf("application/json", "*/*"))
+            R.id.checkUpdates -> checkForUpdates()
+            R.id.autoUpdateToggle -> toggleAutoUpdate()
             R.id.screenTimeOnOff -> viewModel.showDialog.postValue(Constants.Dialog.DIGITAL_WELLBEING)
             R.id.appInfo -> openAppInfo(requireContext(), Process.myUserHandle(), BuildConfig.APPLICATION_ID)
             R.id.setLauncher -> viewModel.resetLauncherLiveData.call()
@@ -295,6 +304,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.aboutOlauncher.setOnClickListener(this)
         binding.backupSettings.setOnClickListener(this)
         binding.restoreSettings.setOnClickListener(this)
+        binding.checkUpdates.setOnClickListener(this)
+        binding.autoUpdateToggle.setOnClickListener(this)
         binding.autoShowKeyboard.setOnClickListener(this)
         binding.toggleLock.setOnClickListener(this)
         // Home button for recents feature disabled
@@ -466,6 +477,44 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         val tag = AppCompatDelegate.getApplicationLocales().toLanguageTags()
         binding.languageValue.text =
             if (tag.isEmpty()) getString(R.string.language_system_default) else languageDisplayName(tag)
+    }
+
+    private fun toggleAutoUpdate() {
+        prefs.autoUpdate = !prefs.autoUpdate
+        populateAutoUpdate()
+    }
+
+    private fun populateAutoUpdate() {
+        binding.autoUpdateToggle.text = getString(if (prefs.autoUpdate) R.string.on else R.string.off)
+    }
+
+    private fun checkForUpdates() {
+        requireContext().showToast(getString(R.string.checking_for_updates))
+        viewLifecycleOwner.lifecycleScope.launch {
+            val result = UpdateHelper.checkForUpdate()
+            if (!isAdded) return@launch
+            prefs.lastUpdateCheck = System.currentTimeMillis()
+            when (result.status) {
+                UpdateCheckStatus.UPDATE_AVAILABLE -> result.release?.let { showUpdatePrompt(it) }
+                UpdateCheckStatus.UP_TO_DATE -> requireContext().showToast(getString(R.string.up_to_date))
+                UpdateCheckStatus.ERROR -> requireContext().showToast(getString(R.string.update_failed))
+            }
+        }
+    }
+
+    private fun showUpdatePrompt(release: ReleaseInfo) {
+        val context = requireContext()
+        context.showMessageDialog(
+            title = R.string.update_available,
+            messageText = getString(R.string.update_available_message, release.versionName),
+            action = R.string.update_now,
+        ) {
+            context.showToast(getString(R.string.downloading_update))
+            viewLifecycleOwner.lifecycleScope.launch {
+                val ok = UpdateHelper.downloadAndInstall(context.applicationContext, release)
+                if (!ok && isAdded) context.showToast(getString(R.string.update_failed))
+            }
+        }
     }
 
     // "System" stays hidden unless the row is long pressed

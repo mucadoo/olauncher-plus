@@ -229,4 +229,13 @@
     <string name="weather_snow">Kar</string>
     <string name="weather_storm">Fırtına</string>
     <string name="weather_location_permission">Hava durumu için yaklaşık konum gerekir. Hava durumunu göstermek için izin verin.</string>
+    <string name="check_for_updates">Güncellemeleri kontrol et</string>
+    <string name="auto_update">Otomatik güncelleme</string>
+    <string name="checking_for_updates">Güncellemeler kontrol ediliyor…</string>
+    <string name="up_to_date">Güncelsiniz</string>
+    <string name="update_available">Güncelleme mevcut</string>
+    <string name="update_available_message">%1$s sürümü GitHub\'da mevcut.</string>
+    <string name="update_now">Güncelle</string>
+    <string name="downloading_update">Güncelleme indiriliyor…</string>
+    <string name="update_failed">Güncelleme başarısız</string>
 </resources><!-- Turkish -->

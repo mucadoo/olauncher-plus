@@ -229,4 +229,13 @@
     <string name="weather_snow">หิมะ</string>
     <string name="weather_storm">พายุฝนฟ้าคะนอง</string>
     <string name="weather_location_permission">สภาพอากาศต้องใช้ตำแหน่งโดยประมาณ อนุญาตเพื่อแสดงสภาพอากาศ</string>
+    <string name="check_for_updates">ตรวจสอบการอัปเดต</string>
+    <string name="auto_update">อัปเดตอัตโนมัติ</string>
+    <string name="checking_for_updates">กำลังตรวจสอบการอัปเดต…</string>
+    <string name="up_to_date">คุณใช้เวอร์ชันล่าสุดแล้ว</string>
+    <string name="update_available">มีการอัปเดตพร้อมใช้งาน</string>
+    <string name="update_available_message">เวอร์ชัน %1$s พร้อมใช้งานบน GitHub แล้ว</string>
+    <string name="update_now">อัปเดต</string>
+    <string name="downloading_update">กำลังดาวน์โหลดการอัปเดต…</string>
+    <string name="update_failed">การอัปเดตล้มเหลว</string>
 </resources>

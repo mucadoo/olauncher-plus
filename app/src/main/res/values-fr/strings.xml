@@ -227,4 +227,13 @@
     <string name="weather_snow">Neige</string>
     <string name="weather_storm">Orage</string>
     <string name="weather_location_permission">La météo a besoin de la position approximative. Autorisez-la pour afficher la météo.</string>
+    <string name="check_for_updates">Rechercher des mises à jour</string>
+    <string name="auto_update">Mise à jour automatique</string>
+    <string name="checking_for_updates">Recherche de mises à jour…</string>
+    <string name="up_to_date">Vous êtes à jour</string>
+    <string name="update_available">Mise à jour disponible</string>
+    <string name="update_available_message">La version %1$s est disponible sur GitHub.</string>
+    <string name="update_now">Mettre à jour</string>
+    <string name="downloading_update">Téléchargement de la mise à jour…</string>
+    <string name="update_failed">Échec de la mise à jour</string>
 </resources><!-- French -->

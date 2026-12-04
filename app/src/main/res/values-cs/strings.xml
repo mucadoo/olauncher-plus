@@ -229,4 +229,13 @@
     <string name="weather_snow">Sníh</string>
     <string name="weather_storm">Bouřka</string>
     <string name="weather_location_permission">Počasí potřebuje přibližnou polohu. Povolte ji pro zobrazení počasí.</string>
+    <string name="check_for_updates">Zkontrolovat aktualizace</string>
+    <string name="auto_update">Automatická aktualizace</string>
+    <string name="checking_for_updates">Kontroluji aktualizace…</string>
+    <string name="up_to_date">Máte nejnovější verzi</string>
+    <string name="update_available">Je k dispozici aktualizace</string>
+    <string name="update_available_message">Verze %1$s je dostupná na GitHubu.</string>
+    <string name="update_now">Aktualizovat</string>
+    <string name="downloading_update">Stahuji aktualizaci…</string>
+    <string name="update_failed">Aktualizace se nezdařila</string>
 </resources>

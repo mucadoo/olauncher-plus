@@ -228,4 +228,13 @@
     <string name="weather_snow">Śnieg</string>
     <string name="weather_storm">Burza</string>
     <string name="weather_location_permission">Pogoda wymaga przybliżonej lokalizacji. Zezwól na nią, aby wyświetlić pogodę.</string>
+    <string name="check_for_updates">Sprawdź aktualizacje</string>
+    <string name="auto_update">Automatyczna aktualizacja</string>
+    <string name="checking_for_updates">Sprawdzanie aktualizacji…</string>
+    <string name="up_to_date">Masz najnowszą wersję</string>
+    <string name="update_available">Dostępna aktualizacja</string>
+    <string name="update_available_message">Wersja %1$s jest dostępna na GitHubie.</string>
+    <string name="update_now">Aktualizuj</string>
+    <string name="downloading_update">Pobieranie aktualizacji…</string>
+    <string name="update_failed">Aktualizacja nie powiodła się</string>
 </resources><!-- Polish -->

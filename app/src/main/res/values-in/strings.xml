@@ -228,4 +228,13 @@
     <string name="weather_snow">Salju</string>
     <string name="weather_storm">Badai</string>
     <string name="weather_location_permission">Cuaca memerlukan lokasi perkiraan. Izinkan untuk menampilkan cuaca.</string>
+    <string name="check_for_updates">Periksa pembaruan</string>
+    <string name="auto_update">Pembaruan otomatis</string>
+    <string name="checking_for_updates">Memeriksa pembaruan…</string>
+    <string name="up_to_date">Anda sudah versi terbaru</string>
+    <string name="update_available">Pembaruan tersedia</string>
+    <string name="update_available_message">Versi %1$s tersedia di GitHub.</string>
+    <string name="update_now">Perbarui</string>
+    <string name="downloading_update">Mengunduh pembaruan…</string>
+    <string name="update_failed">Pembaruan gagal</string>
 </resources><!-- Indonesian -->

@@ -63,6 +63,8 @@ class Prefs(context: Context) {
     private val MONOCHROME_ICONS = "MONOCHROME_ICONS"
     private val SEARCH_ENGINE = "SEARCH_ENGINE"
     private val APP_DRAWER_SORT_ORDER = "APP_DRAWER_SORT_ORDER"
+    private val AUTO_UPDATE = "AUTO_UPDATE"
+    private val LAST_UPDATE_CHECK = "LAST_UPDATE_CHECK"
     private val HIDE_SET_DEFAULT_LAUNCHER = "HIDE_SET_DEFAULT_LAUNCHER"
     private val SCREEN_TIME_LAST_UPDATED = "SCREEN_TIME_LAST_UPDATED"
     private val LAUNCHER_RESTART_TIMESTAMP = "LAUNCHER_RECREATE_TIMESTAMP"
@@ -327,6 +329,14 @@ class Prefs(context: Context) {
     var appDrawerSortOrder: Int
         get() = prefs.getInt(APP_DRAWER_SORT_ORDER, 0)
         set(value) = prefs.edit { putInt(APP_DRAWER_SORT_ORDER, value).apply() }
+
+    var autoUpdate: Boolean
+        get() = prefs.getBoolean(AUTO_UPDATE, true)
+        set(value) = prefs.edit { putBoolean(AUTO_UPDATE, value).apply() }
+
+    var lastUpdateCheck: Long
+        get() = prefs.getLong(LAST_UPDATE_CHECK, 0L)
+        set(value) = prefs.edit { putLong(LAST_UPDATE_CHECK, value).apply() }
 
     var hideSetDefaultLauncher: Boolean
         get() = prefs.getBoolean(HIDE_SET_DEFAULT_LAUNCHER, false)

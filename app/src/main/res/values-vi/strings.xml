@@ -229,4 +229,13 @@
     <string name="weather_snow">Tuyết</string>
     <string name="weather_storm">Bão</string>
     <string name="weather_location_permission">Thời tiết cần vị trí gần đúng. Hãy cho phép để hiển thị thời tiết.</string>
+    <string name="check_for_updates">Kiểm tra cập nhật</string>
+    <string name="auto_update">Tự động cập nhật</string>
+    <string name="checking_for_updates">Đang kiểm tra cập nhật…</string>
+    <string name="up_to_date">Bạn đang dùng bản mới nhất</string>
+    <string name="update_available">Có bản cập nhật mới</string>
+    <string name="update_available_message">Phiên bản %1$s đã có trên GitHub.</string>
+    <string name="update_now">Cập nhật</string>
+    <string name="downloading_update">Đang tải bản cập nhật…</string>
+    <string name="update_failed">Cập nhật thất bại</string>
 </resources>

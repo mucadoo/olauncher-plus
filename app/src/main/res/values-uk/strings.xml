@@ -228,4 +228,13 @@
     <string name="weather_snow">Сніг</string>
     <string name="weather_storm">Гроза</string>
     <string name="weather_location_permission">Для погоди потрібне приблизне місцезнаходження. Дозвольте доступ, щоб показувати погоду.</string>
+    <string name="check_for_updates">Перевірити оновлення</string>
+    <string name="auto_update">Автооновлення</string>
+    <string name="checking_for_updates">Перевірка оновлень…</string>
+    <string name="up_to_date">У вас остання версія</string>
+    <string name="update_available">Доступне оновлення</string>
+    <string name="update_available_message">Версія %1$s доступна на GitHub.</string>
+    <string name="update_now">Оновити</string>
+    <string name="downloading_update">Завантаження оновлення…</string>
+    <string name="update_failed">Помилка оновлення</string>
 </resources><!-- Ukrainian -->

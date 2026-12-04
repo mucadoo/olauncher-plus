@@ -230,4 +230,13 @@
     <string name="weather_snow">Hó</string>
     <string name="weather_storm">Vihar</string>
     <string name="weather_location_permission">Az időjárás-előrejelzéshez hozzávetőleges helyzet szükséges. Engedélyezze az időjárás megjelenítéséhez.</string>
+    <string name="check_for_updates">Frissítések keresése</string>
+    <string name="auto_update">Automatikus frissítés</string>
+    <string name="checking_for_updates">Frissítések keresése…</string>
+    <string name="up_to_date">Naprakész vagy</string>
+    <string name="update_available">Frissítés érhető el</string>
+    <string name="update_available_message">A(z) %1$s verzió elérhető a GitHubon.</string>
+    <string name="update_now">Frissítés</string>
+    <string name="downloading_update">Frissítés letöltése…</string>
+    <string name="update_failed">A frissítés sikertelen</string>
 </resources><!-- Hungarian -->

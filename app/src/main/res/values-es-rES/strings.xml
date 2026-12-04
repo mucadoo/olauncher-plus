@@ -227,4 +227,13 @@
     <string name="weather_snow">Nieve</string>
     <string name="weather_storm">Tormenta</string>
     <string name="weather_location_permission">El tiempo necesita la ubicación aproximada. Permítelo para mostrar el tiempo.</string>
+    <string name="check_for_updates">Buscar actualizaciones</string>
+    <string name="auto_update">Actualización automática</string>
+    <string name="checking_for_updates">Buscando actualizaciones…</string>
+    <string name="up_to_date">Estás al día</string>
+    <string name="update_available">Actualización disponible</string>
+    <string name="update_available_message">La versión %1$s está disponible en GitHub.</string>
+    <string name="update_now">Actualizar</string>
+    <string name="downloading_update">Descargando actualización…</string>
+    <string name="update_failed">Error al actualizar</string>
 </resources><!-- Spanish -->

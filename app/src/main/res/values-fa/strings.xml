@@ -228,4 +228,13 @@
     <string name="weather_snow">برف</string>
     <string name="weather_storm">طوفان</string>
     <string name="weather_location_permission">آب‌وهوا به مکان تقریبی نیاز دارد. برای نمایش آب‌وهوا اجازه دهید.</string>
+    <string name="check_for_updates">بررسی به‌روزرسانی‌ها</string>
+    <string name="auto_update">به‌روزرسانی خودکار</string>
+    <string name="checking_for_updates">در حال بررسی به‌روزرسانی‌ها…</string>
+    <string name="up_to_date">شما به‌روز هستید</string>
+    <string name="update_available">به‌روزرسانی موجود است</string>
+    <string name="update_available_message">نسخه %1$s در GitHub در دسترس است.</string>
+    <string name="update_now">به‌روزرسانی</string>
+    <string name="downloading_update">در حال بارگیری به‌روزرسانی…</string>
+    <string name="update_failed">به‌روزرسانی ناموفق بود</string>
 </resources>

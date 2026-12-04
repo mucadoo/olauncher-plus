@@ -229,4 +229,13 @@
     <string name="weather_snow">Χιόνι</string>
     <string name="weather_storm">Καταιγίδα</string>
     <string name="weather_location_permission">Ο καιρός χρειάζεται κατά προσέγγιση τοποθεσία. Επιτρέψτε την πρόσβαση για να εμφανιστεί.</string>
+    <string name="check_for_updates">Έλεγχος για ενημερώσεις</string>
+    <string name="auto_update">Αυτόματη ενημέρωση</string>
+    <string name="checking_for_updates">Έλεγχος για ενημερώσεις…</string>
+    <string name="up_to_date">Είστε ενημερωμένοι</string>
+    <string name="update_available">Διαθέσιμη ενημέρωση</string>
+    <string name="update_available_message">Η έκδοση %1$s είναι διαθέσιμη στο GitHub.</string>
+    <string name="update_now">Ενημέρωση</string>
+    <string name="downloading_update">Λήψη ενημέρωσης…</string>
+    <string name="update_failed">Η ενημέρωση απέτυχε</string>
 </resources>

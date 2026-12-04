@@ -228,4 +228,13 @@
     <string name="weather_snow">Schnee</string>
     <string name="weather_storm">Gewitter</string>
     <string name="weather_location_permission">Das Wetter benötigt den ungefähren Standort. Erlauben Sie den Zugriff, um das Wetter anzuzeigen.</string>
+    <string name="check_for_updates">Nach Updates suchen</string>
+    <string name="auto_update">Automatisches Update</string>
+    <string name="checking_for_updates">Suche nach Updates…</string>
+    <string name="up_to_date">Du bist auf dem neuesten Stand</string>
+    <string name="update_available">Update verfügbar</string>
+    <string name="update_available_message">Version %1$s ist auf GitHub verfügbar.</string>
+    <string name="update_now">Aktualisieren</string>
+    <string name="downloading_update">Update wird heruntergeladen…</string>
+    <string name="update_failed">Update fehlgeschlagen</string>
 </resources>

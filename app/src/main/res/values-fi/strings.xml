@@ -229,4 +229,13 @@
     <string name="weather_snow">Lumi</string>
     <string name="weather_storm">Ukkonen</string>
     <string name="weather_location_permission">Sää tarvitsee karkean sijainnin. Salli sijainti sään näyttämiseksi.</string>
+    <string name="check_for_updates">Tarkista päivitykset</string>
+    <string name="auto_update">Automaattinen päivitys</string>
+    <string name="checking_for_updates">Tarkistetaan päivityksiä…</string>
+    <string name="up_to_date">Olet ajan tasalla</string>
+    <string name="update_available">Päivitys saatavilla</string>
+    <string name="update_available_message">Versio %1$s on saatavilla GitHubissa.</string>
+    <string name="update_now">Päivitä</string>
+    <string name="downloading_update">Ladataan päivitystä…</string>
+    <string name="update_failed">Päivitys epäonnistui</string>
 </resources>

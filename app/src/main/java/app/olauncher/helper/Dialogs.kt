@@ -118,3 +118,26 @@ fun Context.showMessageDialog(
     dialog.showRespectingStatusBar()
     return dialog
 }
+
+/** Title with a close icon, a formatted message string, and a single action. */
+fun Context.showMessageDialog(
+    @StringRes title: Int,
+    messageText: CharSequence,
+    @StringRes action: Int,
+    onAction: () -> Unit,
+): OlDialog {
+    val dialog = OlDialog(this)
+    val binding = DialogBaseBinding.inflate(LayoutInflater.from(dialog.context))
+    binding.tvTitle.setText(title)
+    binding.tvMessage.text = messageText
+    binding.tvMessage.isVisible = true
+    binding.tvAction.setText(action)
+    dialog.setView(binding.root)
+    binding.ivClose.setOnClickListener { dialog.dismiss() }
+    binding.tvAction.setOnClickListener {
+        onAction()
+        dialog.dismiss()
+    }
+    dialog.showRespectingStatusBar()
+    return dialog
+}

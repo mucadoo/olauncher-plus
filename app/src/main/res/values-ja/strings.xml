@@ -228,4 +228,13 @@
     <string name="weather_snow">雪</string>
     <string name="weather_storm">雷雨</string>
     <string name="weather_location_permission">天気には大まかな位置情報が必要です。天気を表示するには許可してください。</string>
+    <string name="check_for_updates">アップデートを確認</string>
+    <string name="auto_update">自動アップデート</string>
+    <string name="checking_for_updates">アップデートを確認中…</string>
+    <string name="up_to_date">最新バージョンです</string>
+    <string name="update_available">アップデートがあります</string>
+    <string name="update_available_message">バージョン %1$s が GitHub で利用可能です。</string>
+    <string name="update_now">アップデート</string>
+    <string name="downloading_update">アップデートをダウンロード中…</string>
+    <string name="update_failed">アップデートに失敗しました</string>
 </resources> <!-- Japanese -->

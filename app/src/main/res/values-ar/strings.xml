@@ -226,4 +226,13 @@
     <string name="weather_snow">ثلج</string>
     <string name="weather_storm">عاصفة</string>
     <string name="weather_location_permission">يحتاج الطقس إلى الموقع التقريبي. اسمح بذلك لعرض الطقس.</string>
+    <string name="check_for_updates">التحقق من التحديثات</string>
+    <string name="auto_update">تحديث تلقائي</string>
+    <string name="checking_for_updates">جارٍ التحقق من التحديثات…</string>
+    <string name="up_to_date">لديك أحدث إصدار</string>
+    <string name="update_available">يتوفر تحديث</string>
+    <string name="update_available_message">الإصدار %1$s متاح على GitHub.</string>
+    <string name="update_now">تحديث</string>
+    <string name="downloading_update">جارٍ تنزيل التحديث…</string>
+    <string name="update_failed">فشل التحديث</string>
 </resources>

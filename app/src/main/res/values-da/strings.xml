@@ -229,4 +229,13 @@
     <string name="weather_snow">Sne</string>
     <string name="weather_storm">Torden</string>
     <string name="weather_location_permission">Vejret kræver omtrentlig placering. Tillad det for at vise vejret.</string>
+    <string name="check_for_updates">Søg efter opdateringer</string>
+    <string name="auto_update">Automatisk opdatering</string>
+    <string name="checking_for_updates">Søger efter opdateringer…</string>
+    <string name="up_to_date">Du er opdateret</string>
+    <string name="update_available">Opdatering tilgængelig</string>
+    <string name="update_available_message">Version %1$s er tilgængelig på GitHub.</string>
+    <string name="update_now">Opdater</string>
+    <string name="downloading_update">Downloader opdatering…</string>
+    <string name="update_failed">Opdatering mislykkedes</string>
 </resources>

@@ -229,4 +229,13 @@
     <string name="weather_snow">बर्फ़</string>
     <string name="weather_storm">तूफ़ान</string>
     <string name="weather_location_permission">मौसम के लिए अनुमानित स्थान चाहिए। मौसम दिखाने के लिए अनुमति दें।</string>
+    <string name="check_for_updates">अपडेट जांचें</string>
+    <string name="auto_update">ऑटो अपडेट</string>
+    <string name="checking_for_updates">अपडेट जांच रहे हैं…</string>
+    <string name="up_to_date">आप अप टू डेट हैं</string>
+    <string name="update_available">अपडेट उपलब्ध है</string>
+    <string name="update_available_message">संस्करण %1$s GitHub पर उपलब्ध है।</string>
+    <string name="update_now">अपडेट करें</string>
+    <string name="downloading_update">अपडेट डाउनलोड हो रहा है…</string>
+    <string name="update_failed">अपडेट विफल रहा</string>
 </resources>

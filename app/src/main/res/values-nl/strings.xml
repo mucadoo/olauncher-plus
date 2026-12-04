@@ -230,4 +230,13 @@
     <string name="weather_snow">Sneeuw</string>
     <string name="weather_storm">Onweer</string>
     <string name="weather_location_permission">Het weer heeft de geschatte locatie nodig. Sta dit toe om het weer te tonen.</string>
+    <string name="check_for_updates">Controleren op updates</string>
+    <string name="auto_update">Automatisch updaten</string>
+    <string name="checking_for_updates">Controleren op updates…</string>
+    <string name="up_to_date">Je bent up-to-date</string>
+    <string name="update_available">Update beschikbaar</string>
+    <string name="update_available_message">Versie %1$s is beschikbaar op GitHub.</string>
+    <string name="update_now">Updaten</string>
+    <string name="downloading_update">Update downloaden…</string>
+    <string name="update_failed">Update mislukt</string>
 </resources><!-- Dutch -->

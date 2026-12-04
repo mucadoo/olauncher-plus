@@ -30,6 +30,8 @@ import app.olauncher.helper.hasBeenMinutes
 import app.olauncher.helper.isDarkThemeOn
 import app.olauncher.helper.isDefaultLauncher
 import app.olauncher.helper.OlDialog
+import app.olauncher.helper.UpdateCheckStatus
+import app.olauncher.helper.UpdateHelper
 import app.olauncher.helper.isEinkDisplay
 import app.olauncher.helper.isSystemAnimationsDisabled
 import app.olauncher.helper.isTablet
@@ -113,6 +115,7 @@ class MainActivity : AppCompatActivity() {
 
         initObservers(viewModel)
         if (isFirstOpen) viewModel.showDialog.postValue(Constants.Dialog.ABOUT)
+        else checkForAutoUpdate()
         viewModel.getAppList()
         registerShortcutCallback()
         setupOrientation()
@@ -239,6 +242,32 @@ class MainActivity : AppCompatActivity() {
     private fun showMessage(title: Int, message: Int, action: Int, clickListener: () -> Unit) {
         messageDialog?.dismiss()
         messageDialog = showMessageDialog(title, message, action, clickListener)
+    }
+
+    private fun checkForAutoUpdate() {
+        if (!prefs.autoUpdate) return
+        val oneDayMs = 24 * 60 * 60 * 1000L
+        if (System.currentTimeMillis() - prefs.lastUpdateCheck < oneDayMs) return
+
+        lifecycleScope.launch {
+            val result = UpdateHelper.checkForUpdate()
+            prefs.lastUpdateCheck = System.currentTimeMillis()
+            val release = result.release ?: return@launch
+            if (result.status != UpdateCheckStatus.UPDATE_AVAILABLE || isFinishing || isDestroyed) return@launch
+
+            messageDialog?.dismiss()
+            messageDialog = showMessageDialog(
+                title = R.string.update_available,
+                messageText = getString(R.string.update_available_message, release.versionName),
+                action = R.string.update_now,
+            ) {
+                showToast(getString(R.string.downloading_update))
+                lifecycleScope.launch {
+                    val ok = UpdateHelper.downloadAndInstall(applicationContext, release)
+                    if (!ok && !isFinishing) showToast(getString(R.string.update_failed))
+                }
+            }
+        }
     }
 
     @SuppressLint("SourceLockedOrientationActivity")

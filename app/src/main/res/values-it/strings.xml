@@ -227,4 +227,13 @@
     <string name="weather_snow">Neve</string>
     <string name="weather_storm">Temporale</string>
     <string name="weather_location_permission">Il meteo richiede la posizione approssimativa. Consenti l’accesso per mostrare il meteo.</string>
+    <string name="check_for_updates">Controlla aggiornamenti</string>
+    <string name="auto_update">Aggiornamento automatico</string>
+    <string name="checking_for_updates">Controllo aggiornamenti…</string>
+    <string name="up_to_date">Sei aggiornato</string>
+    <string name="update_available">Aggiornamento disponibile</string>
+    <string name="update_available_message">La versione %1$s è disponibile su GitHub.</string>
+    <string name="update_now">Aggiorna</string>
+    <string name="downloading_update">Download aggiornamento…</string>
+    <string name="update_failed">Aggiornamento non riuscito</string>
 </resources><!-- Italian -->

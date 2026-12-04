@@ -229,4 +229,13 @@
     <string name="weather_snow">Snijeg</string>
     <string name="weather_storm">Oluja</string>
     <string name="weather_location_permission">Vremenska prognoza treba približnu lokaciju. Dopustite je za prikaz vremena.</string>
+    <string name="check_for_updates">Provjeri ažuriranja</string>
+    <string name="auto_update">Automatsko ažuriranje</string>
+    <string name="checking_for_updates">Provjera ažuriranja…</string>
+    <string name="up_to_date">Imate najnoviju verziju</string>
+    <string name="update_available">Dostupno ažuriranje</string>
+    <string name="update_available_message">Verzija %1$s je dostupna na GitHubu.</string>
+    <string name="update_now">Ažuriraj</string>
+    <string name="downloading_update">Preuzimanje ažuriranja…</string>
+    <string name="update_failed">Ažuriranje nije uspjelo</string>
 </resources><!-- Croatian -->

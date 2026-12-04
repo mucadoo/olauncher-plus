@@ -229,4 +229,13 @@
     <string name="weather_snow">Ninsoare</string>
     <string name="weather_storm">Furtună</string>
     <string name="weather_location_permission">Vremea are nevoie de locația aproximativă. Permite accesul pentru a afișa vremea.</string>
+    <string name="check_for_updates">Verifică actualizări</string>
+    <string name="auto_update">Actualizare automată</string>
+    <string name="checking_for_updates">Se verifică actualizările…</string>
+    <string name="up_to_date">Ești la zi</string>
+    <string name="update_available">Actualizare disponibilă</string>
+    <string name="update_available_message">Versiunea %1$s este disponibilă pe GitHub.</string>
+    <string name="update_now">Actualizează</string>
+    <string name="downloading_update">Se descarcă actualizarea…</string>
+    <string name="update_failed">Actualizarea a eșuat</string>
 </resources>
