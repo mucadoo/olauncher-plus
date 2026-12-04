@@ -60,6 +60,9 @@
     <string name="google_search">Google Search</string>
     <string name="show_battery">Show battery</string>
     <string name="date_format">Date format</string>
+    <string name="swipe_down_action">Swipe down</string>
+    <string name="notifications">Notifications</string>
+    <string name="app_drawer">App drawer</string>
     <string name="swipe_left_app">Swipe left app</string>
     <string name="swipe_right_app">Swipe right app</string>
     <string name="_0">0</string>

@@ -577,6 +577,30 @@
                         android:text="@string/off" />
                 </FrameLayout>
 
+                <FrameLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginTop="12dp">
+
+                    <TextView
+                        style="@style/TextSmall"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:paddingVertical="8dp"
+                        android:text="@string/swipe_down_action"
+                        android:textColor="?attr/primaryColor" />
+
+                    <TextView
+                        android:id="@+id/swipeDownAction"
+                        style="@style/TextSmallBold"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_gravity="end"
+                        android:padding="10dp"
+                        android:text="@string/notifications" />
+                </FrameLayout>
+
                 <!-- Home button for recents feature disabled
                 <FrameLayout
                     android:layout_width="match_parent"

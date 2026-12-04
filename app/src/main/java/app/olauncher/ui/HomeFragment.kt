@@ -109,6 +109,14 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         }
     }
 
+    private fun handleSwipeDown() {
+        when (prefs.swipeDownAction) {
+            Constants.SwipeDownAction.NOTIFICATIONS -> expandNotificationDrawer(requireContext())
+            Constants.SwipeDownAction.SEARCH -> requireContext().openGoogleSearch()
+            Constants.SwipeDownAction.APP_DRAWER -> showAppList(Constants.FLAG_LAUNCH_APP)
+        }
+    }
+
     private fun openClockApp() {
         if (prefs.clockAppPackage.isBlank())
             openAlarmApp(requireContext())
@@ -660,7 +668,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
             override fun onSwipeDown() {
                 super.onSwipeDown()
-                expandNotificationDrawer(requireContext())
+                handleSwipeDown()
             }
 
             override fun onLongClick() {
@@ -703,7 +711,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
             override fun onSwipeDown() {
                 super.onSwipeDown()
-                expandNotificationDrawer(requireContext())
+                handleSwipeDown()
             }
 
             override fun onLongClick(view: View) {

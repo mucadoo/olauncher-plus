@@ -41,6 +41,13 @@ object Constants {
         }
     }
 
+    object SwipeDownAction {
+        const val NOTIFICATIONS = 0
+        const val SEARCH = 1
+        const val APP_DRAWER = 2
+        const val OFF = 3
+    }
+
     object CharacterIndicator {
         const val SHOW = 102
         const val HIDE = 101

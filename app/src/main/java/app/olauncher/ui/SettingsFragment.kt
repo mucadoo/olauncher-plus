@@ -98,6 +98,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateStatusBar()
         populateDateTime()
         populateSwipeApps()
+        populateSwipeDownAction()
         populateActionHints()
         initClickListeners()
         initObservers()
@@ -133,6 +134,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
             R.id.swipeLeftApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_LEFT_APP)
             R.id.swipeRightApp -> showAppListIfEnabled(Constants.FLAG_SET_SWIPE_RIGHT_APP)
+            R.id.swipeDownAction -> showSwipeDownActionMenu(view)
 
             R.id.aboutOlauncher -> {
                 prefs.aboutClicked = true
@@ -203,6 +205,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.dateTime.setOnClickListener(this)
         binding.swipeLeftApp.setOnClickListener(this)
         binding.swipeRightApp.setOnClickListener(this)
+        binding.swipeDownAction.setOnClickListener(this)
         binding.appThemeText.setOnClickListener(this)
         binding.textSizeValue.setOnClickListener(this)
         binding.boldFont.setOnClickListener(this)
@@ -738,6 +741,36 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             binding.swipeLeftApp.setTextColor(requireContext().getColorFromAttr(R.attr.primaryColorTrans50))
         if (!prefs.swipeRightEnabled)
             binding.swipeRightApp.setTextColor(requireContext().getColorFromAttr(R.attr.primaryColorTrans50))
+    }
+
+    private fun showSwipeDownActionMenu(anchor: View) {
+        val actions = listOf(
+            Constants.SwipeDownAction.NOTIFICATIONS to R.string.notifications,
+            Constants.SwipeDownAction.SEARCH to R.string.google_search,
+            Constants.SwipeDownAction.APP_DRAWER to R.string.app_drawer,
+            Constants.SwipeDownAction.OFF to R.string.off,
+        )
+        anchor.showPopupMenu(
+            configure = { menu ->
+                actions.forEachIndexed { index, (id, labelRes) ->
+                    menu.add(Menu.NONE, id, index, labelRes)
+                }
+            }
+        ) { item ->
+            prefs.swipeDownAction = item.itemId
+            populateSwipeDownAction()
+        }
+    }
+
+    private fun populateSwipeDownAction() {
+        binding.swipeDownAction.text = getString(
+            when (prefs.swipeDownAction) {
+                Constants.SwipeDownAction.SEARCH -> R.string.google_search
+                Constants.SwipeDownAction.APP_DRAWER -> R.string.app_drawer
+                Constants.SwipeDownAction.OFF -> R.string.off
+                else -> R.string.notifications
+            }
+        )
     }
 
 //    private fun populateDigitalWellbeing() {
