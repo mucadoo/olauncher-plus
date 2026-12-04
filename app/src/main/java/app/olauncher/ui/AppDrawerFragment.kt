@@ -80,7 +80,7 @@ class AppDrawerFragment : BaseFragment() {
     }
 
     private fun initViews() {
-        binding.search.visibility = if (prefs.showAppDrawerSearch) View.VISIBLE else View.GONE
+        binding.search.visibility = if (prefs.showAppDrawerSearch || canRename) View.VISIBLE else View.GONE
         if (flag == Constants.FLAG_HIDDEN_APPS)
             binding.search.queryHint = getString(R.string.hidden_apps)
         else if (flag != Constants.FLAG_LAUNCH_APP)
@@ -397,6 +397,7 @@ class AppDrawerFragment : BaseFragment() {
                 Constants.FLAG_SET_HOME_APP_11 -> prefs.setAppName(11, name)
                 Constants.FLAG_SET_HOME_APP_12 -> prefs.setAppName(12, name)
             }
+            viewModel.refreshHome(true)
             closeDrawer()
         }
     }

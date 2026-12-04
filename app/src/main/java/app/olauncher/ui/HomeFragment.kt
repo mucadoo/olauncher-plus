@@ -474,7 +474,12 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             if (!prefs.isHomeSlotPopulated(i)) continue
             val tv = homeAppView(i) as TextView
             tv.visibility = View.VISIBLE
-            if (!setHomeAppText(tv, prefs.getAppName(i), prefs.getAppPackage(i), prefs.getAppUser(i), prefs.getIsShortcut(i), prefs.getShortcutId(i))) {
+            val folderApps = prefs.getFolderApps(i)
+            if (folderApps.isNotEmpty()) {
+                val label = prefs.getAppName(i).ifEmpty { getString(R.string.folder) }
+                tv.text = if (isEditMode) "↕ $label (${folderApps.size})" else "$label (${folderApps.size})"
+                populatedCount++
+            } else if (!setHomeAppText(tv, prefs.getAppName(i), prefs.getAppPackage(i), prefs.getAppUser(i), prefs.getIsShortcut(i), prefs.getShortcutId(i))) {
                 prefs.clearHomeApp(i)
                 tv.visibility = View.GONE
             } else {
@@ -854,8 +859,22 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             }
         ) { item ->
             folderApps.removeAt(item.itemId)
-            prefs.setFolderApps(location, folderApps)
-            populateHomeScreen(false)
+            when (folderApps.size) {
+                0 -> removeHomeApp(location)
+                1 -> {
+                    val only = folderApps.first()
+                    prefs.setFolderApps(location, emptyList())
+                    prefs.setAppName(location, only.name)
+                    prefs.setAppPackage(location, only.appPackage)
+                    prefs.setAppActivityClassName(location, only.activityClassName)
+                    prefs.setAppUser(location, only.user)
+                    populateHomeScreen(true)
+                }
+                else -> {
+                    prefs.setFolderApps(location, folderApps)
+                    populateHomeScreen(true)
+                }
+            }
         }
     }
 

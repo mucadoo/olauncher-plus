@@ -138,8 +138,11 @@ class MainViewModel(application: Application) : AndroidViewModel(application) {
                 )
             )
         }
+        if (prefs.getAppName(position).isEmpty()) {
+            prefs.setAppName(position, appModel.appLabel)
+        }
         prefs.setFolderApps(position, folderApps)
-        refreshHome(false)
+        refreshHome(true)
     }
 
     private fun launchShortcut(appModel: AppModel.PinnedShortcut) {
