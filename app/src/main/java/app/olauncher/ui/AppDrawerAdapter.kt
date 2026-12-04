@@ -30,6 +30,7 @@ class AppDrawerAdapter(
     private var flag: Int,
     private val appLabelGravity: Int,
     private val showNotificationDots: Boolean = false,
+    private val showAppIcons: Boolean = false,
     private val appClickListener: (AppModel) -> Unit,
     private val appInfoListener: (AppModel) -> Unit,
     private val appDeleteListener: (AppModel) -> Unit,
@@ -115,6 +116,7 @@ class AppDrawerAdapter(
                     flag,
                     appLabelGravity,
                     showNotificationDots,
+                    showAppIcons,
                     myUserHandle,
                     appModel,
                     appClickListener,
@@ -226,6 +228,7 @@ class AppDrawerAdapter(
             flag: Int,
             appLabelGravity: Int,
             showNotificationDots: Boolean,
+            showAppIcons: Boolean,
             myUserHandle: UserHandle,
             appModel: AppModel,
             clickListener: (AppModel) -> Unit,
@@ -246,6 +249,19 @@ class AppDrawerAdapter(
                     append(" •")
             }
             appTitle.gravity = appLabelGravity
+            if (showAppIcons && appModel.appPackage.isNotEmpty()) {
+                try {
+                    val icon = root.context.packageManager.getApplicationIcon(appModel.appPackage)
+                    val size = (24 * root.resources.displayMetrics.density).toInt()
+                    icon.setBounds(0, 0, size, size)
+                    appTitle.compoundDrawablePadding = (12 * root.resources.displayMetrics.density).toInt()
+                    appTitle.setCompoundDrawablesRelative(icon, null, null, null)
+                } catch (_: Exception) {
+                    appTitle.setCompoundDrawablesRelative(null, null, null, null)
+                }
+            } else {
+                appTitle.setCompoundDrawablesRelative(null, null, null, null)
+            }
             otherProfileIndicator.isVisible = appModel.user != myUserHandle
 
             appTitle.setOnClickListener { clickListener(appModel) }

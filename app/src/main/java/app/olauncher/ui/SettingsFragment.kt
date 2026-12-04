@@ -143,6 +143,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateAlphabetIndex()
         populateAppDrawerSearch()
         populateNotificationDots()
+        populateAppIcons()
         populateGoogleSearch()
         populateBattery()
         populateWeather()
@@ -183,6 +184,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.alphabetIndexToggle -> toggleAlphabetIndex()
             R.id.appDrawerSearchToggle -> toggleAppDrawerSearch()
             R.id.notificationDotsToggle -> toggleNotificationDots()
+            R.id.showAppIconsToggle -> toggleAppIcons()
             R.id.googleSearchToggle -> toggleGoogleSearch()
             R.id.showBatteryToggle -> toggleBattery()
             R.id.showWeatherToggle -> toggleWeather()
@@ -270,6 +272,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.alphabetIndexToggle.setOnClickListener(this)
         binding.appDrawerSearchToggle.setOnClickListener(this)
         binding.notificationDotsToggle.setOnClickListener(this)
+        binding.showAppIconsToggle.setOnClickListener(this)
         binding.googleSearchToggle.setOnClickListener(this)
         binding.showBatteryToggle.setOnClickListener(this)
         binding.showWeatherToggle.setOnClickListener(this)
@@ -490,6 +493,15 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateNotificationDots() {
         binding.notificationDotsToggle.text = getString(if (prefs.showNotificationDots) R.string.on else R.string.off)
+    }
+
+    private fun toggleAppIcons() {
+        prefs.showAppIcons = !prefs.showAppIcons
+        populateAppIcons()
+    }
+
+    private fun populateAppIcons() {
+        binding.showAppIconsToggle.text = getString(if (prefs.showAppIcons) R.string.on else R.string.off)
     }
 
     private val dateFormats = listOf("EEE, d MMM", "EEEE, d MMM", "dd/MM/yyyy", "MMM d")
