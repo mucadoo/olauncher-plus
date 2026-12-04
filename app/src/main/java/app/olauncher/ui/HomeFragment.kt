@@ -157,6 +157,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             R.id.homeApp6 -> onHomeAppLongClicked(view, Constants.FLAG_SET_HOME_APP_6)
             R.id.homeApp7 -> onHomeAppLongClicked(view, Constants.FLAG_SET_HOME_APP_7)
             R.id.homeApp8 -> onHomeAppLongClicked(view, Constants.FLAG_SET_HOME_APP_8)
+            R.id.homeApp9 -> onHomeAppLongClicked(view, 9)
+            R.id.homeApp10 -> onHomeAppLongClicked(view, 10)
+            R.id.homeApp11 -> onHomeAppLongClicked(view, 11)
+            R.id.homeApp12 -> onHomeAppLongClicked(view, 12)
             R.id.clock -> {
                 showAppList(Constants.FLAG_SET_CLOCK_APP)
                 prefs.clockAppPackage = ""
@@ -237,6 +241,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.homeApp6.setOnTouchListener(getViewSwipeTouchListener(context, binding.homeApp6))
         binding.homeApp7.setOnTouchListener(getViewSwipeTouchListener(context, binding.homeApp7))
         binding.homeApp8.setOnTouchListener(getViewSwipeTouchListener(context, binding.homeApp8))
+        binding.homeApp9.setOnTouchListener(getViewSwipeTouchListener(context, binding.homeApp9))
+        binding.homeApp10.setOnTouchListener(getViewSwipeTouchListener(context, binding.homeApp10))
+        binding.homeApp11.setOnTouchListener(getViewSwipeTouchListener(context, binding.homeApp11))
+        binding.homeApp12.setOnTouchListener(getViewSwipeTouchListener(context, binding.homeApp12))
     }
 
     private fun initClickListeners() {
@@ -262,6 +270,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.homeApp6.setOnClickListener(this)
         binding.homeApp7.setOnClickListener(this)
         binding.homeApp8.setOnClickListener(this)
+        binding.homeApp9.setOnClickListener(this)
+        binding.homeApp10.setOnClickListener(this)
+        binding.homeApp11.setOnClickListener(this)
+        binding.homeApp12.setOnClickListener(this)
         binding.homeApp1.setOnLongClickListener(this)
         binding.homeApp2.setOnLongClickListener(this)
         binding.homeApp3.setOnLongClickListener(this)
@@ -270,6 +282,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.homeApp6.setOnLongClickListener(this)
         binding.homeApp7.setOnLongClickListener(this)
         binding.homeApp8.setOnLongClickListener(this)
+        binding.homeApp9.setOnLongClickListener(this)
+        binding.homeApp10.setOnLongClickListener(this)
+        binding.homeApp11.setOnLongClickListener(this)
+        binding.homeApp12.setOnLongClickListener(this)
     }
 
     private fun setHomeAlignment(horizontalGravity: Int = prefs.homeAlignment) {
@@ -284,6 +300,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.homeApp6.gravity = horizontalGravity
         binding.homeApp7.gravity = horizontalGravity
         binding.homeApp8.gravity = horizontalGravity
+        binding.homeApp9.gravity = horizontalGravity
+        binding.homeApp10.gravity = horizontalGravity
+        binding.homeApp11.gravity = horizontalGravity
+        binding.homeApp12.gravity = horizontalGravity
     }
 
     private fun populateDateTime() {
@@ -354,6 +374,16 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
         val homeAppsNum = prefs.homeAppsNum
         if (homeAppsNum == 0) return
+
+        for (i in 1..homeAppsNum.coerceAtMost(12)) {
+            val tv = homeAppView(i) as TextView
+            tv.visibility = View.VISIBLE
+            if (!setHomeAppText(tv, prefs.getAppName(i), prefs.getAppPackage(i), prefs.getAppUser(i), prefs.getIsShortcut(i), prefs.getShortcutId(i))) {
+                prefs.setAppName(i, "")
+                prefs.setAppPackage(i, "")
+            }
+        }
+        return
 
         binding.homeApp1.visibility = View.VISIBLE
         if (!setHomeAppText(binding.homeApp1, prefs.appName1, prefs.appPackage1, prefs.appUser1, prefs.isShortcut1, prefs.shortcutId1)) {
@@ -466,6 +496,10 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.homeApp6.visibility = View.GONE
         binding.homeApp7.visibility = View.GONE
         binding.homeApp8.visibility = View.GONE
+        binding.homeApp9.visibility = View.GONE
+        binding.homeApp10.visibility = View.GONE
+        binding.homeApp11.visibility = View.GONE
+        binding.homeApp12.visibility = View.GONE
     }
 
     private fun launchAppOrShortcut(
@@ -544,7 +578,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             2 -> 22.dpToPx()
             else -> 14.dpToPx()
         }
-        for (i in 1..8) {
+        for (i in 1..12) {
             val v = homeAppView(i)
             v.setPadding(v.paddingLeft, paddingPx, v.paddingRight, paddingPx)
         }
@@ -558,14 +592,26 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         5 -> binding.homeApp5
         6 -> binding.homeApp6
         7 -> binding.homeApp7
-        else -> binding.homeApp8
+        8 -> binding.homeApp8
+        9 -> binding.homeApp9
+        10 -> binding.homeApp10
+        11 -> binding.homeApp11
+        else -> binding.homeApp12
+    }
+
+    private fun homeAppFlag(location: Int): Int = when (location) {
+        9 -> Constants.FLAG_SET_HOME_APP_9
+        10 -> Constants.FLAG_SET_HOME_APP_10
+        11 -> Constants.FLAG_SET_HOME_APP_11
+        12 -> Constants.FLAG_SET_HOME_APP_12
+        else -> location
     }
 
     private fun onHomeAppLongClicked(anchor: View, location: Int) {
         val hasApp = prefs.getAppName(location).isNotEmpty()
         val isFolder = prefs.isFolder(location)
         if (!hasApp && !isFolder) {
-            showAppList(location, false, true)
+            showAppList(homeAppFlag(location), false, true)
             return
         }
         anchor.showPopupMenu(
@@ -576,7 +622,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             }
         ) { item ->
             when (item.itemId) {
-                1 -> showAppList(location, hasApp, true)
+                1 -> showAppList(homeAppFlag(location), hasApp, true)
                 2 -> showAppList(Constants.FLAG_ADD_TO_FOLDER_BASE + location, false, false)
                 3 -> showRemoveFromFolderMenu(anchor, location)
             }
