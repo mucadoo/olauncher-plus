@@ -141,6 +141,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateAppListAlignment()
         populateAlphabetIndex()
         populateAppDrawerSearch()
+        populateNotificationDots()
         populateGoogleSearch()
         populateBattery()
         populateWeather()
@@ -179,6 +180,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.appListAlignment -> showAppListAlignmentMenu(view)
             R.id.alphabetIndexToggle -> toggleAlphabetIndex()
             R.id.appDrawerSearchToggle -> toggleAppDrawerSearch()
+            R.id.notificationDotsToggle -> toggleNotificationDots()
             R.id.googleSearchToggle -> toggleGoogleSearch()
             R.id.showBatteryToggle -> toggleBattery()
             R.id.showWeatherToggle -> toggleWeather()
@@ -264,6 +266,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.appListAlignment.setOnClickListener(this)
         binding.alphabetIndexToggle.setOnClickListener(this)
         binding.appDrawerSearchToggle.setOnClickListener(this)
+        binding.notificationDotsToggle.setOnClickListener(this)
         binding.googleSearchToggle.setOnClickListener(this)
         binding.showBatteryToggle.setOnClickListener(this)
         binding.showWeatherToggle.setOnClickListener(this)
@@ -468,6 +471,22 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateAppDrawerSearch() {
         binding.appDrawerSearchToggle.text = getString(if (prefs.showAppDrawerSearch) R.string.on else R.string.off)
+    }
+
+    private fun toggleNotificationDots() {
+        val enabledListeners = Settings.Secure.getString(
+            requireContext().contentResolver,
+            "enabled_notification_listeners"
+        ) ?: ""
+        if (!prefs.showNotificationDots && !enabledListeners.contains(requireContext().packageName)) {
+            startActivity(Intent(Settings.ACTION_NOTIFICATION_LISTENER_SETTINGS))
+        }
+        prefs.showNotificationDots = !prefs.showNotificationDots
+        populateNotificationDots()
+    }
+
+    private fun populateNotificationDots() {
+        binding.notificationDotsToggle.text = getString(if (prefs.showNotificationDots) R.string.on else R.string.off)
     }
 
     private val dateFormats = listOf("EEE, d MMM", "EEEE, d MMM", "dd/MM/yyyy", "MMM d")

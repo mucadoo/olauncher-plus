@@ -53,6 +53,7 @@ class Prefs(context: Context) {
     private val OLED_BLACK = "OLED_BLACK"
     private val TEXT_COLOR_ACCENT = "TEXT_COLOR_ACCENT"
     private val LOCK_HIDDEN_APPS = "LOCK_HIDDEN_APPS"
+    private val SHOW_NOTIFICATION_DOTS = "SHOW_NOTIFICATION_DOTS"
     private val PRO_MESSAGE_SHOWN = "PRO_MESSAGE_SHOWN"
     private val HIDE_SET_DEFAULT_LAUNCHER = "HIDE_SET_DEFAULT_LAUNCHER"
     private val SCREEN_TIME_LAST_UPDATED = "SCREEN_TIME_LAST_UPDATED"
@@ -275,6 +276,10 @@ class Prefs(context: Context) {
     var lockHiddenApps: Boolean
         get() = prefs.getBoolean(LOCK_HIDDEN_APPS, false)
         set(value) = prefs.edit { putBoolean(LOCK_HIDDEN_APPS, value).apply() }
+
+    var showNotificationDots: Boolean
+        get() = prefs.getBoolean(SHOW_NOTIFICATION_DOTS, false)
+        set(value) = prefs.edit { putBoolean(SHOW_NOTIFICATION_DOTS, value).apply() }
 
     var proMessageShown: Boolean
         get() = prefs.getBoolean(PRO_MESSAGE_SHOWN, false)
