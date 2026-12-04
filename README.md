@@ -14,6 +14,11 @@ A minimal, distraction-free Android launcher based on [Olauncher](https://github
 - **Backup & restore**: Export and import all launcher settings as JSON under **Settings → Backup settings / Restore settings**.
 - **App drawer A–Z index**: Quick-jump alphabet bar on the right edge of the app drawer (toggle under **Settings → Appearance → A–Z index**).
 - **Minimal weather**: Optional current temperature next to the date on the Home screen (off by default, toggle under **Settings → Home screen → Weather**).
+- **Hide app drawer search bar**: Toggle the app drawer search bar under **Settings → Appearance → App drawer search bar**.
+- **Home app spacing**: Choose Compact, Normal, or Relaxed vertical spacing under **Settings → Home screen → App spacing**.
+- **OLED black & custom text colors**: Pure `#000000` OLED black mode and custom text accent colors (Default, Green, Amber, Blue, Rose) under **Settings → Appearance**.
+- **Biometric / PIN lock for hidden apps**: Require device authentication before viewing hidden apps (**Settings → Gestures → Lock hidden apps**).
+- **Unread notification dots**: Minimal dot (`•`) next to apps with unread notifications (**Settings → Appearance → Notification dots**).
 
 ## Building
 
