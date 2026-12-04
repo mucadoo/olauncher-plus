@@ -117,6 +117,9 @@ class Prefs(context: Context) {
     private val CALENDAR_APP_PACKAGE = "CALENDAR_APP_PACKAGE"
     private val CALENDAR_APP_USER = "CALENDAR_APP_USER"
     private val CALENDAR_APP_CLASS_NAME = "CALENDAR_APP_CLASS_NAME"
+    private val WEATHER_APP_PACKAGE = "WEATHER_APP_PACKAGE"
+    private val WEATHER_APP_USER = "WEATHER_APP_USER"
+    private val WEATHER_APP_CLASS_NAME = "WEATHER_APP_CLASS_NAME"
     private val SCREEN_TIME_APP_PACKAGE = "SCREEN_TIME_APP_PACKAGE"
     private val SCREEN_TIME_APP_USER = "SCREEN_TIME_APP_USER"
     private val SCREEN_TIME_APP_CLASS_NAME = "SCREEN_TIME_APP_CLASS_NAME"
@@ -558,6 +561,18 @@ class Prefs(context: Context) {
         get() = prefs.getString(CALENDAR_APP_CLASS_NAME, "").toString()
         set(value) = prefs.edit { putString(CALENDAR_APP_CLASS_NAME, value).apply() }
 
+    var weatherAppPackage: String
+        get() = prefs.getString(WEATHER_APP_PACKAGE, "").toString()
+        set(value) = prefs.edit { putString(WEATHER_APP_PACKAGE, value).apply() }
+
+    var weatherAppUser: String
+        get() = prefs.getString(WEATHER_APP_USER, "").toString()
+        set(value) = prefs.edit { putString(WEATHER_APP_USER, value).apply() }
+
+    var weatherAppClassName: String?
+        get() = prefs.getString(WEATHER_APP_CLASS_NAME, "").toString()
+        set(value) = prefs.edit { putString(WEATHER_APP_CLASS_NAME, value).apply() }
+
     var screenTimeAppPackage: String
         get() = prefs.getString(SCREEN_TIME_APP_PACKAGE, "").toString()
         set(value) = prefs.edit { putString(SCREEN_TIME_APP_PACKAGE, value).apply() }
@@ -683,6 +698,7 @@ class Prefs(context: Context) {
         }
         if (clockAppPackage == packageName) clockAppClassName = activityClassName
         if (calendarAppPackage == packageName) calendarAppClassName = activityClassName
+        if (weatherAppPackage == packageName) weatherAppClassName = activityClassName
         if (screenTimeAppPackage == packageName) screenTimeAppClassName = activityClassName
         if (appPackageSwipeLeft == packageName) appActivityClassNameSwipeLeft = activityClassName
         if (appPackageSwipeRight == packageName) appActivityClassNameRight = activityClassName

@@ -13,6 +13,7 @@ import android.text.style.ImageSpan
 import android.os.Bundle
 import android.view.Gravity
 import android.view.LayoutInflater
+import android.view.MotionEvent
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowInsets
@@ -64,6 +65,9 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
     private lateinit var prefs: Prefs
     private lateinit var viewModel: MainViewModel
+    private var weatherTextRange: IntRange? = null
+    private var lastDateTouchX = 0f
+    private var lastDateTouchY = 0f
     private lateinit var deviceManager: DevicePolicyManager
 
     private var _binding: FragmentHomeBinding? = null
@@ -106,7 +110,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             // Home button for recents feature disabled
             // R.id.recents -> {}
             R.id.clock -> openClockApp()
-            R.id.date -> openCalendarApp()
+            R.id.date -> if (isWeatherTap()) openWeatherApp() else openCalendarApp()
             R.id.setDefaultLauncher -> viewModel.resetLauncherLiveData.call()
             R.id.tvScreenTime -> openScreenTimeDigitalWellbeing()
             R.id.googleSearch -> requireContext().openGoogleSearch()
@@ -140,6 +144,28 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 prefs.clockAppClassName,
                 prefs.clockAppUser
             )
+    }
+
+    private fun openWeatherApp() {
+        if (prefs.weatherAppPackage.isBlank())
+            showAppList(Constants.FLAG_SET_WEATHER_APP)
+        else
+            launchApp(
+                "Weather",
+                prefs.weatherAppPackage,
+                prefs.weatherAppClassName,
+                prefs.weatherAppUser
+            )
+    }
+
+    // The date and weather share one TextView, so taps are routed by the character under the finger.
+    private fun isWeatherTap(): Boolean {
+        val range = weatherTextRange ?: return false
+        val layout = binding.date.layout ?: return false
+        val x = lastDateTouchX - binding.date.totalPaddingLeft + binding.date.scrollX
+        val y = lastDateTouchY - binding.date.totalPaddingTop + binding.date.scrollY
+        val line = layout.getLineForVertical(y.toInt())
+        return layout.getOffsetForHorizontal(line, x) in range
     }
 
     private fun openCalendarApp() {
@@ -176,10 +202,17 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             }
 
             R.id.date -> {
-                showAppList(Constants.FLAG_SET_CALENDAR_APP)
-                prefs.calendarAppPackage = ""
-                prefs.calendarAppClassName = ""
-                prefs.calendarAppUser = ""
+                if (isWeatherTap()) {
+                    showAppList(Constants.FLAG_SET_WEATHER_APP)
+                    prefs.weatherAppPackage = ""
+                    prefs.weatherAppClassName = ""
+                    prefs.weatherAppUser = ""
+                } else {
+                    showAppList(Constants.FLAG_SET_CALENDAR_APP)
+                    prefs.calendarAppPackage = ""
+                    prefs.calendarAppClassName = ""
+                    prefs.calendarAppUser = ""
+                }
             }
 
             R.id.tvScreenTime -> {
@@ -259,6 +292,13 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         binding.date.setOnClickListener(this)
         binding.clock.setOnLongClickListener(this)
         binding.date.setOnLongClickListener(this)
+        binding.date.setOnTouchListener { _, event ->
+            if (event.action == MotionEvent.ACTION_DOWN) {
+                lastDateTouchX = event.x
+                lastDateTouchY = event.y
+            }
+            false
+        }
         binding.setDefaultLauncher.setOnClickListener(this)
         binding.setDefaultLauncher.setOnLongClickListener(this)
         binding.tvScreenTime.setOnClickListener(this)
@@ -340,6 +380,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
                 dateText = getString(R.string.day_battery, dateText, battery)
         }
         val dateLine = SpannableStringBuilder(dateText.replace(".,", ","))
+        weatherTextRange = null
         if (prefs.showWeather) {
             WeatherData.decode(prefs.weatherCache)?.let { appendWeather(dateLine, it) }
             val thirtyMinutes = 30 * 60 * 1000L
@@ -360,6 +401,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     private fun appendWeather(line: SpannableStringBuilder, weather: WeatherData) {
         val context = requireContext()
         line.append(" · ")
+        val start = line.length
         if (WeatherHelper.showsIcon(prefs.weatherFormat)) {
             WeatherHelper.icon(context, weather)?.let { icon ->
                 val size = (binding.date.textSize * 0.9f).roundToInt()
@@ -371,6 +413,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             }
         }
         line.append(WeatherHelper.label(context, weather, prefs.weatherFormat))
+        weatherTextRange = start until line.length
     }
 
     @RequiresApi(Build.VERSION_CODES.Q)
