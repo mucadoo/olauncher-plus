@@ -109,7 +109,6 @@
             android:focusable="true"
             android:includeFontPadding="false"
             android:padding="8dp"
-            android:textStyle="bold"
             tools:text="@string/okay" />
     </LinearLayout>
 

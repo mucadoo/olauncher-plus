@@ -99,13 +99,8 @@
         <item name="android:textColor">@drawable/text_colors_light</item>
     </style>
 
-    <style name="SettingsPageTitle" parent="TextLarge">
-        <item name="android:textColor">?attr/primaryColor</item>
-    </style>
-
     <style name="SettingsSectionHeader" parent="TextLarge">
         <item name="android:textColor">?attr/primaryColor</item>
-        <item name="android:textStyle">bold</item>
     </style>
 
     <style name="SettingsRowLabel" parent="TextLarge">
@@ -130,7 +125,6 @@
         <item name="android:textColor">?attr/primaryColor</item>
         <item name="android:fontFamily">?attr/mainFontFamily</item>
         <item name="android:textSize">@dimen/text_medium</item>
-        <item name="android:textStyle">bold</item>
     </style>
 
     <!-- Alert dialogs: the window only; content comes from layout/dialog_base.xml -->
