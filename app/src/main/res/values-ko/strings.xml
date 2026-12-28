@@ -259,4 +259,5 @@
     <string name="added_to_folder">폴더에 추가됨</string>
     <string name="create_folder">새 폴더</string>
     <string name="app_hidden">앱이 숨겨짐</string>
+    <string name="no_apps_found">앱을 찾을 수 없음</string>
 </resources>

@@ -11,6 +11,7 @@ import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import androidx.appcompat.widget.SearchView
+import androidx.core.view.isVisible
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -23,7 +24,9 @@ import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentAppDrawerBinding
 import app.olauncher.helper.ActionMenuItem
+import app.olauncher.helper.applySafeDrawingInsets
 import app.olauncher.helper.asHomeFolderApp
+import app.olauncher.helper.dpToPx
 import app.olauncher.helper.hideKeyboard
 import app.olauncher.helper.hideOrShowApp
 import app.olauncher.helper.homeShortcutId
@@ -78,6 +81,7 @@ class AppDrawerFragment : BaseFragment() {
         initAdapter()
         initObservers()
         initClickListeners()
+        binding.root.applySafeDrawingInsets(includeIme = true)
     }
 
     private fun initViews() {
@@ -86,6 +90,8 @@ class AppDrawerFragment : BaseFragment() {
             binding.search.queryHint = getString(R.string.hidden_apps)
         else if (flag != Constants.FLAG_LAUNCH_APP)
             binding.search.queryHint = getString(R.string.please_select_an_app)
+        else
+            binding.search.queryHint = getString(R.string.search_apps)
         try {
             searchTextView = binding.search.findViewById(androidx.appcompat.R.id.search_src_text)
             searchTextView?.gravity = prefs.appLabelAlignment
@@ -112,6 +118,7 @@ class AppDrawerFragment : BaseFragment() {
                     adapter.filter.filter(newText)
                     binding.appRename.visibility =
                         if (canRename && newText.isNotBlank()) View.VISIBLE else View.GONE
+                    updateEmptySearchState()
                     return true
                 } catch (e: Exception) {
                     e.printStackTrace()
@@ -272,8 +279,10 @@ class AppDrawerFragment : BaseFragment() {
             privateSpaceSettingsListener = {
                 viewModel.openPrivateSpaceSettings()
                 findNavController().popBackStack(R.id.mainFragment, false)
-            }
-        )
+            },
+        ).also {
+            it.onResultsPublished = { updateEmptySearchState() }
+        }
 
         linearLayoutManager = object : LinearLayoutManager(requireContext()) {
             override fun scrollVerticallyBy(
@@ -292,6 +301,13 @@ class AppDrawerFragment : BaseFragment() {
         binding.recyclerView.layoutManager = linearLayoutManager
         binding.recyclerView.adapter = adapter
         binding.alphabetIndex.visibility = if (prefs.showAlphabetIndex) View.VISIBLE else View.GONE
+        val indexPad = if (prefs.showAlphabetIndex) 36.dpToPx() else 0
+        binding.recyclerView.setPaddingRelative(
+            binding.recyclerView.paddingStart,
+            binding.recyclerView.paddingTop,
+            indexPad,
+            binding.recyclerView.paddingBottom,
+        )
         binding.alphabetIndex.onLetterSelected = { letter ->
             val index = adapter.appFilteredList.indexOfFirst { app ->
                 app.appLabel.isNotEmpty() && app.appLabel.first().uppercaseChar() >= letter
@@ -365,6 +381,14 @@ class AppDrawerFragment : BaseFragment() {
 
         adapter.setAppList(combined)
         adapter.filter.filter(binding.search.query)
+        updateEmptySearchState()
+    }
+
+    private fun updateEmptySearchState() {
+        if (_binding == null || !::adapter.isInitialized) return
+        val query = binding.search.query
+        val hasApps = adapter.appFilteredList.any { it.appPackage.isNotEmpty() }
+        binding.emptySearch.isVisible = query.isNotBlank() && !hasApps
     }
 
     private fun showDrawerAppMenu(appModel: AppModel, holder: AppDrawerAdapter.ViewHolder) {

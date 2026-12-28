@@ -33,7 +33,7 @@
             app:closeIcon="@null"
             app:iconifiedByDefault="false"
             app:queryBackground="@null"
-            app:queryHint="___"
+            app:queryHint="@string/search_apps"
             app:searchIcon="@null"
             app:theme="@style/AppSearchText" />
 
@@ -72,9 +72,20 @@
             android:requiresFadingEdge="vertical"
             app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager" />
 
+        <TextView
+            android:id="@+id/emptySearch"
+            style="@style/TextSmall"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:gravity="center"
+            android:paddingHorizontal="32dp"
+            android:text="@string/no_apps_found"
+            android:visibility="gone" />
+
         <app.olauncher.ui.AlphabetIndexView
             android:id="@+id/alphabetIndex"
-            android:layout_width="28dp"
+            android:layout_width="36dp"
             android:layout_height="match_parent"
             android:layout_gravity="end|center_vertical"
             android:layout_marginVertical="8dp" />

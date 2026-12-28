@@ -69,6 +69,7 @@ class AppDrawerAdapter(
     private var isBangSearch = false
     private var autoLaunchedQuery: String? = null
     var allowAutoLaunch = true
+    var onResultsPublished: (() -> Unit)? = null
     private val appFilter = createAppFilter()
     private val myUserHandle = android.os.Process.myUserHandle()
 
@@ -162,6 +163,7 @@ class AppDrawerAdapter(
                     appFilteredList = items
                     submitList(appFilteredList) {
                         autoLaunch(constraint?.toString())
+                        onResultsPublished?.invoke()
                     }
                 }
             }

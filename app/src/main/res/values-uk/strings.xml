@@ -265,5 +265,6 @@
     <string name="added_to_folder">Додано до папки</string>
     <string name="create_folder">Нова папка</string>
     <string name="app_hidden">Застосунок приховано</string>
+    <string name="no_apps_found">Застосунків не знайдено</string>
 </resources>
 <!-- Ukrainian -->

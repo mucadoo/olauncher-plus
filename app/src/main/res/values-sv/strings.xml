@@ -266,5 +266,6 @@
     <string name="added_to_folder">Tillagd i mappen</string>
     <string name="create_folder">Ny mapp</string>
     <string name="app_hidden">Appen är dold</string>
+    <string name="no_apps_found">Inga appar hittades</string>
 </resources>
 <!-- Swedish -->

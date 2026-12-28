@@ -264,5 +264,6 @@
     <string name="added_to_folder">Ajoutée au dossier</string>
     <string name="create_folder">Nouveau dossier</string>
     <string name="app_hidden">Application masquée</string>
+    <string name="no_apps_found">Aucune application trouvée</string>
 </resources>
 <!-- French -->

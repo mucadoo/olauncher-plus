@@ -265,4 +265,5 @@
     <string name="added_to_folder">به پوشه افزوده شد</string>
     <string name="create_folder">پوشه جدید</string>
     <string name="app_hidden">برنامه پنهان شد</string>
+    <string name="no_apps_found">برنامه‌ای پیدا نشد</string>
 </resources>

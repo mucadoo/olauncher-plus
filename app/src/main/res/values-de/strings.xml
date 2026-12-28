@@ -265,4 +265,5 @@
     <string name="added_to_folder">Zum Ordner hinzugefügt</string>
     <string name="create_folder">Neuer Ordner</string>
     <string name="app_hidden">App ausgeblendet</string>
+    <string name="no_apps_found">Keine Apps gefunden</string>
 </resources>

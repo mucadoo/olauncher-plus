@@ -265,5 +265,6 @@
     <string name="added_to_folder">Dodano do folderu</string>
     <string name="create_folder">Nowy folder</string>
     <string name="app_hidden">Aplikacja ukryta</string>
+    <string name="no_apps_found">Nie znaleziono aplikacji</string>
 </resources>
 <!-- Polish -->

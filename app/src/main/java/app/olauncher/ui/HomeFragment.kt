@@ -34,7 +34,9 @@ import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentHomeBinding
+import androidx.core.view.ViewCompat
 import app.olauncher.helper.ActionMenuItem
+import app.olauncher.helper.applySafeDrawingInsets
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.dpToPx
 import app.olauncher.helper.expandNotificationDrawer
@@ -97,6 +99,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         setHomeAlignment(prefs.homeAlignment)
         initSwipeTouchListener()
         initClickListeners()
+        binding.mainLayout.applySafeDrawingInsets()
     }
 
     override fun onResume() {
@@ -108,6 +111,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         viewModel.isOlauncherDefault()
         if (prefs.showStatusBar) showStatusBar()
         else hideStatusBar()
+        ViewCompat.requestApplyInsets(binding.mainLayout)
     }
 
     override fun onClick(view: View) {
@@ -360,18 +364,19 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         val verticalGravity = if (prefs.homeBottomAlignment) Gravity.BOTTOM else Gravity.CENTER_VERTICAL
         binding.homeAppsLayout.gravity = horizontalGravity or verticalGravity
         binding.dateTimeLayout.gravity = horizontalGravity
-        binding.homeApp1.gravity = horizontalGravity
-        binding.homeApp2.gravity = horizontalGravity
-        binding.homeApp3.gravity = horizontalGravity
-        binding.homeApp4.gravity = horizontalGravity
-        binding.homeApp5.gravity = horizontalGravity
-        binding.homeApp6.gravity = horizontalGravity
-        binding.homeApp7.gravity = horizontalGravity
-        binding.homeApp8.gravity = horizontalGravity
-        binding.homeApp9.gravity = horizontalGravity
-        binding.homeApp10.gravity = horizontalGravity
-        binding.homeApp11.gravity = horizontalGravity
-        binding.homeApp12.gravity = horizontalGravity
+        val appGravity = horizontalGravity or Gravity.CENTER_VERTICAL
+        binding.homeApp1.gravity = appGravity
+        binding.homeApp2.gravity = appGravity
+        binding.homeApp3.gravity = appGravity
+        binding.homeApp4.gravity = appGravity
+        binding.homeApp5.gravity = appGravity
+        binding.homeApp6.gravity = appGravity
+        binding.homeApp7.gravity = appGravity
+        binding.homeApp8.gravity = appGravity
+        binding.homeApp9.gravity = appGravity
+        binding.homeApp10.gravity = appGravity
+        binding.homeApp11.gravity = appGravity
+        binding.homeApp12.gravity = appGravity
     }
 
     private fun populateDateTime() {

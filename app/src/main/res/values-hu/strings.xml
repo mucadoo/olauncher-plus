@@ -267,5 +267,6 @@
     <string name="added_to_folder">Hozzáadva a mappához</string>
     <string name="create_folder">Új mappa</string>
     <string name="app_hidden">Alkalmazás elrejtve</string>
+    <string name="no_apps_found">Nincs találat</string>
 </resources>
 <!-- Hungarian -->

@@ -18,9 +18,11 @@ class AlphabetIndexView @JvmOverloads constructor(
     private val letters = ('A'..'Z').toList()
     var onLetterSelected: ((Char) -> Unit)? = null
     private var lastLetter: Char? = null
+    private val idleColor = context.getColorFromAttr(R.attr.primaryColorTrans50)
+    private val activeColor = context.getColorFromAttr(R.attr.primaryColor)
 
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
-        color = context.getColorFromAttr(R.attr.primaryColorTrans50)
+        color = idleColor
         textAlign = Paint.Align.CENTER
         textSize = 11f * resources.displayMetrics.density * resources.configuration.fontScale
     }
@@ -32,6 +34,8 @@ class AlphabetIndexView @JvmOverloads constructor(
         val centerX = width / 2f
         val textOffset = (paint.descent() + paint.ascent()) / 2f
         letters.forEachIndexed { index, letter ->
+            paint.color = if (letter == lastLetter) activeColor else idleColor
+            paint.isFakeBoldText = letter == lastLetter
             val y = itemHeight * index + itemHeight / 2f - textOffset
             canvas.drawText(letter.toString(), centerX, y, paint)
         }
@@ -44,12 +48,14 @@ class AlphabetIndexView @JvmOverloads constructor(
                 val letter = letters[index]
                 if (letter != lastLetter) {
                     lastLetter = letter
+                    invalidate()
                     onLetterSelected?.invoke(letter)
                 }
                 return true
             }
             MotionEvent.ACTION_UP, MotionEvent.ACTION_CANCEL -> {
                 lastLetter = null
+                invalidate()
                 return true
             }
         }

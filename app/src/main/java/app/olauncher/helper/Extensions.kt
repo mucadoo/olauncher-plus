@@ -23,6 +23,8 @@ import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
 import androidx.annotation.RequiresApi
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import app.olauncher.BuildConfig
 import app.olauncher.R
 import app.olauncher.data.Constants
@@ -277,4 +279,25 @@ fun Long.hasBeenMinutes(minutes: Int): Boolean =
 
 fun Int.dpToPx(): Int {
     return (this * Resources.getSystem().displayMetrics.density).toInt()
+}
+
+/** Keeps content clear of system bars, cutouts, and optionally the keyboard. */
+fun View.applySafeDrawingInsets(includeIme: Boolean = false) {
+    val initialLeft = paddingLeft
+    val initialTop = paddingTop
+    val initialRight = paddingRight
+    val initialBottom = paddingBottom
+    ViewCompat.setOnApplyWindowInsetsListener(this) { view, windowInsets ->
+        var types = WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+        if (includeIme) types = types or WindowInsetsCompat.Type.ime()
+        val insets = windowInsets.getInsets(types)
+        view.setPadding(
+            initialLeft + insets.left,
+            initialTop + insets.top,
+            initialRight + insets.right,
+            initialBottom + insets.bottom,
+        )
+        windowInsets
+    }
+    ViewCompat.requestApplyInsets(this)
 }

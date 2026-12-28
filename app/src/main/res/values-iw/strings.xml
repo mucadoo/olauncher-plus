@@ -259,4 +259,5 @@
     <string name="added_to_folder">נוסף לתיקייה</string>
     <string name="create_folder">תיקייה חדשה</string>
     <string name="app_hidden">האפליקציה הוסתרה</string>
+    <string name="no_apps_found">לא נמצאו אפליקציות</string>
 </resources>

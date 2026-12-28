@@ -266,5 +266,6 @@
     <string name="added_to_folder">Adicionado à pasta</string>
     <string name="create_folder">Nova pasta</string>
     <string name="app_hidden">Aplicativo oculto</string>
+    <string name="no_apps_found">Nenhum app encontrado</string>
 </resources>
 <!-- Portuguese -->

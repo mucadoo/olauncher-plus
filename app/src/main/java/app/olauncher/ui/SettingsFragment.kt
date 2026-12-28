@@ -19,6 +19,7 @@ import android.view.LayoutInflater
 import android.view.Menu
 import android.view.View
 import android.view.ViewGroup
+import android.widget.LinearLayout
 import android.widget.Toast
 import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
@@ -34,6 +35,7 @@ import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.DialogTextSizeBinding
 import app.olauncher.databinding.FragmentSettingsBinding
+import app.olauncher.helper.applySafeDrawingInsets
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.createDialog
 import app.olauncher.helper.getColorFromAttr
@@ -195,7 +197,26 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         populateLockHiddenApps()
         initCollapsibleSections()
         initClickListeners()
+        expandSettingsRowHitTargets(binding.scrollLayout)
         initObservers()
+        binding.mainActivityLayout.applySafeDrawingInsets()
+    }
+
+    /** Lets a tap on a settings label activate the same control as the value on the right. */
+    private fun expandSettingsRowHitTargets(root: View) {
+        if (root !is ViewGroup) return
+        for (index in 0 until root.childCount) {
+            expandSettingsRowHitTargets(root.getChildAt(index))
+        }
+        if (root is LinearLayout && root.orientation == LinearLayout.HORIZONTAL) {
+            val action = (0 until root.childCount)
+                .map { root.getChildAt(it) }
+                .firstOrNull { it.isClickable && it.id != View.NO_ID }
+                ?: return
+            root.isClickable = true
+            root.isFocusable = true
+            root.setOnClickListener { action.performClick() }
+        }
     }
 
     private fun initCollapsibleSections() {

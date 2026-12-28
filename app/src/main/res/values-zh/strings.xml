@@ -265,5 +265,6 @@
     <string name="added_to_folder">已添加到文件夹</string>
     <string name="create_folder">新建文件夹</string>
     <string name="app_hidden">应用已隐藏</string>
+    <string name="no_apps_found">未找到应用</string>
 </resources>
 <!-- Chinese -->

@@ -266,5 +266,6 @@
     <string name="added_to_folder">Dodano u mapu</string>
     <string name="create_folder">Nova mapa</string>
     <string name="app_hidden">Aplikacija skrivena</string>
+    <string name="no_apps_found">Nema pronađenih aplikacija</string>
 </resources>
 <!-- Croatian -->

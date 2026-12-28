@@ -263,4 +263,5 @@
     <string name="added_to_folder">تمت الإضافة إلى المجلد</string>
     <string name="create_folder">مجلد جديد</string>
     <string name="app_hidden">تم إخفاء التطبيق</string>
+    <string name="no_apps_found">لا توجد تطبيقات</string>
 </resources>

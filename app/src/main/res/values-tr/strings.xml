@@ -266,5 +266,6 @@
     <string name="added_to_folder">Klasöre eklendi</string>
     <string name="create_folder">Yeni klasör</string>
     <string name="app_hidden">Uygulama gizlendi</string>
+    <string name="no_apps_found">Uygulama bulunamadı</string>
 </resources>
 <!-- Turkish -->

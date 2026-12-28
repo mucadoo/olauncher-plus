@@ -267,5 +267,6 @@
     <string name="added_to_folder">Toegevoegd aan map</string>
     <string name="create_folder">Nieuwe map</string>
     <string name="app_hidden">App verborgen</string>
+    <string name="no_apps_found">Geen apps gevonden</string>
 </resources>
 <!-- Dutch -->

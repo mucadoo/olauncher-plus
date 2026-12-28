@@ -266,4 +266,5 @@
     <string name="added_to_folder">Lagt til i mappen</string>
     <string name="create_folder">Ny mappe</string>
     <string name="app_hidden">App skjult</string>
+    <string name="no_apps_found">Fant ingen apper</string>
 </resources>

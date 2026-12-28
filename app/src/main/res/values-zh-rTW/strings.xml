@@ -260,5 +260,6 @@
     <string name="added_to_folder">已新增至資料夾</string>
     <string name="create_folder">新增資料夾</string>
     <string name="app_hidden">應用程式已隱藏</string>
+    <string name="no_apps_found">找不到應用程式</string>
 </resources>
 <!-- Chinese (Taiwan) -->
