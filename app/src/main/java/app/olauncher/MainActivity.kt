@@ -67,7 +67,7 @@ class MainActivity : AppCompatActivity() {
         val prefs = Prefs(context)
         AppCompatDelegate.setDefaultNightMode(prefs.appTheme)
         val configuration = Configuration(context.resources.configuration)
-        configuration.fontScale = 1.0f
+        configuration.fontScale = prefs.textSizeScale
         super.attachBaseContext(context.createConfigurationContext(configuration))
     }
 

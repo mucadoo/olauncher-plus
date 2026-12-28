@@ -18,11 +18,14 @@ import android.os.Build
 import android.os.UserHandle
 import android.provider.Settings
 import android.telephony.TelephonyManager
+import android.view.ContextThemeWrapper
+import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
+import kotlin.math.abs
 import androidx.annotation.RequiresApi
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
@@ -284,11 +287,22 @@ fun Int.dpToPx(): Int {
 }
 
 fun Context.withFontScale(fontScale: Float): Context {
-    if (resources.configuration.fontScale == fontScale) return this
-    val configuration = Configuration(resources.configuration)
-    configuration.fontScale = fontScale
-    return createConfigurationContext(configuration).also { scaled ->
-        scaled.theme.setTo(theme)
+    if (abs(resources.configuration.fontScale - fontScale) < 0.001f) return this
+    val override = Configuration(resources.configuration)
+    override.fontScale = fontScale
+    // Keep the Activity as the base context so dialogs and popups still have a window token.
+    return object : ContextThemeWrapper(this, 0) {
+        init {
+            applyOverrideConfiguration(override)
+        }
+
+        override fun getSystemService(name: String): Any? {
+            if (LAYOUT_INFLATER_SERVICE == name) {
+                val inflater = super.getSystemService(name) as? LayoutInflater ?: return null
+                return inflater.cloneInContext(this)
+            }
+            return super.getSystemService(name)
+        }
     }
 }
 
