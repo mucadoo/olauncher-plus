@@ -266,5 +266,6 @@
     <string name="create_folder">新建文件夹</string>
     <string name="app_hidden">应用已隐藏</string>
     <string name="no_apps_found">未找到应用</string>
+    <string name="settings">设置</string>
 </resources>
 <!-- Chinese -->

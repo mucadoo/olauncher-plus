@@ -267,4 +267,5 @@
     <string name="create_folder">Νέος φάκελος</string>
     <string name="app_hidden">Η εφαρμογή αποκρύφθηκε</string>
     <string name="no_apps_found">Δεν βρέθηκαν εφαρμογές</string>
+    <string name="settings">Ρυθμίσεις</string>
 </resources>

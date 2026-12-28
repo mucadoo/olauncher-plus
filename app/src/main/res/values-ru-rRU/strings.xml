@@ -266,5 +266,6 @@
     <string name="create_folder">Новая папка</string>
     <string name="app_hidden">Приложение скрыто</string>
     <string name="no_apps_found">Приложения не найдены</string>
+    <string name="settings">Настройки</string>
 </resources>
 <!-- Russian -->

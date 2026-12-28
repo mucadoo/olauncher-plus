@@ -268,5 +268,6 @@
     <string name="create_folder">Új mappa</string>
     <string name="app_hidden">Alkalmazás elrejtve</string>
     <string name="no_apps_found">Nincs találat</string>
+    <string name="settings">Beállítások</string>
 </resources>
 <!-- Hungarian -->

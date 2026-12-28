@@ -267,4 +267,5 @@
     <string name="create_folder">नया फ़ोल्डर</string>
     <string name="app_hidden">ऐप छिपाया गया</string>
     <string name="no_apps_found">कोई ऐप नहीं मिला</string>
+    <string name="settings">सेटिंग्स</string>
 </resources>

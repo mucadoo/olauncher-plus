@@ -264,4 +264,5 @@
     <string name="create_folder">مجلد جديد</string>
     <string name="app_hidden">تم إخفاء التطبيق</string>
     <string name="no_apps_found">لا توجد تطبيقات</string>
+    <string name="settings">الإعدادات</string>
 </resources>

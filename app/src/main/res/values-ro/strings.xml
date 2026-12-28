@@ -267,4 +267,5 @@
     <string name="create_folder">Dosar nou</string>
     <string name="app_hidden">Aplicație ascunsă</string>
     <string name="no_apps_found">Nicio aplicație găsită</string>
+    <string name="settings">Setări</string>
 </resources>

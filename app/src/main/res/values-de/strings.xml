@@ -266,4 +266,5 @@
     <string name="create_folder">Neuer Ordner</string>
     <string name="app_hidden">App ausgeblendet</string>
     <string name="no_apps_found">Keine Apps gefunden</string>
+    <string name="settings">Einstellungen</string>
 </resources>

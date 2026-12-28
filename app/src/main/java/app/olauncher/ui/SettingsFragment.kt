@@ -43,6 +43,7 @@ import app.olauncher.helper.hideStatusBar
 import app.olauncher.helper.isAccessServiceEnabled
 import app.olauncher.helper.isDarkThemeOn
 import app.olauncher.helper.isEinkDisplay
+import app.olauncher.helper.isSystemAnimationsDisabled
 import app.olauncher.helper.isOlauncherDefault
 import app.olauncher.helper.isTablet
 import app.olauncher.helper.openAppInfo
@@ -151,6 +152,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             ViewModelProvider(this)[MainViewModel::class.java]
         } ?: throw Exception("Invalid Activity")
         viewModel.isOlauncherDefault()
+        binding.settingsVersion.text = BuildConfig.VERSION_NAME
 
         deviceManager = requireContext().getSystemService(Context.DEVICE_POLICY_SERVICE) as DevicePolicyManager
         componentName = ComponentName(requireContext(), DeviceAdmin::class.java)
@@ -209,10 +211,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             expandSettingsRowHitTargets(root.getChildAt(index))
         }
         if (root is LinearLayout && root.orientation == LinearLayout.HORIZONTAL) {
-            val action = (0 until root.childCount)
+            val actions = (0 until root.childCount)
                 .map { root.getChildAt(it) }
-                .firstOrNull { it.isClickable && it.id != View.NO_ID }
-                ?: return
+                .filter { it.isClickable && it.id != View.NO_ID }
+            val action = actions.singleOrNull() ?: return
             root.isClickable = true
             root.isFocusable = true
             root.setOnClickListener { action.performClick() }
@@ -227,11 +229,16 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         setupSection(binding.sectionAdvancedHeader, binding.sectionAdvancedContent, binding.sectionAdvancedIndicator)
     }
 
-    private fun setupSection(header: View, content: View, indicator: android.widget.TextView) {
+    private fun setupSection(header: View, content: View, indicator: android.widget.ImageView) {
         header.setOnClickListener {
             val expand = content.visibility != View.VISIBLE
             content.visibility = if (expand) View.VISIBLE else View.GONE
-            indicator.text = if (expand) "−" else "+"
+            val rotation = if (expand) 180f else 0f
+            if (requireContext().isSystemAnimationsDisabled() || requireContext().isEinkDisplay()) {
+                indicator.rotation = rotation
+            } else {
+                indicator.animate().rotation(rotation).setDuration(160).start()
+            }
         }
     }
 
@@ -502,7 +509,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateAutoUpdate() {
-        binding.autoUpdateToggle.text = getString(if (prefs.autoUpdate) R.string.on else R.string.off)
+        binding.autoUpdateToggle.isChecked = prefs.autoUpdate
     }
 
     private fun checkForUpdates() {
@@ -617,7 +624,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateGoogleSearch() {
-        binding.googleSearchToggle.text = getString(if (prefs.showGoogleSearch) R.string.on else R.string.off)
+        binding.googleSearchToggle.isChecked = prefs.showGoogleSearch
     }
 
     private fun showSearchEngineMenu(anchor: View) {
@@ -656,7 +663,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateAlphabetIndex() {
-        binding.alphabetIndexToggle.text = getString(if (prefs.showAlphabetIndex) R.string.on else R.string.off)
+        binding.alphabetIndexToggle.isChecked = prefs.showAlphabetIndex
     }
 
     private fun toggleAppDrawerSearch() {
@@ -665,7 +672,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateAppDrawerSearch() {
-        binding.appDrawerSearchToggle.text = getString(if (prefs.showAppDrawerSearch) R.string.on else R.string.off)
+        binding.appDrawerSearchToggle.isChecked = prefs.showAppDrawerSearch
     }
 
     private fun toggleAutoOpenSingleResult() {
@@ -674,8 +681,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateAutoOpenSingleResult() {
-        binding.autoOpenSingleResultToggle.text =
-            getString(if (prefs.autoOpenSingleResult) R.string.on else R.string.off)
+        binding.autoOpenSingleResultToggle.isChecked = prefs.autoOpenSingleResult
     }
 
     private fun toggleNotificationDots() {
@@ -691,7 +697,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateNotificationDots() {
-        binding.notificationDotsToggle.text = getString(if (prefs.showNotificationDots) R.string.on else R.string.off)
+        binding.notificationDotsToggle.isChecked = prefs.showNotificationDots
     }
 
     private fun toggleAppIcons() {
@@ -700,7 +706,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateAppIcons() {
-        binding.showAppIconsToggle.text = getString(if (prefs.showAppIcons) R.string.on else R.string.off)
+        binding.showAppIconsToggle.isChecked = prefs.showAppIcons
     }
 
     private fun toggleMonochromeIcons() {
@@ -709,7 +715,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateMonochromeIcons() {
-        binding.monochromeIconsToggle.text = getString(if (prefs.monochromeIcons) R.string.on else R.string.off)
+        binding.monochromeIconsToggle.isChecked = prefs.monochromeIcons
     }
 
     private fun toggleAppUsageDrawer() {
@@ -724,7 +730,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateAppUsageDrawer() {
-        binding.appUsageDrawerToggle.text = getString(if (prefs.showAppUsageInDrawer) R.string.on else R.string.off)
+        binding.appUsageDrawerToggle.isChecked = prefs.showAppUsageInDrawer
     }
 
     private val dateFormats = listOf("EEE, d MMM", "EEEE, d MMM", "dd/MM/yyyy", "MMM d")
@@ -736,7 +742,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateBattery() {
-        binding.showBatteryToggle.text = getString(if (prefs.showBattery) R.string.on else R.string.off)
+        binding.showBatteryToggle.isChecked = prefs.showBattery
     }
 
     private fun showWeatherMenu(anchor: View) {
@@ -766,7 +772,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateWeatherIcon() {
-        binding.weatherIconToggle.text = getString(if (prefs.showWeatherIcon) R.string.on else R.string.off)
+        binding.weatherIconToggle.isChecked = prefs.showWeatherIcon
     }
 
     private fun toggleWeatherUnit() {
@@ -871,10 +877,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     private fun populateStatusBar() {
         if (prefs.showStatusBar) {
             requireActivity().window.showStatusBar()
-            binding.statusBar.text = getString(R.string.on)
+            binding.statusBar.isChecked = true
         } else {
             requireActivity().window.hideStatusBar()
-            binding.statusBar.text = getString(R.string.off)
+            binding.statusBar.isChecked = false
         }
     }
 
@@ -926,7 +932,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateLockHiddenApps() {
-        binding.lockHiddenAppsToggle.text = getString(if (prefs.lockHiddenApps) R.string.on else R.string.off)
+        binding.lockHiddenAppsToggle.isChecked = prefs.lockHiddenApps
     }
 
     @Suppress("DEPRECATION")
@@ -1145,7 +1151,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateOledBlack() {
-        binding.oledBlackToggle.text = getString(if (prefs.oledBlack) R.string.on else R.string.off)
+        binding.oledBlackToggle.isChecked = prefs.oledBlack
     }
 
     private fun showTextColorMenu(anchor: View) {
@@ -1189,7 +1195,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateBoldFont() {
-        binding.boldFont.text = getString(if (prefs.boldFont) R.string.on else R.string.off)
+        binding.boldFont.isChecked = prefs.boldFont
     }
 
     private fun showFontFamilyMenu(anchor: View) {
@@ -1239,21 +1245,17 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateScreenTimeOnOff() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q) {
-            if (prefs.showScreenTime && requireContext().appUsagePermissionGranted())
-                binding.screenTimeOnOff.text = getString(R.string.on)
-            else
-                binding.screenTimeOnOff.text = getString(R.string.off)
+            binding.screenTimeOnOff.isChecked =
+                prefs.showScreenTime && requireContext().appUsagePermissionGranted()
         } else binding.screenTimeLayout.visibility = View.GONE
     }
 
     private fun populateKeyboardText() {
-        if (prefs.autoShowKeyboard) binding.autoShowKeyboard.text = getString(R.string.on)
-        else binding.autoShowKeyboard.text = getString(R.string.off)
+        binding.autoShowKeyboard.isChecked = prefs.autoShowKeyboard
     }
 
     private fun populateWallpaperText() {
-        if (prefs.dailyWallpaper) binding.dailyWallpaper.text = getString(R.string.on)
-        else binding.dailyWallpaper.text = getString(R.string.off)
+        binding.dailyWallpaper.isChecked = prefs.dailyWallpaper
     }
 
     private fun showWallpaperDimMenu(anchor: View) {
@@ -1398,15 +1400,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
 
     private fun populateLockSettings() {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
-            binding.toggleLock.text = getString(
-                if (prefs.lockModeOn && isAccessServiceEnabled(requireContext())) R.string.on
-                else R.string.off
-            )
+            binding.toggleLock.isChecked =
+                prefs.lockModeOn && isAccessServiceEnabled(requireContext())
         } else {
-            binding.toggleLock.text = getString(
-                if (prefs.lockModeOn) R.string.on
-                else R.string.off
-            )
+            binding.toggleLock.isChecked = prefs.lockModeOn
         }
     }
 

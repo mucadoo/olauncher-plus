@@ -99,6 +99,26 @@
         <item name="android:textColor">@drawable/text_colors_light</item>
     </style>
 
+    <style name="SettingsPageTitle" parent="TextLarge">
+        <item name="android:textColor">?attr/primaryColor</item>
+        <item name="android:textSize">32sp</item>
+    </style>
+
+    <style name="SettingsSectionHeader" parent="TextSmallBold">
+        <item name="android:textColor">?attr/primaryColor</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="SettingsRowLabel" parent="TextSmall">
+        <item name="android:textColor">?attr/primaryColor</item>
+        <item name="android:textSize">16sp</item>
+    </style>
+
+    <style name="SettingsRowValue" parent="TextSmall">
+        <item name="android:textColor">?attr/primaryColorTrans80</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+
     <!-- Popup menu anchored to a settings row -->
     <style name="OlPopupMenu" parent="Widget.AppCompat.PopupMenu">
         <item name="android:popupBackground">@drawable/rounded_primary_gradient</item>

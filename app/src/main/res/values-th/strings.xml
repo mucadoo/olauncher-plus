@@ -267,4 +267,5 @@
     <string name="create_folder">โฟลเดอร์ใหม่</string>
     <string name="app_hidden">ซ่อนแอปแล้ว</string>
     <string name="no_apps_found">ไม่พบแอป</string>
+    <string name="settings">การตั้งค่า</string>
 </resources>

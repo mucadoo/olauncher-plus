@@ -267,5 +267,6 @@
     <string name="create_folder">Yeni klasör</string>
     <string name="app_hidden">Uygulama gizlendi</string>
     <string name="no_apps_found">Uygulama bulunamadı</string>
+    <string name="settings">Ayarlar</string>
 </resources>
 <!-- Turkish -->

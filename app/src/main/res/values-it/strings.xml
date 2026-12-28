@@ -265,5 +265,6 @@
     <string name="create_folder">Nuova cartella</string>
     <string name="app_hidden">App nascosta</string>
     <string name="no_apps_found">Nessuna app trovata</string>
+    <string name="settings">Impostazioni</string>
 </resources>
 <!-- Italian -->

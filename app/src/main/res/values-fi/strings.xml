@@ -267,4 +267,5 @@
     <string name="create_folder">Uusi kansio</string>
     <string name="app_hidden">Sovellus piilotettu</string>
     <string name="no_apps_found">Sovelluksia ei löytynyt</string>
+    <string name="settings">Asetukset</string>
 </resources>

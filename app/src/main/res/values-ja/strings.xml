@@ -266,4 +266,5 @@
     <string name="create_folder">新しいフォルダ</string>
     <string name="app_hidden">アプリを非表示にしました</string>
     <string name="no_apps_found">アプリが見つかりません</string>
+    <string name="settings">設定</string>
 </resources> <!-- Japanese -->

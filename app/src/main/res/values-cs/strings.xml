@@ -267,4 +267,5 @@
     <string name="create_folder">Nová složka</string>
     <string name="app_hidden">Aplikace skryta</string>
     <string name="no_apps_found">Žádné aplikace</string>
+    <string name="settings">Nastavení</string>
 </resources>

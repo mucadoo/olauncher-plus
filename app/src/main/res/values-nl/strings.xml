@@ -268,5 +268,6 @@
     <string name="create_folder">Nieuwe map</string>
     <string name="app_hidden">App verborgen</string>
     <string name="no_apps_found">Geen apps gevonden</string>
+    <string name="settings">Instellingen</string>
 </resources>
 <!-- Dutch -->

@@ -267,4 +267,5 @@
     <string name="create_folder">Thư mục mới</string>
     <string name="app_hidden">Đã ẩn ứng dụng</string>
     <string name="no_apps_found">Không tìm thấy ứng dụng</string>
+    <string name="settings">Cài đặt</string>
 </resources>

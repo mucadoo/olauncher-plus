@@ -265,5 +265,6 @@
     <string name="create_folder">Nouveau dossier</string>
     <string name="app_hidden">Application masquée</string>
     <string name="no_apps_found">Aucune application trouvée</string>
+    <string name="settings">Paramètres</string>
 </resources>
 <!-- French -->

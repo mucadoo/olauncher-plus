@@ -267,4 +267,5 @@
     <string name="create_folder">Ny mappe</string>
     <string name="app_hidden">App skjult</string>
     <string name="no_apps_found">Ingen apps fundet</string>
+    <string name="settings">Indstillinger</string>
 </resources>

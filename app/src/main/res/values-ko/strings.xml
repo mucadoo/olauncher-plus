@@ -260,4 +260,5 @@
     <string name="create_folder">새 폴더</string>
     <string name="app_hidden">앱이 숨겨짐</string>
     <string name="no_apps_found">앱을 찾을 수 없음</string>
+    <string name="settings">설정</string>
 </resources>

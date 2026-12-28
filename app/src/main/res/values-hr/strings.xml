@@ -267,5 +267,6 @@
     <string name="create_folder">Nova mapa</string>
     <string name="app_hidden">Aplikacija skrivena</string>
     <string name="no_apps_found">Nema pronađenih aplikacija</string>
+    <string name="settings">Postavke</string>
 </resources>
 <!-- Croatian -->

@@ -267,5 +267,6 @@
     <string name="create_folder">Nova pasta</string>
     <string name="app_hidden">Aplicativo oculto</string>
     <string name="no_apps_found">Nenhum app encontrado</string>
+    <string name="settings">Configurações</string>
 </resources>
 <!-- Portuguese -->
