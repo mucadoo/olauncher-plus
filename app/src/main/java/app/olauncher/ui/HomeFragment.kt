@@ -25,6 +25,7 @@ import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.view.isVisible
 import androidx.core.view.setPadding
+import androidx.core.view.updatePadding
 import androidx.lifecycle.Observer
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
@@ -110,6 +111,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         applyWallpaperDim()
         binding.googleSearch.isVisible = prefs.showGoogleSearch
         viewModel.isOlauncherDefault()
+        updateHomeFooterSpacing()
         if (prefs.showStatusBar) showStatusBar()
         else hideStatusBar()
         ViewCompat.requestApplyInsets(binding.mainLayout)
@@ -238,6 +240,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             R.id.setDefaultLauncher -> {
                 prefs.hideSetDefaultLauncher = true
                 binding.setDefaultLauncher.visibility = View.GONE
+                updateHomeFooterSpacing()
                 if (viewModel.isOlauncherDefault.value != true) {
                     requireContext().showToast(R.string.set_as_default_launcher)
                     findNavController().navigate(R.id.action_mainFragment_to_settingsFragment)
@@ -268,6 +271,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             }
             if (binding.firstRunTips.isVisible) return@Observer
             binding.setDefaultLauncher.isVisible = it.not() && prefs.hideSetDefaultLauncher.not()
+            updateHomeFooterSpacing()
         })
         viewModel.homeAppAlignment.observe(viewLifecycleOwner) {
             setHomeAlignment(it)
@@ -782,6 +786,18 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         val appSize = scaled(R.dimen.text_large)
         for (i in 1..12) {
             (homeAppView(i) as TextView).setTextSize(TypedValue.COMPLEX_UNIT_PX, appSize)
+        }
+    }
+
+    private fun updateHomeFooterSpacing() {
+        binding.homeFooter.post {
+            if (_binding == null) return@post
+            val minBottom = if (resources.configuration.orientation == Configuration.ORIENTATION_LANDSCAPE) {
+                binding.homeAppsLayout.paddingTop
+            } else {
+                48.dpToPx()
+            }
+            binding.homeAppsLayout.updatePadding(bottom = maxOf(minBottom, binding.homeFooter.height))
         }
     }
 
