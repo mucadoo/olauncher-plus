@@ -37,6 +37,7 @@
     <string name="info">معلومات</string>
     <string name="delete">إلغاء التثبيت</string>
     <string name="remove">إزالة</string>
+    <string name="home_size">حجم الشاشة الرئيسية</string>
     <string name="text_size">حجم الخط</string>
     <string name="enabled">ممكّن</string>
     <string name="disabled">مُطفأ</string>

@@ -35,6 +35,7 @@
     <string name="info">Bilgi</string>
     <string name="delete">Kaldır</string>
     <string name="remove">Kaldır</string>
+    <string name="home_size">Ana ekran boyutu</string>
     <string name="text_size">Yazı Boyutu</string>
     <string name="enabled">Etkin</string>
     <string name="disabled">Devre Dışı</string>

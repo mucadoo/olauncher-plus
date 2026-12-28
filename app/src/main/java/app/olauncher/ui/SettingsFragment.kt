@@ -287,7 +287,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             R.id.languageValue -> showLanguageMenu(view)
             R.id.oledBlackToggle -> toggleOledBlack()
             R.id.textColorValue -> showTextColorMenu(view)
-            R.id.textSizeValue -> showTextSizeDialog()
+            R.id.homeSizeValue -> showSizeDialog(home = true)
+            R.id.textSizeValue -> showSizeDialog(home = false)
             R.id.boldFont -> toggleBoldFont()
             R.id.fontFamilyValue -> showFontFamilyMenu(view)
 
@@ -369,6 +370,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         binding.languageValue.setOnClickListener(this)
         binding.oledBlackToggle.setOnClickListener(this)
         binding.textColorValue.setOnClickListener(this)
+        binding.homeSizeValue.setOnClickListener(this)
         binding.textSizeValue.setOnClickListener(this)
         binding.boldFont.setOnClickListener(this)
         binding.fontFamilyValue.setOnClickListener(this)
@@ -562,17 +564,19 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         newDialog.showRespectingStatusBar()
     }
 
-    private fun showTextSizeDialog() {
+    private fun showSizeDialog(home: Boolean) {
+        pendingHomeSize = home
         var stepper: DialogTextSizeBinding? = null
-        val dialog = requireContext().createDialog(R.string.text_size, R.string.okay) { container ->
+        val title = if (home) R.string.home_size else R.string.text_size
+        val dialog = requireContext().createDialog(title, R.string.okay) { container ->
             DialogTextSizeBinding.inflate(layoutInflater, container, false).also { stepper = it }.root
         }
         stepper?.apply {
-            textSizeCurrent.text = formatScale(pendingOrCurrentTextSizeScale())
-            textSizeMinus.setOnClickListener { adjustTextSizePreview(-0.1f, this) }
-            textSizePlus.setOnClickListener { adjustTextSizePreview(0.1f, this) }
+            textSizeCurrent.text = formatScale(pendingOrCurrentSizeScale())
+            textSizeMinus.setOnClickListener { adjustSizePreview(-0.1f, this) }
+            textSizePlus.setOnClickListener { adjustSizePreview(0.1f, this) }
         }
-        dialog.setOnDismissListener { applyTextSizeScale() }
+        dialog.setOnDismissListener { applySizeScale() }
         showDialog(dialog)
     }
 
@@ -1037,32 +1041,38 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         viewModel.refreshHome(true)
     }
 
-    private var pendingTextSizeScale: Float = -1f
+    private var pendingHomeSize: Boolean = false
+    private var pendingSizeScale: Float = -1f
 
-    private fun pendingOrCurrentTextSizeScale(): Float =
-        if (pendingTextSizeScale > 0) pendingTextSizeScale else prefs.textSizeScale
+    private fun currentSizeScale(): Float =
+        if (pendingHomeSize) prefs.homeSizeScale else prefs.textSizeScale
+
+    private fun pendingOrCurrentSizeScale(): Float =
+        if (pendingSizeScale > 0) pendingSizeScale else currentSizeScale()
 
     private fun formatScale(scale: Float): String = String.format("%.1f", scale)
 
-    private fun adjustTextSizePreview(delta: Float, dialogBinding: DialogTextSizeBinding) {
+    private fun adjustSizePreview(delta: Float, dialogBinding: DialogTextSizeBinding) {
         val maxScale = if (isTablet(requireContext())) 2.0f else 1.5f
-        val current = pendingOrCurrentTextSizeScale()
+        val current = pendingOrCurrentSizeScale()
         val newScale = Math.round((current + delta) * 10f) / 10f
         val clamped = newScale.coerceIn(0.5f, maxScale)
         if (clamped == current) return
-        pendingTextSizeScale = clamped
+        pendingSizeScale = clamped
         val formatted = formatScale(clamped)
-        binding.textSizeValue.text = formatted
+        if (pendingHomeSize) binding.homeSizeValue.text = formatted
+        else binding.textSizeValue.text = formatted
         dialogBinding.textSizeCurrent.text = formatted
     }
 
-    private fun applyTextSizeScale() {
-        if (pendingTextSizeScale < 0 || prefs.textSizeScale == pendingTextSizeScale) {
-            pendingTextSizeScale = -1f
+    private fun applySizeScale() {
+        if (pendingSizeScale < 0 || currentSizeScale() == pendingSizeScale) {
+            pendingSizeScale = -1f
             return
         }
-        prefs.textSizeScale = pendingTextSizeScale
-        pendingTextSizeScale = -1f
+        if (pendingHomeSize) prefs.homeSizeScale = pendingSizeScale
+        else prefs.textSizeScale = pendingSizeScale
+        pendingSizeScale = -1f
         val activity = activity ?: return
         if (activity.isChangingConfigurations.not())
             activity.recreate()
@@ -1137,6 +1147,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun populateTextSize() {
+        binding.homeSizeValue.text = formatScale(prefs.homeSizeScale)
         binding.textSizeValue.text = formatScale(prefs.textSizeScale)
     }
 
@@ -1468,7 +1479,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         // Dismissing the text size dialog applies any pending scale via its dismiss listener
         dialog?.dismiss()
         dialog = null
-        applyTextSizeScale()
+        applySizeScale()
         super.onDestroyView()
         _binding = null
     }

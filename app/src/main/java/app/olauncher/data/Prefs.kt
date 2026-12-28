@@ -48,6 +48,7 @@ class Prefs(context: Context) {
     private val WALLPAPER_MSG_SHOWN = "WALLPAPER_MSG_SHOWN"
     private val SHARE_SHOWN_TIME = "SHARE_SHOWN_TIME"
     private val TEXT_SIZE_SCALE = "TEXT_SIZE_SCALE"
+    private val HOME_SIZE_SCALE = "HOME_SIZE_SCALE"
     private val BOLD_FONT = "BOLD_FONT"
     private val FONT_FAMILY = "FONT_FAMILY"
     private val SHOW_ALPHABET_INDEX = "SHOW_ALPHABET_INDEX"
@@ -272,6 +273,10 @@ class Prefs(context: Context) {
     var textSizeScale: Float
         get() = prefs.getFloat(TEXT_SIZE_SCALE, 1.0f)
         set(value) = prefs.edit { putFloat(TEXT_SIZE_SCALE, value).apply() }
+
+    var homeSizeScale: Float
+        get() = if (prefs.contains(HOME_SIZE_SCALE)) prefs.getFloat(HOME_SIZE_SCALE, 1.0f) else textSizeScale
+        set(value) = prefs.edit { putFloat(HOME_SIZE_SCALE, value).apply() }
 
     var boldFont: Boolean
         get() = prefs.getBoolean(BOLD_FONT, false)

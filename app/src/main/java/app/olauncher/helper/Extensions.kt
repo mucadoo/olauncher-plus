@@ -11,6 +11,7 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
+import android.content.res.Configuration
 import android.content.res.Resources
 import android.net.Uri
 import android.os.Build
@@ -28,6 +29,7 @@ import androidx.core.view.WindowInsetsCompat
 import app.olauncher.BuildConfig
 import app.olauncher.R
 import app.olauncher.data.Constants
+import app.olauncher.data.Prefs
 import java.util.Calendar
 import java.util.Locale
 
@@ -280,6 +282,19 @@ fun Long.hasBeenMinutes(minutes: Int): Boolean =
 fun Int.dpToPx(): Int {
     return (this * Resources.getSystem().displayMetrics.density).toInt()
 }
+
+fun Context.withFontScale(fontScale: Float): Context {
+    if (resources.configuration.fontScale == fontScale) return this
+    val configuration = Configuration(resources.configuration)
+    configuration.fontScale = fontScale
+    return createConfigurationContext(configuration).also { scaled ->
+        scaled.theme.setTo(theme)
+    }
+}
+
+fun Context.withHomeSize(): Context = withFontScale(Prefs(this).homeSizeScale)
+
+fun Context.withTextSize(): Context = withFontScale(Prefs(this).textSizeScale)
 
 /** Keeps content clear of system bars, cutouts, and optionally the keyboard. */
 fun View.applySafeDrawingInsets(includeIme: Boolean = false) {

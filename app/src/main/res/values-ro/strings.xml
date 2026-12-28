@@ -94,6 +94,7 @@
     <string name="info">Informații</string>
     <string name="delete">Dezinstalează</string>
     <string name="remove">Elimină</string>
+    <string name="home_size">Dimensiune ecran principal</string>
     <string name="text_size">Dimensiune text</string>
     <string name="enabled">Activat</string>
     <string name="disabled">Dezactivat</string>

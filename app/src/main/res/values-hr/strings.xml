@@ -100,6 +100,7 @@
     <string name="info">Informacije</string>
     <string name="delete">Deinstaliraj</string>
     <string name="remove">Ukloni</string>
+    <string name="home_size">Veličina početnog zaslona</string>
     <string name="text_size">Veličina teksta</string>
     <string name="enabled">Omogućeno</string>
     <string name="disabled">Onemogućeno</string>

@@ -35,6 +35,7 @@
     <string name="info">Informacje</string>
     <string name="delete">Odinstaluj</string>
     <string name="remove">Usuń</string>
+    <string name="home_size">Rozmiar ekranu głównego</string>
     <string name="text_size">Rozmiar czcionki</string>
     <string name="enabled">Włączono</string>
     <string name="disabled">Wyłączono</string>

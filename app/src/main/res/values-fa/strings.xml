@@ -97,6 +97,7 @@
     <string name="info">اطلاعات</string>
     <string name="delete">لغو نصب</string>
     <string name="remove">حذف</string>
+    <string name="home_size">اندازهٔ صفحهٔ اصلی</string>
     <string name="text_size">اندازهٔ متن</string>
     <string name="bold_font">فونت پررنگ</string>
     <string name="enabled">فعال</string>

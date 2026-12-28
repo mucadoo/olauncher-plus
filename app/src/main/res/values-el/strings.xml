@@ -94,6 +94,7 @@
     <string name="info">Πληροφορίες</string>
     <string name="delete">Απεγκατάσταση</string>
     <string name="remove">Αφαίρεση</string>
+    <string name="home_size">Μέγεθος αρχικής οθόνης</string>
     <string name="text_size">Μέγεθος κειμένου</string>
     <string name="enabled">Ενεργοποιημένο</string>
     <string name="disabled">Απενεργοποιημένο</string>

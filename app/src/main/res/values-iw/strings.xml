@@ -86,6 +86,7 @@
     <string name="info">מידע</string>
     <string name="delete">הסרת התקנה</string>
     <string name="remove">הסרה</string>
+    <string name="home_size">גודל מסך הבית</string>
     <string name="text_size">גודל הטקסט</string>
     <string name="enabled">מופעל</string>
     <string name="disabled">מושבת</string>

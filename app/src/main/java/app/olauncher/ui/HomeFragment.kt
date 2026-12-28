@@ -70,6 +70,8 @@ private const val OBJECT_REPLACEMENT_CHAR = '\uFFFC'
 
 class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListener {
 
+    override fun uiFontScale(prefs: Prefs): Float = prefs.homeSizeScale
+
     private lateinit var prefs: Prefs
     private lateinit var viewModel: MainViewModel
     private var weatherTextRange: IntRange? = null
