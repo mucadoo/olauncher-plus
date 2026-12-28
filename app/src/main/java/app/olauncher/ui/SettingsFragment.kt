@@ -24,7 +24,6 @@ import androidx.activity.result.contract.ActivityResultContracts
 import androidx.appcompat.app.AppCompatDelegate
 import androidx.core.content.ContextCompat
 import androidx.core.os.LocaleListCompat
-import androidx.core.os.bundleOf
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.lifecycleScope
 import androidx.navigation.fragment.findNavController
@@ -89,6 +88,13 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 pendingAuthAction?.invoke()
             }
             pendingAuthAction = null
+        }
+
+    private val enableAdminLauncher =
+        registerForActivityResult(ActivityResultContracts.StartActivityForResult()) { result ->
+            if (result.resultCode == Activity.RESULT_OK)
+                prefs.lockModeOn = true
+            populateLockSettings()
         }
 
     private var pendingWeatherFormat: Int? = null
@@ -686,7 +692,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun toggleAppUsageDrawer() {
-        if (!prefs.showAppUsageInDrawer && !requireContext().appUsagePermissionGranted()) {
+        if (!prefs.showAppUsageInDrawer &&
+            Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+            !requireContext().appUsagePermissionGranted()
+        ) {
             startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
         }
         prefs.showAppUsageInDrawer = !prefs.showAppUsageInDrawer
@@ -873,7 +882,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
             viewModel.getHiddenApps()
             findNavController().navigate(
                 R.id.action_settingsFragment_to_appListFragment,
-                bundleOf(Constants.Key.FLAG to Constants.FLAG_HIDDEN_APPS)
+                Bundle().apply { putInt(Constants.Key.FLAG, Constants.FLAG_HIDDEN_APPS) }
             )
         }
         if (prefs.lockHiddenApps) {
@@ -946,7 +955,8 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                     DevicePolicyManager.EXTRA_ADD_EXPLANATION,
                     getString(R.string.admin_permission_message)
                 )
-                requireActivity().startActivityForResult(intent, Constants.REQUEST_CODE_ENABLE_ADMIN)
+                enableAdminLauncher.launch(intent)
+                return
             }
         }
         populateLockSettings()
@@ -1196,7 +1206,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     }
 
     private fun toggleScreenTime() {
-        if (requireContext().appUsagePermissionGranted()) {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q && requireContext().appUsagePermissionGranted()) {
             prefs.showScreenTime = !prefs.showScreenTime
             populateScreenTimeOnOff()
             viewModel.toggleDateTime()
@@ -1327,7 +1337,10 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
                 }
             }
         ) { item ->
-            if (item.itemId == 2 && !requireContext().appUsagePermissionGranted()) {
+            if (item.itemId == 2 &&
+                Build.VERSION.SDK_INT >= Build.VERSION_CODES.Q &&
+                !requireContext().appUsagePermissionGranted()
+            ) {
                 startActivity(Intent(Settings.ACTION_USAGE_ACCESS_SETTINGS))
             }
             prefs.appDrawerSortOrder = item.itemId
@@ -1433,7 +1446,7 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         viewModel.getAppList(true)
         findNavController().navigate(
             R.id.action_settingsFragment_to_appListFragment,
-            bundleOf(Constants.Key.FLAG to flag)
+            Bundle().apply { putInt(Constants.Key.FLAG, flag) }
         )
     }
 

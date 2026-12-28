@@ -1,7 +1,9 @@
 package app.olauncher.helper
 
 import android.content.pm.LauncherApps
+import android.os.Build
 import android.os.Bundle
+import androidx.annotation.RequiresApi
 import androidx.appcompat.app.AppCompatActivity
 import app.olauncher.R
 
@@ -9,9 +11,20 @@ class PinItemActivity : AppCompatActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        
+
         window.setBackgroundDrawable(null)
 
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) {
+            finish()
+            return
+        }
+
+        handlePinRequest()
+        finish()
+    }
+
+    @RequiresApi(Build.VERSION_CODES.O)
+    private fun handlePinRequest() {
         val launcherApps = getSystemService(LauncherApps::class.java)
         val pinItemRequest = launcherApps.getPinItemRequest(intent)
 
@@ -19,10 +32,9 @@ class PinItemActivity : AppCompatActivity() {
             true -> handleRequestType(pinItemRequest)
             false -> showToast(R.string.invalid_pin_request)
         }
-
-        finish()
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun handleRequestType(pinItemRequest: LauncherApps.PinItemRequest) {
         when (pinItemRequest.requestType) {
             LauncherApps.PinItemRequest.REQUEST_TYPE_SHORTCUT ->
@@ -35,6 +47,7 @@ class PinItemActivity : AppCompatActivity() {
         }
     }
 
+    @RequiresApi(Build.VERSION_CODES.O)
     private fun handleShortcutRequest(pinItemRequest: LauncherApps.PinItemRequest) {
         val shortcutInfo = pinItemRequest.shortcutInfo
         if (shortcutInfo != null) {

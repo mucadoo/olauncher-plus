@@ -34,7 +34,7 @@ class WindowBlur(private val window: Window) {
 
     /** Call after the window is shown so its theme attributes have been resolved. */
     fun fadeIn() {
-        if (!supported) return
+        if (Build.VERSION.SDK_INT < Build.VERSION_CODES.S || !supported) return
         start()
     }
 
@@ -44,7 +44,7 @@ class WindowBlur(private val window: Window) {
             onEnd()
             return
         }
-        if (blurAvailable) animateTo(0f)
+        if (blurAvailable && Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) animateTo(0f)
         window.decorView.animate()
             .alpha(0f)
             .setDuration(duration)

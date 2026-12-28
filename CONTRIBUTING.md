@@ -13,8 +13,8 @@ request fits that goal; some niche features are kept hidden rather than exposed 
 
 ## Building the project
 
-- Android Studio, Kotlin, compileSdk 36 / minSdk 24 / targetSdk 36, JVM target 17.
-- No CI currently runs on this repo, so please build and test locally before opening a PR:
+- Android Studio, JDK 21, Kotlin, compileSdk 37.2 / minSdk 24 / targetSdk 37, JVM target 17.
+- CI builds every pull request. Still build and test locally before opening a PR:
   `./gradlew assembleDebug` and `./gradlew testDebugUnitTest`.
 
 ## Code style

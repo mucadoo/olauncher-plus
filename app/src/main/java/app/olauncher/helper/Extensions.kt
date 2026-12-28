@@ -1,7 +1,9 @@
 package app.olauncher.helper
 
+import android.annotation.SuppressLint
 import android.app.Activity
 import android.app.AppOpsManager
+import androidx.activity.result.ActivityResultLauncher
 import android.app.SearchManager
 import android.app.role.RoleManager
 import android.content.ComponentName
@@ -60,11 +62,10 @@ fun View.showKeyboard(show: Boolean = true) {
 
 
 @RequiresApi(Build.VERSION_CODES.Q)
-fun Activity.showLauncherSelector(requestCode: Int) {
+fun Activity.showLauncherSelector(launcher: ActivityResultLauncher<Intent>) {
     val roleManager = getSystemService(Context.ROLE_SERVICE) as RoleManager
     if (roleManager.isRoleAvailable(RoleManager.ROLE_HOME)) {
-        val intent = roleManager.createRequestRoleIntent(RoleManager.ROLE_HOME)
-        startActivityForResult(intent, requestCode)
+        launcher.launch(roleManager.createRequestRoleIntent(RoleManager.ROLE_HOME))
     } else
         resetDefaultLauncher()
 }
@@ -77,6 +78,9 @@ fun Context.resetDefaultLauncher() {
             PackageManager.COMPONENT_ENABLED_STATE_ENABLED,
             PackageManager.DONT_KILL_APP
         )
+        // Implicit HOME is required so the system can show the launcher chooser
+        // after FakeHomeActivity is enabled.
+        @SuppressLint("UnsafeImplicitIntentLaunch")
         val selector = Intent(Intent.ACTION_MAIN)
         selector.addCategory(Intent.CATEGORY_HOME)
         startActivity(selector)
@@ -155,7 +159,13 @@ private fun Context.hasEinkRefreshRate(): Boolean {
         val windowManager = getSystemService(Context.WINDOW_SERVICE) as WindowManager
         // Check max supported refresh rate, not the current one, because adaptive
         // refresh rate displays can drop to 30Hz or lower without being e-ink
-        windowManager.defaultDisplay.supportedModes.maxOf { it.refreshRate } <= Constants.MIN_ANIM_REFRESH_RATE
+        val currentDisplay = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            display
+        } else {
+            @Suppress("DEPRECATION")
+            windowManager.defaultDisplay
+        } ?: return false
+        currentDisplay.supportedModes.maxOf { it.refreshRate } <= Constants.MIN_ANIM_REFRESH_RATE
     } catch (e: Exception) {
         e.printStackTrace()
         false

@@ -2,6 +2,8 @@ package app.olauncher.ui
 
 import android.content.Context
 import android.content.pm.LauncherApps
+import android.content.pm.PackageManager
+import android.os.Build
 import android.os.UserHandle
 import android.text.Editable
 import android.text.TextWatcher
@@ -386,9 +388,16 @@ class AppDrawerAdapter(
                     activityList.first().label.toString()
                 } else {
                     val packageManager = context.packageManager
-                    packageManager.getApplicationLabel(
+                    val applicationInfo = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
+                        packageManager.getApplicationInfo(
+                            appPackage,
+                            PackageManager.ApplicationInfoFlags.of(0),
+                        )
+                    } else {
+                        @Suppress("DEPRECATION")
                         packageManager.getApplicationInfo(appPackage, 0)
-                    ).toString()
+                    }
+                    packageManager.getApplicationLabel(applicationInfo).toString()
                 }
             } catch (_: Exception) {
                 "" // As a fallback, display an empty string.

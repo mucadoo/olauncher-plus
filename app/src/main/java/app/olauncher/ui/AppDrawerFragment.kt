@@ -86,7 +86,7 @@ class AppDrawerFragment : BaseFragment() {
         else if (flag != Constants.FLAG_LAUNCH_APP)
             binding.search.queryHint = getString(R.string.please_select_an_app)
         try {
-            searchTextView = binding.search.findViewById(R.id.search_src_text)
+            searchTextView = binding.search.findViewById(androidx.appcompat.R.id.search_src_text)
             searchTextView?.gravity = prefs.appLabelAlignment
         } catch (e: Exception) {
             e.printStackTrace()
@@ -137,7 +137,10 @@ class AppDrawerFragment : BaseFragment() {
             val language = when {
                 subtype == null -> ""
                 subtype.languageTag.isNotEmpty() -> subtype.languageTag // e.g. "zh-CN", "ja-JP", "en-US"
-                else -> subtype.locale // deprecated fallback, e.g. "zh_CN"
+                else -> {
+                    @Suppress("DEPRECATION")
+                    subtype.locale
+                }
             }
             language.startsWith("zh") || language.startsWith("ja") || language.startsWith("ko")
         } catch (e: Exception) {

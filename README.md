@@ -30,6 +30,8 @@ A minimal, distraction-free Android launcher based on [Olauncher](https://github
 
 ## Building
 
+Requires JDK 21 and Android SDK 37.2.
+
 ```bash
 ./gradlew assembleDebug
 ```

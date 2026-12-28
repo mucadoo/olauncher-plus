@@ -22,7 +22,7 @@ class AlphabetIndexView @JvmOverloads constructor(
     private val paint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
         color = context.getColorFromAttr(R.attr.primaryColorTrans50)
         textAlign = Paint.Align.CENTER
-        textSize = 11f * resources.displayMetrics.scaledDensity
+        textSize = 11f * resources.displayMetrics.density * resources.configuration.fontScale
     }
 
     override fun onDraw(canvas: Canvas) {
