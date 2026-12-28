@@ -38,7 +38,8 @@
                     android:gravity="center_vertical"
                     android:minHeight="64dp"
                     android:orientation="horizontal"
-                    android:paddingHorizontal="16dp">
+                    android:paddingHorizontal="16dp"
+                    android:paddingVertical="16dp">
 
                     <LinearLayout
                         android:layout_width="0dp"
