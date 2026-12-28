@@ -41,7 +41,6 @@ import app.olauncher.helper.createDialog
 import app.olauncher.helper.getColorFromAttr
 import app.olauncher.helper.hideStatusBar
 import app.olauncher.helper.isAccessServiceEnabled
-import app.olauncher.helper.isDarkThemeOn
 import app.olauncher.helper.isEinkDisplay
 import app.olauncher.helper.isSystemAnimationsDisabled
 import app.olauncher.helper.isOlauncherDefault
@@ -1083,7 +1082,12 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
     private fun applyTheme(appTheme: Int) {
         prefs.appTheme = appTheme
         populateAppThemeText(appTheme)
-        setAppTheme(appTheme)
+        AppCompatDelegate.setDefaultNightMode(appTheme)
+        if (prefs.dailyWallpaper) {
+            setPlainWallpaper(appTheme)
+            viewModel.setWallpaperWorker()
+        }
+        requireActivity().recreate()
     }
 
     // Daily wallpaper off: keep the user's own wallpaper, or switch to a plain one matching the theme.
@@ -1111,22 +1115,14 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         )
     }
 
-    private fun setAppTheme(theme: Int) {
-        if (AppCompatDelegate.getDefaultNightMode() == theme) return
-        if (prefs.dailyWallpaper) {
-            setPlainWallpaper(theme)
-            viewModel.setWallpaperWorker()
-        }
-        requireActivity().recreate()
-    }
-
     private fun setPlainWallpaper(appTheme: Int) {
         when (appTheme) {
             AppCompatDelegate.MODE_NIGHT_YES -> setPlainWallpaper(requireContext(), android.R.color.black)
             AppCompatDelegate.MODE_NIGHT_NO -> setPlainWallpaper(requireContext(), android.R.color.white)
             else -> {
-                if (requireContext().isDarkThemeOn())
-                    setPlainWallpaper(requireContext(), android.R.color.black)
+                val dark = Resources.getSystem().configuration.uiMode and
+                    Configuration.UI_MODE_NIGHT_MASK == Configuration.UI_MODE_NIGHT_YES
+                if (dark) setPlainWallpaper(requireContext(), android.R.color.black)
                 else setPlainWallpaper(requireContext(), android.R.color.white)
             }
         }
