@@ -272,11 +272,23 @@ class Prefs(context: Context) {
 
     var textSizeScale: Float
         get() = prefs.getFloat(TEXT_SIZE_SCALE, 1.0f)
-        set(value) = prefs.edit(commit = true) { putFloat(TEXT_SIZE_SCALE, value) }
+        set(value) {
+            freezeHomeSizeIfNeeded()
+            prefs.edit(commit = true) { putFloat(TEXT_SIZE_SCALE, value) }
+        }
 
     var homeSizeScale: Float
-        get() = if (prefs.contains(HOME_SIZE_SCALE)) prefs.getFloat(HOME_SIZE_SCALE, 1.0f) else textSizeScale
+        get() {
+            freezeHomeSizeIfNeeded()
+            return prefs.getFloat(HOME_SIZE_SCALE, 1.0f)
+        }
         set(value) = prefs.edit(commit = true) { putFloat(HOME_SIZE_SCALE, value) }
+
+    // Home size used to follow text size until it was saved on its own.
+    private fun freezeHomeSizeIfNeeded() {
+        if (!prefs.contains(HOME_SIZE_SCALE))
+            prefs.edit(commit = true) { putFloat(HOME_SIZE_SCALE, textSizeScale) }
+    }
 
     var boldFont: Boolean
         get() = prefs.getBoolean(BOLD_FONT, false)
