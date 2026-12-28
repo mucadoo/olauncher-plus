@@ -11,28 +11,23 @@ import android.content.Context
 import android.content.Intent
 import android.content.pm.LauncherApps
 import android.content.pm.PackageManager
-import android.content.res.Configuration
 import android.content.res.Resources
 import android.net.Uri
 import android.os.Build
 import android.os.UserHandle
 import android.provider.Settings
 import android.telephony.TelephonyManager
-import android.view.ContextThemeWrapper
-import android.view.LayoutInflater
 import android.view.View
 import android.view.Window
 import android.view.WindowInsets
 import android.view.WindowManager
 import android.view.inputmethod.InputMethodManager
-import kotlin.math.abs
 import androidx.annotation.RequiresApi
 import androidx.core.view.ViewCompat
 import androidx.core.view.WindowInsetsCompat
 import app.olauncher.BuildConfig
 import app.olauncher.R
 import app.olauncher.data.Constants
-import app.olauncher.data.Prefs
 import java.util.Calendar
 import java.util.Locale
 
@@ -285,30 +280,6 @@ fun Long.hasBeenMinutes(minutes: Int): Boolean =
 fun Int.dpToPx(): Int {
     return (this * Resources.getSystem().displayMetrics.density).toInt()
 }
-
-fun Context.withFontScale(fontScale: Float): Context {
-    if (abs(resources.configuration.fontScale - fontScale) < 0.001f) return this
-    val override = Configuration(resources.configuration)
-    override.fontScale = fontScale
-    // Keep the Activity as the base context so dialogs and popups still have a window token.
-    return object : ContextThemeWrapper(this, 0) {
-        init {
-            applyOverrideConfiguration(override)
-        }
-
-        override fun getSystemService(name: String): Any? {
-            if (LAYOUT_INFLATER_SERVICE == name) {
-                val inflater = super.getSystemService(name) as? LayoutInflater ?: return null
-                return inflater.cloneInContext(this)
-            }
-            return super.getSystemService(name)
-        }
-    }
-}
-
-fun Context.withHomeSize(): Context = withFontScale(Prefs(this).homeSizeScale)
-
-fun Context.withTextSize(): Context = withFontScale(Prefs(this).textSizeScale)
 
 /** Keeps content clear of system bars, cutouts, and optionally the keyboard. */
 fun View.applySafeDrawingInsets(includeIme: Boolean = false) {

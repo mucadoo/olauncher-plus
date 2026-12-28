@@ -11,6 +11,7 @@ import android.text.SpannableStringBuilder
 import android.text.Spanned
 import android.text.style.ImageSpan
 import android.os.Bundle
+import android.util.TypedValue
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.MotionEvent
@@ -69,8 +70,6 @@ import java.util.Locale
 private const val OBJECT_REPLACEMENT_CHAR = '\uFFFC'
 
 class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListener {
-
-    override fun uiFontScale(prefs: Prefs): Float = prefs.homeSizeScale
 
     private lateinit var prefs: Prefs
     private lateinit var viewModel: MainViewModel
@@ -478,6 +477,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     }
 
     private fun populateHomeScreen(appCountUpdated: Boolean) {
+        applyHomeSizeScale()
         hideHomeApps()
         populateDateTime()
 
@@ -765,6 +765,24 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             else -> 0
         }
         binding.mainLayout.setBackgroundColor(android.graphics.Color.argb(alpha, 0, 0, 0))
+    }
+
+    private fun applyHomeSizeScale() {
+        val fontScale = resources.configuration.fontScale.coerceAtLeast(0.01f)
+        val factor = prefs.homeSizeScale / fontScale
+        fun scaled(dimen: Int) = resources.getDimension(dimen) * factor
+        binding.clock.setTextSize(TypedValue.COMPLEX_UNIT_PX, scaled(R.dimen.time_size))
+        binding.date.setTextSize(TypedValue.COMPLEX_UNIT_PX, scaled(R.dimen.date_size))
+        binding.tvScreenTime.setTextSize(TypedValue.COMPLEX_UNIT_PX, scaled(R.dimen.date_size))
+        binding.setDefaultLauncher.setTextSize(TypedValue.COMPLEX_UNIT_PX, scaled(R.dimen.text_medium))
+        binding.firstRunTips.setTextSize(TypedValue.COMPLEX_UNIT_PX, scaled(R.dimen.text_small))
+        binding.addHomeApp.setTextSize(TypedValue.COMPLEX_UNIT_PX, scaled(R.dimen.text_small))
+        binding.addHomeFolder.setTextSize(TypedValue.COMPLEX_UNIT_PX, scaled(R.dimen.text_small))
+        binding.doneEditMode.setTextSize(TypedValue.COMPLEX_UNIT_PX, scaled(R.dimen.text_small))
+        val appSize = scaled(R.dimen.text_large)
+        for (i in 1..12) {
+            (homeAppView(i) as TextView).setTextSize(TypedValue.COMPLEX_UNIT_PX, appSize)
+        }
     }
 
     private fun applyHomeAppSpacing() {

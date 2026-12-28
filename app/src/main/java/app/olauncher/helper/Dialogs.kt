@@ -84,7 +84,7 @@ fun View.showPopupMenu(
     configure: (Menu) -> Unit = {},
     onItemClick: (MenuItem) -> Unit,
 ): PopupMenu {
-    val popup = PopupMenu(context.withTextSize(), this, Gravity.END)
+    val popup = PopupMenu(context, this, Gravity.END)
     if (menuRes != 0) popup.menuInflater.inflate(menuRes, popup.menu)
     configure(popup.menu)
     val visibleItems = (0 until popup.menu.size())
@@ -120,8 +120,7 @@ fun View.showActionMenu(
     val originalScaleY = scaleY
     animate().scaleX(1.04f).scaleY(1.04f).setDuration(90).start()
 
-    val menuContext = context.withTextSize()
-    val adapter = ActionMenuAdapter(menuContext, title, items)
+    val adapter = ActionMenuAdapter(context, title, items)
     val viewport = visibleViewport()
     val density = resources.displayMetrics.density
     val margin = (12 * density).toInt()
@@ -152,10 +151,10 @@ fun View.showActionMenu(
         margin = margin,
     )
 
-    val listPopup = ListPopupWindow(menuContext).apply {
+    val listPopup = ListPopupWindow(context).apply {
         anchorView = this@showActionMenu
         isModal = true
-        setBackgroundDrawable(ContextCompat.getDrawable(menuContext, R.drawable.bg_action_menu))
+        setBackgroundDrawable(ContextCompat.getDrawable(context, R.drawable.bg_action_menu))
         setAdapter(adapter)
         width = popupWidth
         height = placement.height
@@ -313,9 +312,8 @@ fun Context.createDialog(
     onAction: () -> Unit = {},
     content: ((ViewGroup) -> View)? = null,
 ): OlDialog {
-    val scaled = withTextSize()
-    val dialog = OlDialog(scaled)
-    val binding = DialogBaseBinding.inflate(LayoutInflater.from(scaled))
+    val dialog = OlDialog(this)
+    val binding = DialogBaseBinding.inflate(LayoutInflater.from(dialog.context))
     binding.tvTitle.setText(title)
     binding.tvAction.setText(action)
     if (message != 0) {
@@ -362,9 +360,8 @@ fun Context.showMessageDialog(
     @StringRes action: Int,
     onAction: () -> Unit,
 ): OlDialog {
-    val scaled = withTextSize()
-    val dialog = OlDialog(scaled)
-    val binding = DialogBaseBinding.inflate(LayoutInflater.from(scaled))
+    val dialog = OlDialog(this)
+    val binding = DialogBaseBinding.inflate(LayoutInflater.from(dialog.context))
     binding.tvTitle.setText(title)
     binding.tvMessage.text = messageText
     binding.tvMessage.isVisible = true

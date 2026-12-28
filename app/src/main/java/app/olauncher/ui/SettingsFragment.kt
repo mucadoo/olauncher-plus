@@ -1074,8 +1074,11 @@ class SettingsFragment : BaseFragment(), View.OnClickListener, View.OnLongClickL
         else prefs.textSizeScale = pendingSizeScale
         pendingSizeScale = -1f
         val activity = activity ?: return
-        if (activity.isChangingConfigurations.not())
-            activity.recreate()
+        if (activity.isChangingConfigurations.not()) {
+            activity.window.decorView.post {
+                if (!activity.isFinishing && !activity.isDestroyed) activity.recreate()
+            }
+        }
     }
 
     private fun toggleKeyboardText() {

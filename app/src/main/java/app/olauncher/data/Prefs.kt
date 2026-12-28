@@ -272,11 +272,11 @@ class Prefs(context: Context) {
 
     var textSizeScale: Float
         get() = prefs.getFloat(TEXT_SIZE_SCALE, 1.0f)
-        set(value) = prefs.edit { putFloat(TEXT_SIZE_SCALE, value).apply() }
+        set(value) = prefs.edit(commit = true) { putFloat(TEXT_SIZE_SCALE, value) }
 
     var homeSizeScale: Float
         get() = if (prefs.contains(HOME_SIZE_SCALE)) prefs.getFloat(HOME_SIZE_SCALE, 1.0f) else textSizeScale
-        set(value) = prefs.edit { putFloat(HOME_SIZE_SCALE, value).apply() }
+        set(value) = prefs.edit(commit = true) { putFloat(HOME_SIZE_SCALE, value) }
 
     var boldFont: Boolean
         get() = prefs.getBoolean(BOLD_FONT, false)
