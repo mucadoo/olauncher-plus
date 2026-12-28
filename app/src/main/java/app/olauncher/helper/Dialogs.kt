@@ -34,6 +34,46 @@ data class ActionMenuItem(
     val destructive: Boolean = false,
 )
 
+internal data class ActionMenuPlacement(
+    val height: Int,
+    val verticalOffset: Int,
+    val scrolls: Boolean,
+)
+
+/**
+ * Places a drop-down so it stays inside [viewportTop, viewportBottom].
+ * [ListPopupWindow] puts the popup top at `anchorBottom + verticalOffset`
+ * when it does not overlap the anchor, so a negative offset opens upward.
+ */
+internal fun placeActionMenuVertically(
+    contentHeight: Int,
+    anchorTop: Int,
+    anchorBottom: Int,
+    viewportTop: Int,
+    viewportBottom: Int,
+    margin: Int,
+): ActionMenuPlacement {
+    val minTop = viewportTop + margin
+    val maxBottom = viewportBottom - margin
+    val maxHeight = (maxBottom - minTop).coerceAtLeast(1)
+    val height = contentHeight.coerceIn(1, maxHeight)
+    val spaceBelow = maxBottom - anchorBottom
+    val spaceAbove = anchorTop - minTop
+    val preferredTop = when {
+        height <= spaceBelow -> anchorBottom
+        height <= spaceAbove -> anchorTop - height
+        spaceAbove >= spaceBelow -> maxBottom - height
+        else -> minTop
+    }
+    val maxTop = (maxBottom - height).coerceAtLeast(minTop)
+    val top = preferredTop.coerceIn(minTop, maxTop)
+    return ActionMenuPlacement(
+        height = height,
+        verticalOffset = top - anchorBottom,
+        scrolls = contentHeight > height,
+    )
+}
+
 /**
  * Shows a popup menu hanging off the end edge of this view.
  * [configure] can add or tweak items before the menu is shown.
@@ -88,15 +128,12 @@ fun View.showActionMenu(
     val minWidth = min((240 * density).toInt(), maxWidth)
     val measured = measureActionMenu(adapter, maxWidth)
     val popupWidth = measured.first.coerceIn(minWidth, maxWidth)
+    val contentHeight = measureActionMenu(adapter, popupWidth).second
 
     val anchorOnScreen = IntArray(2)
     getLocationOnScreen(anchorOnScreen)
     val anchorTop = anchorOnScreen[1]
     val anchorBottom = anchorTop + height
-    val spaceBelow = viewport.bottom - margin - anchorBottom
-    val spaceAbove = anchorTop - margin - viewport.top
-    val availableHeight = max(spaceBelow, spaceAbove).coerceAtLeast((48 * density).toInt())
-    val popupHeight = if (measured.second > availableHeight) availableHeight else ListPopupWindow.WRAP_CONTENT
 
     val preferredLeft = anchorOnScreen[0].coerceAtLeast(viewport.left + margin)
     val popupLeft = if (preferredLeft + popupWidth <= viewport.right - margin) {
@@ -105,6 +142,14 @@ fun View.showActionMenu(
         (viewport.right - margin - popupWidth).coerceAtLeast(viewport.left + margin)
     }
     val horizontalOffset = popupLeft - anchorOnScreen[0]
+    val placement = placeActionMenuVertically(
+        contentHeight = contentHeight,
+        anchorTop = anchorTop,
+        anchorBottom = anchorBottom,
+        viewportTop = viewport.top,
+        viewportBottom = viewport.bottom,
+        margin = margin,
+    )
 
     val listPopup = ListPopupWindow(context).apply {
         anchorView = this@showActionMenu
@@ -112,9 +157,10 @@ fun View.showActionMenu(
         setBackgroundDrawable(ContextCompat.getDrawable(context, R.drawable.bg_action_menu))
         setAdapter(adapter)
         width = popupWidth
-        height = popupHeight
+        height = placement.height
         setDropDownGravity(Gravity.START)
         this.horizontalOffset = horizontalOffset
+        verticalOffset = placement.verticalOffset
         setOverlapAnchor(false)
         setOnItemClickListener { _, _, position, _ ->
             val item = items.getOrNull(actionMenuItemIndex(title, position)) ?: return@setOnItemClickListener
@@ -130,7 +176,7 @@ fun View.showActionMenu(
         divider = null
         dividerHeight = 0
         overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
-        isVerticalScrollBarEnabled = measured.second > availableHeight
+        isVerticalScrollBarEnabled = placement.scrolls
         choiceMode = ListView.CHOICE_MODE_NONE
     }
     if (onItemLongClick != null) {
@@ -145,15 +191,17 @@ fun View.showActionMenu(
 
 private fun View.visibleViewport(): Rect {
     val root = rootView
+    val origin = IntArray(2)
+    root.getLocationOnScreen(origin)
     val width = root.width.takeIf { it > 0 } ?: resources.displayMetrics.widthPixels
     val height = root.height.takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
     val insets = ViewCompat.getRootWindowInsets(this)?.getInsets(
         WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
     )
-    val left = insets?.left ?: 0
-    val top = insets?.top ?: 0
-    val right = width - (insets?.right ?: 0)
-    val bottom = height - (insets?.bottom ?: 0)
+    val left = origin[0] + (insets?.left ?: 0)
+    val top = origin[1] + (insets?.top ?: 0)
+    val right = origin[0] + width - (insets?.right ?: 0)
+    val bottom = origin[1] + height - (insets?.bottom ?: 0)
     return Rect(left, top, right.coerceAtLeast(left + 1), bottom.coerceAtLeast(top + 1))
 }
 
