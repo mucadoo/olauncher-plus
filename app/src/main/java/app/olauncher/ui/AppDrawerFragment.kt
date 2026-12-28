@@ -11,7 +11,10 @@ import android.view.inputmethod.BaseInputConnection
 import android.view.inputmethod.InputMethodManager
 import android.widget.TextView
 import androidx.appcompat.widget.SearchView
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
+import androidx.core.view.updatePadding
 import androidx.fragment.app.activityViewModels
 import androidx.navigation.fragment.findNavController
 import androidx.recyclerview.widget.LinearLayoutManager
@@ -81,7 +84,23 @@ class AppDrawerFragment : BaseFragment() {
         initAdapter()
         initObservers()
         initClickListeners()
-        binding.root.applySafeDrawingInsets(includeIme = true)
+        binding.root.applySafeDrawingInsets()
+        keepListClearOfKeyboard()
+    }
+
+    // Keyboard height must not reflow the weighted drawer, or the app rows jump upward.
+    private fun keepListClearOfKeyboard() {
+        val recycler = binding.recyclerView
+        val initialBottom = recycler.paddingBottom
+        ViewCompat.setOnApplyWindowInsetsListener(recycler) { view, insets ->
+            val imeBottom = insets.getInsets(WindowInsetsCompat.Type.ime()).bottom
+            val barBottom = insets.getInsets(
+                WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+            ).bottom
+            view.updatePadding(bottom = initialBottom + (imeBottom - barBottom).coerceAtLeast(0))
+            insets
+        }
+        ViewCompat.requestApplyInsets(recycler)
     }
 
     private fun initViews() {
