@@ -1,14 +1,17 @@
 package app.olauncher.helper
 
 import android.content.Context
+import android.graphics.Rect
 import android.view.Gravity
 import android.view.LayoutInflater
 import android.view.Menu
 import android.view.MenuItem
 import android.view.View
+import android.view.View.MeasureSpec
 import android.view.ViewGroup
 import android.view.WindowManager
 import android.widget.BaseAdapter
+import android.widget.ListView
 import android.widget.TextView
 import androidx.annotation.MenuRes
 import androidx.annotation.StringRes
@@ -16,10 +19,14 @@ import androidx.appcompat.app.AlertDialog
 import androidx.appcompat.widget.ListPopupWindow
 import androidx.appcompat.widget.PopupMenu
 import androidx.core.content.ContextCompat
+import androidx.core.view.ViewCompat
+import androidx.core.view.WindowInsetsCompat
 import androidx.core.view.isVisible
 import app.olauncher.R
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.DialogBaseBinding
+import kotlin.math.max
+import kotlin.math.min
 
 data class ActionMenuItem(
     val id: Int,
@@ -73,30 +80,42 @@ fun View.showActionMenu(
     val originalScaleY = scaleY
     animate().scaleX(1.04f).scaleY(1.04f).setDuration(90).start()
 
-    val labels = buildList {
-        if (!title.isNullOrBlank()) add(title)
-        addAll(items.map { it.title })
+    val adapter = ActionMenuAdapter(context, title, items)
+    val viewport = visibleViewport()
+    val density = resources.displayMetrics.density
+    val margin = (12 * density).toInt()
+    val maxWidth = (viewport.width() - margin * 2).coerceAtLeast((160 * density).toInt())
+    val minWidth = min((240 * density).toInt(), maxWidth)
+    val measured = measureActionMenu(adapter, maxWidth)
+    val popupWidth = measured.first.coerceIn(minWidth, maxWidth)
+
+    val anchorOnScreen = IntArray(2)
+    getLocationOnScreen(anchorOnScreen)
+    val anchorTop = anchorOnScreen[1]
+    val anchorBottom = anchorTop + height
+    val spaceBelow = viewport.bottom - margin - anchorBottom
+    val spaceAbove = anchorTop - margin - viewport.top
+    val availableHeight = max(spaceBelow, spaceAbove).coerceAtLeast((48 * density).toInt())
+    val popupHeight = if (measured.second > availableHeight) availableHeight else ListPopupWindow.WRAP_CONTENT
+
+    val preferredLeft = anchorOnScreen[0].coerceAtLeast(viewport.left + margin)
+    val popupLeft = if (preferredLeft + popupWidth <= viewport.right - margin) {
+        preferredLeft
+    } else {
+        (viewport.right - margin - popupWidth).coerceAtLeast(viewport.left + margin)
     }
-    val density = context.resources.displayMetrics.density
+    val horizontalOffset = popupLeft - anchorOnScreen[0]
+
     val listPopup = ListPopupWindow(context).apply {
         anchorView = this@showActionMenu
         isModal = true
         setBackgroundDrawable(ContextCompat.getDrawable(context, R.drawable.bg_action_menu))
-        setAdapter(ActionMenuAdapter(context, title, items))
-        width = ListPopupWindow.WRAP_CONTENT
-        height = ListPopupWindow.WRAP_CONTENT
-        setDropDownGravity(Gravity.END)
-        setContentWidth(
-            (labels.maxOfOrNull { it.length } ?: 12)
-                .coerceAtLeast(12)
-                .let { (it * 12 * density).toInt() }
-                .coerceIn(
-                    (240 * density).toInt(),
-                    context.resources.displayMetrics.widthPixels - (32 * density).toInt()
-                )
-        )
-        val maxHeight = (context.resources.displayMetrics.heightPixels * 0.62f).toInt()
-        if (items.size > 7) height = maxHeight
+        setAdapter(adapter)
+        width = popupWidth
+        height = popupHeight
+        setDropDownGravity(Gravity.START)
+        this.horizontalOffset = horizontalOffset
+        setOverlapAnchor(false)
         setOnItemClickListener { _, _, position, _ ->
             val item = items.getOrNull(actionMenuItemIndex(title, position)) ?: return@setOnItemClickListener
             dismiss()
@@ -107,6 +126,13 @@ fun View.showActionMenu(
         }
     }
     listPopup.show()
+    listPopup.listView?.apply {
+        divider = null
+        dividerHeight = 0
+        overScrollMode = View.OVER_SCROLL_IF_CONTENT_SCROLLS
+        isVerticalScrollBarEnabled = measured.second > availableHeight
+        choiceMode = ListView.CHOICE_MODE_NONE
+    }
     if (onItemLongClick != null) {
         listPopup.listView?.setOnItemLongClickListener { _, _, position, _ ->
             val item = items.getOrNull(actionMenuItemIndex(title, position)) ?: return@setOnItemLongClickListener false
@@ -117,6 +143,34 @@ fun View.showActionMenu(
     }
 }
 
+private fun View.visibleViewport(): Rect {
+    val root = rootView
+    val width = root.width.takeIf { it > 0 } ?: resources.displayMetrics.widthPixels
+    val height = root.height.takeIf { it > 0 } ?: resources.displayMetrics.heightPixels
+    val insets = ViewCompat.getRootWindowInsets(this)?.getInsets(
+        WindowInsetsCompat.Type.systemBars() or WindowInsetsCompat.Type.displayCutout()
+    )
+    val left = insets?.left ?: 0
+    val top = insets?.top ?: 0
+    val right = width - (insets?.right ?: 0)
+    val bottom = height - (insets?.bottom ?: 0)
+    return Rect(left, top, right.coerceAtLeast(left + 1), bottom.coerceAtLeast(top + 1))
+}
+
+private fun measureActionMenu(adapter: ActionMenuAdapter, maxWidth: Int): Pair<Int, Int> {
+    val widthSpec = MeasureSpec.makeMeasureSpec(maxWidth, MeasureSpec.AT_MOST)
+    val heightSpec = MeasureSpec.makeMeasureSpec(0, MeasureSpec.UNSPECIFIED)
+    var contentWidth = 0
+    var contentHeight = 0
+    for (position in 0 until adapter.count) {
+        val row = adapter.getView(position, null, adapter.measureParent)
+        row.measure(widthSpec, heightSpec)
+        contentWidth = max(contentWidth, row.measuredWidth)
+        contentHeight += row.measuredHeight
+    }
+    return contentWidth to contentHeight
+}
+
 private fun actionMenuItemIndex(title: String?, position: Int): Int =
     if (title.isNullOrBlank()) position else position - 1
 
@@ -125,6 +179,7 @@ private class ActionMenuAdapter(
     private val title: String?,
     private val items: List<ActionMenuItem>,
 ) : BaseAdapter() {
+    val measureParent: ViewGroup = android.widget.FrameLayout(context)
     private val hasTitle = !title.isNullOrBlank()
 
     override fun getCount(): Int = items.size + if (hasTitle) 1 else 0
