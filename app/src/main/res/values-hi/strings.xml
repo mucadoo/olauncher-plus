@@ -156,7 +156,7 @@
     <string name="backup_restored">बैकअप पुनर्स्थापित हुआ</string>
     <string name="backup_saved">बैकअप सहेजा गया</string>
     <string name="backup_settings">सेटिंग्स का बैकअप लें</string>
-    <string name="change_app">बदलें / नाम बदलें</string>
+    <string name="change_app">ऐप बदलें</string>
     <string name="clock_12h">12 घंटे</string>
     <string name="clock_24h">24 घंटे</string>
     <string name="clock_format">क्लॉक फ़ॉर्मेट</string>
@@ -255,4 +255,15 @@
     <string name="move_item_out">आइटम बाहर निकालें</string>
     <string name="ungroup_folder">सभी बाहर निकालें</string>
     <string name="search_apps">ऐप्स खोजें</string>
+    <string name="open_app">खोलें</string>
+    <string name="add_to_home_screen">होम स्क्रीन पर जोड़ें</string>
+    <string name="remove_from_home_screen">होम स्क्रीन से हटाएँ</string>
+    <string name="added_to_home_screen">होम स्क्रीन पर जोड़ा गया</string>
+    <string name="removed_from_home_screen">होम स्क्रीन से हटाया गया</string>
+    <string name="home_screen_full">होम स्क्रीन भर गई है</string>
+    <string name="remove_shortcut">शॉर्टकट हटाएँ</string>
+    <string name="rename_folder">फ़ोल्डर का नाम बदलें</string>
+    <string name="added_to_folder">फ़ोल्डर में जोड़ा गया</string>
+    <string name="create_folder">नया फ़ोल्डर</string>
+    <string name="app_hidden">ऐप छिपाया गया</string>
 </resources>

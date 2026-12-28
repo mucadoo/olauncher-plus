@@ -153,7 +153,7 @@
     <string name="backup_restored">تمت استعادة النسخة الاحتياطية</string>
     <string name="backup_saved">تم حفظ النسخة الاحتياطية</string>
     <string name="backup_settings">النسخ الاحتياطي للإعدادات</string>
-    <string name="change_app">تغيير / إعادة التسمية</string>
+    <string name="change_app">تغيير التطبيق</string>
     <string name="clock_12h">12 ساعة</string>
     <string name="clock_24h">24 ساعة</string>
     <string name="clock_format">تنسيق الساعة</string>
@@ -252,4 +252,15 @@
     <string name="move_item_out">إخراج عنصر</string>
     <string name="ungroup_folder">إخراج الكل</string>
     <string name="search_apps">البحث عن التطبيقات</string>
+    <string name="open_app">فتح</string>
+    <string name="add_to_home_screen">إضافة إلى الشاشة الرئيسية</string>
+    <string name="remove_from_home_screen">إزالة من الشاشة الرئيسية</string>
+    <string name="added_to_home_screen">تمت الإضافة إلى الشاشة الرئيسية</string>
+    <string name="removed_from_home_screen">تمت الإزالة من الشاشة الرئيسية</string>
+    <string name="home_screen_full">الشاشة الرئيسية ممتلئة</string>
+    <string name="remove_shortcut">إزالة الاختصار</string>
+    <string name="rename_folder">إعادة تسمية المجلد</string>
+    <string name="added_to_folder">تمت الإضافة إلى المجلد</string>
+    <string name="create_folder">مجلد جديد</string>
+    <string name="app_hidden">تم إخفاء التطبيق</string>
 </resources>

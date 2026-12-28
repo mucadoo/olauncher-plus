@@ -156,7 +156,7 @@
     <string name="backup_restored">กู้คืนข้อมูลสำรองแล้ว</string>
     <string name="backup_saved">บันทึกข้อมูลสำรองแล้ว</string>
     <string name="backup_settings">สำรองการตั้งค่า</string>
-    <string name="change_app">เปลี่ยน / เปลี่ยนชื่อ</string>
+    <string name="change_app">เปลี่ยนแอป</string>
     <string name="clock_12h">12 ชั่วโมง</string>
     <string name="clock_24h">24 ชั่วโมง</string>
     <string name="clock_format">รูปแบบนาฬิกา</string>
@@ -255,4 +255,15 @@
     <string name="move_item_out">ย้ายรายการออก</string>
     <string name="ungroup_folder">ย้ายทั้งหมดออก</string>
     <string name="search_apps">ค้นหาแอป</string>
+    <string name="open_app">เปิด</string>
+    <string name="add_to_home_screen">เพิ่มไปยังหน้าจอหลัก</string>
+    <string name="remove_from_home_screen">นำออกจากหน้าจอหลัก</string>
+    <string name="added_to_home_screen">เพิ่มไปยังหน้าจอหลักแล้ว</string>
+    <string name="removed_from_home_screen">นำออกจากหน้าจอหลักแล้ว</string>
+    <string name="home_screen_full">หน้าจอหลักเต็มแล้ว</string>
+    <string name="remove_shortcut">นำทางลัดออก</string>
+    <string name="rename_folder">เปลี่ยนชื่อโฟลเดอร์</string>
+    <string name="added_to_folder">เพิ่มไปยังโฟลเดอร์แล้ว</string>
+    <string name="create_folder">โฟลเดอร์ใหม่</string>
+    <string name="app_hidden">ซ่อนแอปแล้ว</string>
 </resources>

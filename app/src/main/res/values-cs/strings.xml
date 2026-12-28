@@ -156,7 +156,7 @@
     <string name="backup_restored">Záloha obnovena</string>
     <string name="backup_saved">Záloha uložena</string>
     <string name="backup_settings">Zálohovat nastavení</string>
-    <string name="change_app">Změnit / přejmenovat</string>
+    <string name="change_app">Změnit aplikaci</string>
     <string name="clock_12h">12hodinový</string>
     <string name="clock_24h">24hodinový</string>
     <string name="clock_format">Formát času</string>
@@ -255,4 +255,15 @@
     <string name="move_item_out">Přesunout položku ven</string>
     <string name="ungroup_folder">Přesunout vše ven</string>
     <string name="search_apps">Hledat aplikace</string>
+    <string name="open_app">Otevřít</string>
+    <string name="add_to_home_screen">Přidat na plochu</string>
+    <string name="remove_from_home_screen">Odebrat z plochy</string>
+    <string name="added_to_home_screen">Přidáno na plochu</string>
+    <string name="removed_from_home_screen">Odebráno z plochy</string>
+    <string name="home_screen_full">Plocha je plná</string>
+    <string name="remove_shortcut">Odebrat zástupce</string>
+    <string name="rename_folder">Přejmenovat složku</string>
+    <string name="added_to_folder">Přidáno do složky</string>
+    <string name="create_folder">Nová složka</string>
+    <string name="app_hidden">Aplikace skryta</string>
 </resources>

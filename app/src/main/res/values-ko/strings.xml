@@ -149,7 +149,7 @@
     <string name="backup_restored">백업 복원됨</string>
     <string name="backup_saved">백업 저장됨</string>
     <string name="backup_settings">설정 백업</string>
-    <string name="change_app">변경 / 이름 바꾸기</string>
+    <string name="change_app">앱 변경</string>
     <string name="clock_12h">12시간</string>
     <string name="clock_24h">24시간</string>
     <string name="clock_format">시계 형식</string>
@@ -248,4 +248,15 @@
     <string name="move_item_out">항목 꺼내기</string>
     <string name="ungroup_folder">모두 꺼내기</string>
     <string name="search_apps">앱 검색</string>
+    <string name="open_app">열기</string>
+    <string name="add_to_home_screen">홈 화면에 추가</string>
+    <string name="remove_from_home_screen">홈 화면에서 제거</string>
+    <string name="added_to_home_screen">홈 화면에 추가됨</string>
+    <string name="removed_from_home_screen">홈 화면에서 제거됨</string>
+    <string name="home_screen_full">홈 화면이 가득 찼습니다</string>
+    <string name="remove_shortcut">바로가기 제거</string>
+    <string name="rename_folder">폴더 이름 바꾸기</string>
+    <string name="added_to_folder">폴더에 추가됨</string>
+    <string name="create_folder">새 폴더</string>
+    <string name="app_hidden">앱이 숨겨짐</string>
 </resources>

@@ -155,7 +155,7 @@
     <string name="backup_restored">已恢复备份</string>
     <string name="backup_saved">已保存备份</string>
     <string name="backup_settings">备份设置</string>
-    <string name="change_app">更改 / 重命名</string>
+    <string name="change_app">更换应用</string>
     <string name="clock_12h">12 小时制</string>
     <string name="clock_24h">24 小时制</string>
     <string name="clock_format">时钟格式</string>
@@ -254,4 +254,16 @@
     <string name="move_item_out">移出单个应用</string>
     <string name="ungroup_folder">全部移出</string>
     <string name="search_apps">搜索应用</string>
-</resources><!-- Chinese -->
+    <string name="open_app">打开</string>
+    <string name="add_to_home_screen">添加到主屏幕</string>
+    <string name="remove_from_home_screen">从主屏幕移除</string>
+    <string name="added_to_home_screen">已添加到主屏幕</string>
+    <string name="removed_from_home_screen">已从主屏幕移除</string>
+    <string name="home_screen_full">主屏幕已满</string>
+    <string name="remove_shortcut">移除快捷方式</string>
+    <string name="rename_folder">重命名文件夹</string>
+    <string name="added_to_folder">已添加到文件夹</string>
+    <string name="create_folder">新建文件夹</string>
+    <string name="app_hidden">应用已隐藏</string>
+</resources>
+<!-- Chinese -->

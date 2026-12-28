@@ -149,7 +149,7 @@
     <string name="backup_restored">הגיבוי שוחזר</string>
     <string name="backup_saved">הגיבוי נשמר</string>
     <string name="backup_settings">גיבוי הגדרות</string>
-    <string name="change_app">שנה / שנה שם</string>
+    <string name="change_app">החלף אפליקציה</string>
     <string name="clock_12h">12 שעות</string>
     <string name="clock_24h">24 שעות</string>
     <string name="clock_format">פורמט שעה</string>
@@ -248,4 +248,15 @@
     <string name="move_item_out">הוצא פריט</string>
     <string name="ungroup_folder">הוצא הכול</string>
     <string name="search_apps">חיפוש אפליקציות</string>
+    <string name="open_app">פתח</string>
+    <string name="add_to_home_screen">הוסף למסך הבית</string>
+    <string name="remove_from_home_screen">הסר ממסך הבית</string>
+    <string name="added_to_home_screen">נוסף למסך הבית</string>
+    <string name="removed_from_home_screen">הוסר ממסך הבית</string>
+    <string name="home_screen_full">מסך הבית מלא</string>
+    <string name="remove_shortcut">הסר קיצור דרך</string>
+    <string name="rename_folder">שנה שם תיקייה</string>
+    <string name="added_to_folder">נוסף לתיקייה</string>
+    <string name="create_folder">תיקייה חדשה</string>
+    <string name="app_hidden">האפליקציה הוסתרה</string>
 </resources>

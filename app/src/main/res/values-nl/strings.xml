@@ -157,7 +157,7 @@
     <string name="backup_restored">Back-up hersteld</string>
     <string name="backup_saved">Back-up opgeslagen</string>
     <string name="backup_settings">Instellingen back-uppen</string>
-    <string name="change_app">Wijzigen / hernoemen</string>
+    <string name="change_app">App wijzigen</string>
     <string name="clock_12h">12-uurs</string>
     <string name="clock_24h">24-uurs</string>
     <string name="clock_format">Klokformaat</string>
@@ -256,4 +256,16 @@
     <string name="move_item_out">Item eruit halen</string>
     <string name="ungroup_folder">Alles eruit halen</string>
     <string name="search_apps">Apps zoeken</string>
-</resources><!-- Dutch -->
+    <string name="open_app">Openen</string>
+    <string name="add_to_home_screen">Toevoegen aan startscherm</string>
+    <string name="remove_from_home_screen">Verwijderen van startscherm</string>
+    <string name="added_to_home_screen">Toegevoegd aan startscherm</string>
+    <string name="removed_from_home_screen">Verwijderd van startscherm</string>
+    <string name="home_screen_full">Startscherm is vol</string>
+    <string name="remove_shortcut">Snelkoppeling verwijderen</string>
+    <string name="rename_folder">Map hernoemen</string>
+    <string name="added_to_folder">Toegevoegd aan map</string>
+    <string name="create_folder">Nieuwe map</string>
+    <string name="app_hidden">App verborgen</string>
+</resources>
+<!-- Dutch -->

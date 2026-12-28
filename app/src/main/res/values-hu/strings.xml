@@ -157,7 +157,7 @@
     <string name="backup_restored">Mentés visszaállítva</string>
     <string name="backup_saved">Mentés elmentve</string>
     <string name="backup_settings">Beállítások mentése</string>
-    <string name="change_app">Módosítás / átnevezés</string>
+    <string name="change_app">Alkalmazás cseréje</string>
     <string name="clock_12h">12 órás</string>
     <string name="clock_24h">24 órás</string>
     <string name="clock_format">Órameghatározás</string>
@@ -256,4 +256,16 @@
     <string name="move_item_out">Elem kivétele</string>
     <string name="ungroup_folder">Összes kivétele</string>
     <string name="search_apps">Alkalmazások keresése</string>
-</resources><!-- Hungarian -->
+    <string name="open_app">Megnyitás</string>
+    <string name="add_to_home_screen">Hozzáadás a kezdőképernyőhöz</string>
+    <string name="remove_from_home_screen">Eltávolítás a kezdőképernyőről</string>
+    <string name="added_to_home_screen">Hozzáadva a kezdőképernyőhöz</string>
+    <string name="removed_from_home_screen">Eltávolítva a kezdőképernyőről</string>
+    <string name="home_screen_full">A kezdőképernyő megtelt</string>
+    <string name="remove_shortcut">Parancsikon eltávolítása</string>
+    <string name="rename_folder">Mappa átnevezése</string>
+    <string name="added_to_folder">Hozzáadva a mappához</string>
+    <string name="create_folder">Új mappa</string>
+    <string name="app_hidden">Alkalmazás elrejtve</string>
+</resources>
+<!-- Hungarian -->

@@ -155,7 +155,7 @@
     <string name="backup_restored">バックアップを復元しました</string>
     <string name="backup_saved">バックアップを保存しました</string>
     <string name="backup_settings">設定をバックアップ</string>
-    <string name="change_app">変更 / 名前の変更</string>
+    <string name="change_app">アプリを変更</string>
     <string name="clock_12h">12時間</string>
     <string name="clock_24h">24時間</string>
     <string name="clock_format">時計の形式</string>
@@ -254,4 +254,15 @@
     <string name="move_item_out">項目を外に出す</string>
     <string name="ungroup_folder">すべて外に出す</string>
     <string name="search_apps">アプリを検索</string>
+    <string name="open_app">開く</string>
+    <string name="add_to_home_screen">ホーム画面に追加</string>
+    <string name="remove_from_home_screen">ホーム画面から削除</string>
+    <string name="added_to_home_screen">ホーム画面に追加しました</string>
+    <string name="removed_from_home_screen">ホーム画面から削除しました</string>
+    <string name="home_screen_full">ホーム画面がいっぱいです</string>
+    <string name="remove_shortcut">ショートカットを削除</string>
+    <string name="rename_folder">フォルダ名を変更</string>
+    <string name="added_to_folder">フォルダに追加しました</string>
+    <string name="create_folder">新しいフォルダ</string>
+    <string name="app_hidden">アプリを非表示にしました</string>
 </resources> <!-- Japanese -->

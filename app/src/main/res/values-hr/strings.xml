@@ -156,7 +156,7 @@
     <string name="backup_restored">Sigurnosna kopija vraćena</string>
     <string name="backup_saved">Sigurnosna kopija spremljena</string>
     <string name="backup_settings">Sigurnosna kopija postavki</string>
-    <string name="change_app">Promijeni / preimenuj</string>
+    <string name="change_app">Promijeni aplikaciju</string>
     <string name="clock_12h">12-satni</string>
     <string name="clock_24h">24-satni</string>
     <string name="clock_format">Format sata</string>
@@ -255,4 +255,16 @@
     <string name="move_item_out">Izvadi stavku</string>
     <string name="ungroup_folder">Izvadi sve</string>
     <string name="search_apps">Pretraži aplikacije</string>
-</resources><!-- Croatian -->
+    <string name="open_app">Otvori</string>
+    <string name="add_to_home_screen">Dodaj na početni zaslon</string>
+    <string name="remove_from_home_screen">Ukloni s početnog zaslona</string>
+    <string name="added_to_home_screen">Dodano na početni zaslon</string>
+    <string name="removed_from_home_screen">Uklonjeno s početnog zaslona</string>
+    <string name="home_screen_full">Početni zaslon je pun</string>
+    <string name="remove_shortcut">Ukloni prečac</string>
+    <string name="rename_folder">Preimenuj mapu</string>
+    <string name="added_to_folder">Dodano u mapu</string>
+    <string name="create_folder">Nova mapa</string>
+    <string name="app_hidden">Aplikacija skrivena</string>
+</resources>
+<!-- Croatian -->

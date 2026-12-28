@@ -156,7 +156,7 @@
     <string name="backup_restored">Yedek geri yüklendi</string>
     <string name="backup_saved">Yedek kaydedildi</string>
     <string name="backup_settings">Ayarları yedekle</string>
-    <string name="change_app">Değiştir / yeniden adlandır</string>
+    <string name="change_app">Uygulamayı değiştir</string>
     <string name="clock_12h">12 saatlik</string>
     <string name="clock_24h">24 saatlik</string>
     <string name="clock_format">Saat biçimi</string>
@@ -255,4 +255,16 @@
     <string name="move_item_out">Öğeyi dışarı çıkar</string>
     <string name="ungroup_folder">Tümünü dışarı çıkar</string>
     <string name="search_apps">Uygulama ara</string>
-</resources><!-- Turkish -->
+    <string name="open_app">Aç</string>
+    <string name="add_to_home_screen">Ana ekrana ekle</string>
+    <string name="remove_from_home_screen">Ana ekrandan kaldır</string>
+    <string name="added_to_home_screen">Ana ekrana eklendi</string>
+    <string name="removed_from_home_screen">Ana ekrandan kaldırıldı</string>
+    <string name="home_screen_full">Ana ekran dolu</string>
+    <string name="remove_shortcut">Kısayolu kaldır</string>
+    <string name="rename_folder">Klasörü yeniden adlandır</string>
+    <string name="added_to_folder">Klasöre eklendi</string>
+    <string name="create_folder">Yeni klasör</string>
+    <string name="app_hidden">Uygulama gizlendi</string>
+</resources>
+<!-- Turkish -->

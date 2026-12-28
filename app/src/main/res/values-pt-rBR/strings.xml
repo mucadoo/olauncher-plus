@@ -156,7 +156,7 @@
     <string name="backup_restored">Backup restaurado</string>
     <string name="backup_saved">Backup salvo</string>
     <string name="backup_settings">Fazer backup das configurações</string>
-    <string name="change_app">Alterar / renomear</string>
+    <string name="change_app">Alterar aplicativo</string>
     <string name="clock_12h">12 horas</string>
     <string name="clock_24h">24 horas</string>
     <string name="clock_format">Formato do relógio</string>
@@ -255,4 +255,16 @@
     <string name="move_item_out">Mover item para fora</string>
     <string name="ungroup_folder">Mover todos para fora</string>
     <string name="search_apps">Pesquisar apps</string>
-</resources><!-- Portuguese -->
+    <string name="open_app">Abrir</string>
+    <string name="add_to_home_screen">Adicionar à tela inicial</string>
+    <string name="remove_from_home_screen">Remover da tela inicial</string>
+    <string name="added_to_home_screen">Adicionado à tela inicial</string>
+    <string name="removed_from_home_screen">Removido da tela inicial</string>
+    <string name="home_screen_full">A tela inicial está cheia</string>
+    <string name="remove_shortcut">Remover atalho</string>
+    <string name="rename_folder">Renomear pasta</string>
+    <string name="added_to_folder">Adicionado à pasta</string>
+    <string name="create_folder">Nova pasta</string>
+    <string name="app_hidden">Aplicativo oculto</string>
+</resources>
+<!-- Portuguese -->

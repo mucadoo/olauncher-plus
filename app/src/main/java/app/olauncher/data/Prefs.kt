@@ -750,6 +750,172 @@ class Prefs(context: Context) {
     fun nextFreeHomeAppSlot(): Int? =
         (1..12).firstOrNull { !isHomeSlotPopulated(it) }
 
+    fun isPinnedOnHome(
+        packageName: String,
+        user: String,
+        isShortcut: Boolean = false,
+        shortcutId: String = "",
+    ): Boolean = (1..12).any { location ->
+        homeLocationContains(location, packageName, user, isShortcut, shortcutId)
+    }
+
+    fun pinToHome(
+        name: String,
+        packageName: String,
+        activityClassName: String,
+        user: String,
+        isShortcut: Boolean = false,
+        shortcutId: String = "",
+    ): Boolean {
+        val slot = nextFreeHomeAppSlot() ?: return false
+        setFolderApps(slot, emptyList())
+        setAppName(slot, name)
+        setAppPackage(slot, packageName)
+        setAppActivityClassName(slot, activityClassName)
+        setAppUser(slot, user)
+        setIsShortcut(slot, isShortcut)
+        setShortcutId(slot, shortcutId)
+        return true
+    }
+
+    fun removeFromHome(
+        packageName: String,
+        user: String,
+        isShortcut: Boolean = false,
+        shortcutId: String = "",
+    ) {
+        for (location in 1..12) {
+            if (isShortcut) {
+                if (getIsShortcut(location)
+                    && getAppPackage(location) == packageName
+                    && getAppUser(location) == user
+                    && getShortcutId(location) == shortcutId
+                ) {
+                    clearHomeApp(location)
+                }
+                continue
+            }
+            if (isFolder(location)) {
+                val remaining = getFolderApps(location).filterNot {
+                    it.appPackage == packageName && it.user == user
+                }
+                when {
+                    remaining.size == getFolderApps(location).size -> {}
+                    remaining.isEmpty() -> clearHomeApp(location)
+                    remaining.size == 1 -> {
+                        val only = remaining.first()
+                        setFolderApps(location, emptyList())
+                        setAppName(location, only.name)
+                        setAppPackage(location, only.appPackage)
+                        setAppActivityClassName(location, only.activityClassName)
+                        setAppUser(location, only.user)
+                        setIsShortcut(location, false)
+                        setShortcutId(location, "")
+                    }
+                    else -> setFolderApps(location, remaining)
+                }
+            } else if (!getIsShortcut(location)
+                && getAppPackage(location) == packageName
+                && getAppUser(location) == user
+            ) {
+                clearHomeApp(location)
+            }
+        }
+        compactHomeApps()
+    }
+
+    fun applyRenameToHome(packageName: String, user: String, newName: String, shortcutId: String = "") {
+        for (location in 1..12) {
+            if (shortcutId.isNotEmpty()) {
+                if (getIsShortcut(location)
+                    && getAppPackage(location) == packageName
+                    && getAppUser(location) == user
+                    && getShortcutId(location) == shortcutId
+                ) {
+                    setAppName(location, newName)
+                }
+                continue
+            }
+            if (isFolder(location)) {
+                val apps = getFolderApps(location)
+                var changed = false
+                val updated = apps.map { app ->
+                    if (app.appPackage == packageName && app.user == user) {
+                        changed = true
+                        app.copy(name = newName)
+                    } else app
+                }
+                if (changed) setFolderApps(location, updated)
+            } else if (!getIsShortcut(location)
+                && getAppPackage(location) == packageName
+                && getAppUser(location) == user
+            ) {
+                setAppName(location, newName)
+            }
+        }
+    }
+
+    fun homeFolders(): List<Pair<Int, String>> =
+        (1..12).filter { isFolder(it) }.map { it to getAppName(it) }
+
+    fun addAppToFolder(location: Int, app: HomeFolderApp) {
+        val folderApps = getFolderApps(location)
+        if (folderApps.isEmpty() && getAppPackage(location).isNotEmpty() && !getIsShortcut(location)) {
+            folderApps.add(
+                HomeFolderApp(
+                    name = getAppName(location),
+                    appPackage = getAppPackage(location),
+                    activityClassName = getAppActivityClassName(location),
+                    user = getAppUser(location),
+                )
+            )
+        }
+        if (folderApps.none { it.appPackage == app.appPackage && it.user == app.user }) {
+            folderApps.add(app)
+        }
+        if (getAppName(location).isEmpty()) setAppName(location, app.name)
+        if (getAppPackage(location).isEmpty()) {
+            setAppPackage(location, app.appPackage)
+            setAppActivityClassName(location, app.activityClassName)
+            setAppUser(location, app.user)
+        }
+        setFolderApps(location, folderApps)
+    }
+
+    fun createFolderWithApp(folderName: String, app: HomeFolderApp): Boolean {
+        val slot = nextFreeHomeAppSlot() ?: return false
+        setAppName(slot, folderName)
+        setAppPackage(slot, app.appPackage)
+        setAppActivityClassName(slot, app.activityClassName)
+        setAppUser(slot, app.user)
+        setIsShortcut(slot, false)
+        setShortcutId(slot, "")
+        setFolderApps(slot, listOf(app))
+        return true
+    }
+
+    private fun homeLocationContains(
+        location: Int,
+        packageName: String,
+        user: String,
+        isShortcut: Boolean,
+        shortcutId: String,
+    ): Boolean {
+        if (isShortcut) {
+            return getIsShortcut(location)
+                && getAppPackage(location) == packageName
+                && getAppUser(location) == user
+                && getShortcutId(location) == shortcutId
+        }
+        if (isFolder(location)) {
+            return getFolderApps(location).any { it.appPackage == packageName && it.user == user }
+        }
+        return !getIsShortcut(location)
+            && getAppPackage(location) == packageName
+            && getAppUser(location) == user
+            && getAppPackage(location).isNotEmpty()
+    }
+
     fun clearHomeApp(location: Int) {
         setAppName(location, "")
         setAppPackage(location, "")

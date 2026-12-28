@@ -155,7 +155,7 @@
     <string name="backup_restored">Резервная копия восстановлена</string>
     <string name="backup_saved">Резервная копия сохранена</string>
     <string name="backup_settings">Резервное копирование настроек</string>
-    <string name="change_app">Изменить / переименовать</string>
+    <string name="change_app">Сменить приложение</string>
     <string name="clock_12h">12-часовой</string>
     <string name="clock_24h">24-часовой</string>
     <string name="clock_format">Формат времени</string>
@@ -254,4 +254,16 @@
     <string name="move_item_out">Вынести элемент</string>
     <string name="ungroup_folder">Вынести все</string>
     <string name="search_apps">Поиск приложений</string>
-</resources><!-- Russian -->
+    <string name="open_app">Открыть</string>
+    <string name="add_to_home_screen">Добавить на главный экран</string>
+    <string name="remove_from_home_screen">Убрать с главного экрана</string>
+    <string name="added_to_home_screen">Добавлено на главный экран</string>
+    <string name="removed_from_home_screen">Убрано с главного экрана</string>
+    <string name="home_screen_full">Главный экран заполнен</string>
+    <string name="remove_shortcut">Удалить ярлык</string>
+    <string name="rename_folder">Переименовать папку</string>
+    <string name="added_to_folder">Добавлено в папку</string>
+    <string name="create_folder">Новая папка</string>
+    <string name="app_hidden">Приложение скрыто</string>
+</resources>
+<!-- Russian -->

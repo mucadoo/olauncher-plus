@@ -73,7 +73,7 @@
     <string name="backup_saved">Backup saved</string>
     <string name="backup_restored">Backup restored</string>
     <string name="backup_failed">Backup failed</string>
-    <string name="change_app">Change / rename</string>
+    <string name="change_app">Change app</string>
     <string name="add_to_folder">Add to folder</string>
     <string name="remove_from_folder">Remove from folder</string>
     <string name="folder">Folder</string>
@@ -284,4 +284,15 @@
     <string name="move_item_out">Move item out</string>
     <string name="ungroup_folder">Move all out</string>
     <string name="search_apps">Search apps</string>
+    <string name="open_app">Open</string>
+    <string name="add_to_home_screen">Add to home screen</string>
+    <string name="remove_from_home_screen">Remove from home screen</string>
+    <string name="added_to_home_screen">Added to home screen</string>
+    <string name="removed_from_home_screen">Removed from home screen</string>
+    <string name="home_screen_full">Home screen is full</string>
+    <string name="remove_shortcut">Remove shortcut</string>
+    <string name="rename_folder">Rename folder</string>
+    <string name="added_to_folder">Added to folder</string>
+    <string name="create_folder">New folder</string>
+    <string name="app_hidden">App hidden</string>
 </resources>

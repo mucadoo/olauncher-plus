@@ -1,9 +1,7 @@
 package app.olauncher.ui
 
 import android.content.Context
-import android.os.Build
 import android.os.Bundle
-import android.os.Process
 import android.text.Spannable
 import android.view.LayoutInflater
 import android.view.View
@@ -24,17 +22,20 @@ import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentAppDrawerBinding
-import app.olauncher.helper.deletePinnedShortcut
+import app.olauncher.helper.ActionMenuItem
+import app.olauncher.helper.asHomeFolderApp
 import app.olauncher.helper.hideKeyboard
+import app.olauncher.helper.hideOrShowApp
+import app.olauncher.helper.homeShortcutId
 import app.olauncher.helper.isEinkDisplay
 import app.olauncher.helper.isSystemAnimationsDisabled
-import app.olauncher.helper.isSystemApp
 import app.olauncher.helper.openAppInfo
 import app.olauncher.helper.openSearch
 import app.olauncher.helper.openUrl
+import app.olauncher.helper.showActionMenu
 import app.olauncher.helper.showKeyboard
 import app.olauncher.helper.showToast
-import app.olauncher.helper.uninstall
+import app.olauncher.helper.uninstallOrRemove
 
 class AppDrawerFragment : BaseFragment() {
 
@@ -215,28 +216,7 @@ class AppDrawerFragment : BaseFragment() {
                 findNavController().popBackStack(R.id.mainFragment, false)
             },
             appDeleteListener = { appModel ->
-                when (appModel) {
-                    is AppModel.PrivateSpaceHeader -> {}
-                    is AppModel.PinnedShortcut ->
-                        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.N_MR1) {
-                            requireContext().deletePinnedShortcut(
-                                packageName = appModel.appPackage,
-                                shortcutIdToDelete = appModel.shortcutId,
-                                user = appModel.user,
-                            )
-                        }
-
-                    is AppModel.App -> {
-                        if (appModel.user != Process.myUserHandle()) {
-                            openAppInfo(requireContext(), appModel.user, appModel.appPackage)
-                        } else if (requireContext().isSystemApp(appModel.appPackage, appModel.user)) {
-                            requireContext().showToast(getString(R.string.system_app_cannot_delete))
-                            openAppInfo(requireContext(), appModel.user, appModel.appPackage)
-                        } else {
-                            requireContext().uninstall(appModel.appPackage)
-                        }
-                    }
-                }
+                requireContext().uninstallOrRemove(appModel)
                 viewModel.getAppList()
             },
             appHideListener = { appModel, position ->
@@ -274,7 +254,17 @@ class AppDrawerFragment : BaseFragment() {
                     else -> return@AppDrawerAdapter
                 }
                 prefs.setAppRenameLabel(identifier, renameLabel)
+                prefs.applyRenameToHome(
+                    appModel.appPackage,
+                    appModel.user.toString(),
+                    renameLabel,
+                    homeShortcutId(appModel),
+                )
                 viewModel.getAppList()
+                viewModel.refreshHome(true)
+            },
+            appLongPressListener = { appModel, holder ->
+                showDrawerAppMenu(appModel, holder)
             },
             privateSpaceToggleListener = {
                 viewModel.togglePrivateSpaceLock()
@@ -377,6 +367,130 @@ class AppDrawerFragment : BaseFragment() {
         adapter.filter.filter(binding.search.query)
     }
 
+    private fun showDrawerAppMenu(appModel: AppModel, holder: AppDrawerAdapter.ViewHolder) {
+        if (appModel.appPackage.isEmpty()) return
+        binding.search.hideKeyboard()
+        val isShortcut = appModel is AppModel.PinnedShortcut
+        val onHome = prefs.isPinnedOnHome(
+            appModel.appPackage,
+            appModel.user.toString(),
+            isShortcut,
+            homeShortcutId(appModel),
+        )
+        val selecting = flag != Constants.FLAG_LAUNCH_APP && flag != Constants.FLAG_HIDDEN_APPS
+        val items = mutableListOf<ActionMenuItem>()
+        fun add(id: Int, res: Int, destructive: Boolean = false) {
+            items.add(ActionMenuItem(id, getString(res), destructive))
+        }
+        if (!selecting) add(DrawerMenuAction.OPEN, R.string.open_app)
+        if (!selecting) {
+            if (onHome) add(DrawerMenuAction.REMOVE_HOME, R.string.remove_from_home_screen)
+            else add(DrawerMenuAction.ADD_HOME, R.string.add_to_home_screen)
+            if (appModel is AppModel.App) add(DrawerMenuAction.ADD_FOLDER, R.string.add_to_folder)
+        }
+        if (flag != Constants.FLAG_HIDDEN_APPS) add(DrawerMenuAction.RENAME, R.string.rename)
+        if (!isShortcut) {
+            add(
+                DrawerMenuAction.HIDE,
+                if (flag == Constants.FLAG_HIDDEN_APPS) R.string.adapter_show else R.string.hide,
+            )
+        }
+        add(DrawerMenuAction.INFO, R.string.info)
+        add(
+            DrawerMenuAction.UNINSTALL,
+            if (isShortcut) R.string.remove_shortcut else R.string.delete,
+            destructive = true,
+        )
+
+        holder.itemView.showActionMenu(appModel.appLabel, items) { item ->
+            when (item.id) {
+                DrawerMenuAction.OPEN -> {
+                    viewModel.selectedApp(appModel, Constants.FLAG_LAUNCH_APP)
+                    findNavController().popBackStack(R.id.mainFragment, false)
+                }
+                DrawerMenuAction.ADD_HOME -> addDrawerAppToHome(appModel)
+                DrawerMenuAction.REMOVE_HOME -> {
+                    prefs.removeFromHome(
+                        appModel.appPackage,
+                        appModel.user.toString(),
+                        isShortcut,
+                        homeShortcutId(appModel),
+                    )
+                    viewModel.refreshHome(true)
+                    requireContext().showToast(getString(R.string.removed_from_home_screen))
+                }
+                DrawerMenuAction.ADD_FOLDER -> showAddToFolderMenu(holder.itemView, appModel)
+                DrawerMenuAction.RENAME -> holder.startRename()
+                DrawerMenuAction.HIDE -> hideDrawerApp(appModel, holder.bindingAdapterPosition)
+                DrawerMenuAction.INFO -> {
+                    openAppInfo(requireContext(), appModel.user, appModel.appPackage)
+                    findNavController().popBackStack(R.id.mainFragment, false)
+                }
+                DrawerMenuAction.UNINSTALL -> {
+                    requireContext().uninstallOrRemove(appModel)
+                    viewModel.getAppList()
+                }
+            }
+        }
+    }
+
+    private fun addDrawerAppToHome(appModel: AppModel) {
+        val pinned = prefs.pinToHome(
+            name = appModel.appLabel,
+            packageName = appModel.appPackage,
+            activityClassName = (appModel as? AppModel.App)?.activityClassName.orEmpty(),
+            user = appModel.user.toString(),
+            isShortcut = appModel is AppModel.PinnedShortcut,
+            shortcutId = homeShortcutId(appModel),
+        )
+        if (pinned) {
+            viewModel.refreshHome(true)
+            requireContext().showToast(getString(R.string.added_to_home_screen))
+        } else {
+            requireContext().showToast(getString(R.string.home_screen_full))
+        }
+    }
+
+    private fun showAddToFolderMenu(anchor: View, appModel: AppModel) {
+        val folderApp = appModel.asHomeFolderApp() ?: return
+        val folders = prefs.homeFolders()
+        val items = folders.map { ActionMenuItem(it.first, it.second.ifEmpty { getString(R.string.folder) }) } +
+            ActionMenuItem(DrawerMenuAction.NEW_FOLDER, getString(R.string.create_folder))
+        anchor.showActionMenu(getString(R.string.add_to_folder), items) { item ->
+            if (item.id == DrawerMenuAction.NEW_FOLDER) {
+                if (prefs.createFolderWithApp(getString(R.string.folder), folderApp)) {
+                    viewModel.refreshHome(true)
+                    requireContext().showToast(getString(R.string.added_to_folder))
+                } else {
+                    requireContext().showToast(getString(R.string.home_screen_full))
+                }
+            } else {
+                prefs.addAppToFolder(item.id, folderApp)
+                viewModel.refreshHome(true)
+                requireContext().showToast(getString(R.string.added_to_folder))
+            }
+        }
+    }
+
+    private fun hideDrawerApp(appModel: AppModel, position: Int) {
+        if (!hideOrShowApp(requireContext(), prefs, appModel, showHidden = flag == Constants.FLAG_HIDDEN_APPS)) return
+        if (position in adapter.appFilteredList.indices) {
+            adapter.appFilteredList.removeAt(position)
+            adapter.notifyItemRemoved(position)
+            adapter.appsList.remove(appModel)
+        }
+        if (prefs.hiddenApps.isEmpty() && flag == Constants.FLAG_HIDDEN_APPS)
+            closeDrawer()
+        if (prefs.firstHide && flag != Constants.FLAG_HIDDEN_APPS) {
+            binding.search.hideKeyboard()
+            prefs.firstHide = false
+            viewModel.showDialog.postValue(Constants.Dialog.HIDDEN)
+            findNavController().navigate(R.id.action_appListFragment_to_settingsFragment2)
+        }
+        viewModel.getAppList()
+        viewModel.getHiddenApps()
+    }
+
     private fun initClickListeners() {
         binding.appRename.setOnClickListener {
             val name = binding.search.query.toString().trim()
@@ -457,4 +571,16 @@ class AppDrawerFragment : BaseFragment() {
         searchTextView = null
         _binding = null
     }
+}
+
+private object DrawerMenuAction {
+    const val OPEN = 1
+    const val ADD_HOME = 2
+    const val REMOVE_HOME = 3
+    const val ADD_FOLDER = 4
+    const val RENAME = 5
+    const val HIDE = 6
+    const val INFO = 7
+    const val UNINSTALL = 8
+    const val NEW_FOLDER = 100
 }

@@ -156,7 +156,7 @@
     <string name="backup_restored">Sikkerhedskopi gendannet</string>
     <string name="backup_saved">Sikkerhedskopi gemt</string>
     <string name="backup_settings">Sikkerhedskopiér indstillinger</string>
-    <string name="change_app">Skift / omdøb</string>
+    <string name="change_app">Skift app</string>
     <string name="clock_12h">12-timers</string>
     <string name="clock_24h">24-timers</string>
     <string name="clock_format">Urformat</string>
@@ -255,4 +255,15 @@
     <string name="move_item_out">Flyt element ud</string>
     <string name="ungroup_folder">Flyt alle ud</string>
     <string name="search_apps">Søg efter apps</string>
+    <string name="open_app">Åbn</string>
+    <string name="add_to_home_screen">Føj til startskærm</string>
+    <string name="remove_from_home_screen">Fjern fra startskærm</string>
+    <string name="added_to_home_screen">Føjet til startskærm</string>
+    <string name="removed_from_home_screen">Fjernet fra startskærm</string>
+    <string name="home_screen_full">Startskærmen er fuld</string>
+    <string name="remove_shortcut">Fjern genvej</string>
+    <string name="rename_folder">Omdøb mappe</string>
+    <string name="added_to_folder">Føjet til mappe</string>
+    <string name="create_folder">Ny mappe</string>
+    <string name="app_hidden">App skjult</string>
 </resources>

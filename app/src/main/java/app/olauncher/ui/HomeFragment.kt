@@ -34,21 +34,26 @@ import app.olauncher.data.AppModel
 import app.olauncher.data.Constants
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.FragmentHomeBinding
+import app.olauncher.helper.ActionMenuItem
 import app.olauncher.helper.appUsagePermissionGranted
 import app.olauncher.helper.dpToPx
 import app.olauncher.helper.expandNotificationDrawer
 import app.olauncher.helper.getChangedAppTheme
 import app.olauncher.helper.getUserHandleFromString
+import app.olauncher.helper.hideOrShowApp
 import app.olauncher.helper.isPackageInstalled
 import app.olauncher.helper.openAlarmApp
+import app.olauncher.helper.openAppInfo
 import app.olauncher.helper.openCalendar
 import app.olauncher.helper.openCameraApp
 import app.olauncher.helper.openDialerApp
 import app.olauncher.helper.openGoogleSearch
 import app.olauncher.helper.setPlainWallpaperByTheme
 import app.olauncher.helper.fixTouchOffsetAfterShow
+import app.olauncher.helper.showActionMenu
 import app.olauncher.helper.showPopupMenu
 import app.olauncher.helper.showToast
+import app.olauncher.helper.uninstallOrRemove
 import app.olauncher.helper.WeatherData
 import app.olauncher.helper.WeatherHelper
 import kotlinx.coroutines.launch
@@ -792,7 +797,7 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
 
     private fun onHomeAppLongClicked(anchor: View, location: Int) {
         if (isEditMode) {
-            showEditAppMenu(anchor, location)
+            showHomeItemMenu(anchor, location)
             return
         }
         val hasApp = prefs.getAppName(location).isNotEmpty()
@@ -801,74 +806,76 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
             showAppList(homeAppFlag(location), false, true)
             return
         }
-        anchor.showPopupMenu(
-            configure = { menu ->
-                menu.add(android.view.Menu.NONE, 5, 0, R.string.edit_home_apps)
-                if (isFolder) {
-                    menu.add(android.view.Menu.NONE, 2, 1, R.string.edit_folder)
-                    menu.add(android.view.Menu.NONE, 6, 2, R.string.move_item_out)
-                    menu.add(android.view.Menu.NONE, 7, 3, R.string.ungroup_folder)
-                } else {
-                    menu.add(android.view.Menu.NONE, 1, 1, R.string.change_app)
-                    menu.add(android.view.Menu.NONE, 2, 2, R.string.move_to_folder)
-                }
-                menu.add(android.view.Menu.NONE, 4, 4, R.string.remove)
-            }
-        ) { item ->
-            when (item.itemId) {
-                1 -> showAppList(homeAppFlag(location), hasApp, true)
-                2 -> if (isFolder) {
-                    promptFolderNameAndPickApps(location, prefs.getAppName(location), prefs.getFolderApps(location))
-                } else {
-                    showMoveToFolderDialog(location)
-                }
-                4 -> removeHomeApp(location)
-                5 -> {
+        showHomeItemMenu(anchor, location)
+    }
+
+    private fun showEditAppMenu(anchor: View, location: Int) = showHomeItemMenu(anchor, location)
+
+    private fun showHomeItemMenu(anchor: View, location: Int) {
+        val isFolder = prefs.isFolder(location)
+        val title = if (isFolder) {
+            prefs.getAppName(location).ifEmpty { getString(R.string.folder) }
+        } else {
+            prefs.getAppName(location)
+        }
+        val total = (1..12).count { prefs.isHomeSlotPopulated(it) }
+        val items = mutableListOf<ActionMenuItem>()
+        fun add(id: Int, res: Int, destructive: Boolean = false) {
+            items.add(ActionMenuItem(id, getString(res), destructive))
+        }
+
+        if (isEditMode) {
+            if (location > 1) add(HomeMenuAction.MOVE_UP, R.string.move_up)
+            if (location < total) add(HomeMenuAction.MOVE_DOWN, R.string.move_down)
+        }
+        if (isFolder) {
+            add(HomeMenuAction.EDIT_FOLDER, R.string.edit_folder)
+            add(HomeMenuAction.RENAME, R.string.rename_folder)
+            add(HomeMenuAction.MOVE_ITEM_OUT, R.string.move_item_out)
+            add(HomeMenuAction.UNGROUP, R.string.ungroup_folder)
+            add(HomeMenuAction.REMOVE_HOME, R.string.remove_from_home_screen, destructive = true)
+        } else {
+            add(HomeMenuAction.OPEN, R.string.open_app)
+            add(HomeMenuAction.RENAME, R.string.rename)
+            add(HomeMenuAction.CHANGE, R.string.change_app)
+            add(HomeMenuAction.MOVE_TO_FOLDER, R.string.move_to_folder)
+            add(HomeMenuAction.INFO, R.string.info)
+            if (!prefs.getIsShortcut(location)) add(HomeMenuAction.HIDE, R.string.hide)
+            add(HomeMenuAction.REMOVE_HOME, R.string.remove_from_home_screen, destructive = true)
+            add(
+                HomeMenuAction.UNINSTALL,
+                if (prefs.getIsShortcut(location)) R.string.remove_shortcut else R.string.delete,
+                destructive = true,
+            )
+        }
+        if (!isEditMode) add(HomeMenuAction.EDIT_HOME, R.string.edit_home_apps)
+
+        anchor.showActionMenu(title, items) { item ->
+            when (item.id) {
+                HomeMenuAction.OPEN -> homeAppClicked(location)
+                HomeMenuAction.RENAME -> if (isFolder) promptRenameFolder(location) else promptRenameHomeApp(location)
+                HomeMenuAction.CHANGE -> showAppList(homeAppFlag(location), true, true)
+                HomeMenuAction.MOVE_TO_FOLDER -> showMoveToFolderDialog(location)
+                HomeMenuAction.INFO -> openHomeAppInfo(location)
+                HomeMenuAction.HIDE -> hideHomeApp(location)
+                HomeMenuAction.REMOVE_HOME -> removeHomeApp(location)
+                HomeMenuAction.UNINSTALL -> uninstallHomeApp(location)
+                HomeMenuAction.EDIT_HOME -> {
                     isEditMode = true
                     populateHomeScreen(true)
                 }
-                6 -> showMoveItemOutMenu(anchor, location)
-                7 -> moveAllOutOfFolder(location)
-            }
-        }
-    }
-
-    private fun showEditAppMenu(anchor: View, location: Int) {
-        val total = (1..12).count { prefs.isHomeSlotPopulated(it) }
-        val isFolder = prefs.isFolder(location)
-        anchor.showPopupMenu(
-            configure = { menu ->
-                if (location > 1) menu.add(android.view.Menu.NONE, 1, 0, R.string.move_up)
-                if (location < total) menu.add(android.view.Menu.NONE, 2, 1, R.string.move_down)
-                if (isFolder) {
-                    menu.add(android.view.Menu.NONE, 4, 2, R.string.edit_folder)
-                    menu.add(android.view.Menu.NONE, 7, 3, R.string.move_item_out)
-                    menu.add(android.view.Menu.NONE, 8, 4, R.string.ungroup_folder)
-                } else {
-                    menu.add(android.view.Menu.NONE, 3, 2, R.string.change_app)
-                    menu.add(android.view.Menu.NONE, 4, 3, R.string.move_to_folder)
-                }
-                menu.add(android.view.Menu.NONE, 6, 5, R.string.remove)
-            }
-        ) { item ->
-            when (item.itemId) {
-                1 -> {
+                HomeMenuAction.EDIT_FOLDER ->
+                    promptFolderNameAndPickApps(location, prefs.getAppName(location), prefs.getFolderApps(location))
+                HomeMenuAction.MOVE_ITEM_OUT -> showMoveItemOutMenu(anchor, location)
+                HomeMenuAction.UNGROUP -> moveAllOutOfFolder(location)
+                HomeMenuAction.MOVE_UP -> {
                     prefs.swapHomeApps(location, location - 1)
                     populateHomeScreen(true)
                 }
-                2 -> {
+                HomeMenuAction.MOVE_DOWN -> {
                     prefs.swapHomeApps(location, location + 1)
                     populateHomeScreen(true)
                 }
-                3 -> showAppList(homeAppFlag(location), true, true)
-                4 -> if (isFolder) {
-                    promptFolderNameAndPickApps(location, prefs.getAppName(location), prefs.getFolderApps(location))
-                } else {
-                    showMoveToFolderDialog(location)
-                }
-                6 -> removeHomeApp(location)
-                7 -> showMoveItemOutMenu(anchor, location)
-                8 -> moveAllOutOfFolder(location)
             }
         }
     }
@@ -876,15 +883,12 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
     private fun showMoveItemOutMenu(anchor: View, location: Int) {
         val folderApps = prefs.getFolderApps(location)
         if (folderApps.isEmpty()) return
-        anchor.showPopupMenu(
-            configure = { menu ->
-                folderApps.forEachIndexed { index, app ->
-                    menu.add(android.view.Menu.NONE, index, index, app.name)
-                }
-            }
+        anchor.showActionMenu(
+            title = prefs.getAppName(location).ifEmpty { getString(R.string.folder) },
+            items = folderApps.mapIndexed { index, app -> ActionMenuItem(index, app.name) },
         ) { item ->
             val targetSlot = prefs.nextFreeHomeAppSlot()
-            val moved = folderApps.removeAt(item.itemId)
+            val moved = folderApps.removeAt(item.id)
             if (targetSlot != null) {
                 prefs.setAppName(targetSlot, moved.name)
                 prefs.setAppPackage(targetSlot, moved.appPackage)
@@ -1107,6 +1111,112 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         prefs.clearHomeApp(location)
         prefs.compactHomeApps()
         populateHomeScreen(true)
+        requireContext().showToast(getString(R.string.removed_from_home_screen))
+    }
+
+    private fun promptRenameFolder(location: Int) {
+        promptRename(prefs.getAppName(location).ifEmpty { getString(R.string.folder) }) { name ->
+            prefs.setAppName(location, name)
+            populateHomeScreen(true)
+        }
+    }
+
+    private fun promptRenameHomeApp(location: Int) {
+        promptRename(prefs.getAppName(location)) { name ->
+            val identifier = if (prefs.getIsShortcut(location)) {
+                app.olauncher.data.shortcutIdentity(
+                    prefs.getAppPackage(location),
+                    prefs.getShortcutId(location),
+                    prefs.getAppUser(location),
+                )
+            } else {
+                prefs.getAppPackage(location)
+            }
+            prefs.setAppRenameLabel(identifier, name)
+            prefs.applyRenameToHome(
+                prefs.getAppPackage(location),
+                prefs.getAppUser(location),
+                name,
+                if (prefs.getIsShortcut(location)) prefs.getShortcutId(location) else "",
+            )
+            viewModel.getAppList()
+            populateHomeScreen(true)
+        }
+    }
+
+    private fun promptRename(current: String, onSave: (String) -> Unit) {
+        val input = android.widget.EditText(requireContext()).apply {
+            setText(current)
+            setSingleLine()
+            setSelectAllOnFocus(true)
+            val pad = 20.dpToPx()
+            setPadding(pad, pad, pad, pad)
+        }
+        androidx.appcompat.app.AlertDialog.Builder(requireContext())
+            .setTitle(R.string.rename)
+            .setView(input)
+            .setPositiveButton(R.string.save) { _, _ ->
+                val name = input.text.toString().trim()
+                if (name.isNotEmpty()) onSave(name)
+            }
+            .setNegativeButton(R.string.close, null)
+            .show()
+            .fixTouchOffsetAfterShow()
+    }
+
+    private fun openHomeAppInfo(location: Int) {
+        openAppInfo(
+            requireContext(),
+            getUserHandleFromString(requireContext(), prefs.getAppUser(location)),
+            prefs.getAppPackage(location),
+        )
+    }
+
+    private fun hideHomeApp(location: Int) {
+        val appModel = homeAppModel(location) ?: return
+        if (!hideOrShowApp(requireContext(), prefs, appModel, showHidden = false)) return
+        viewModel.getAppList()
+        viewModel.getHiddenApps()
+        requireContext().showToast(getString(R.string.app_hidden))
+        if (prefs.firstHide) {
+            prefs.firstHide = false
+            viewModel.showDialog.postValue(Constants.Dialog.HIDDEN)
+            findNavController().navigate(R.id.action_mainFragment_to_settingsFragment)
+        }
+    }
+
+    private fun uninstallHomeApp(location: Int) {
+        val appModel = homeAppModel(location) ?: return
+        requireContext().uninstallOrRemove(appModel)
+        if (appModel is AppModel.PinnedShortcut) {
+            removeHomeApp(location)
+            viewModel.getAppList()
+        }
+    }
+
+    private fun homeAppModel(location: Int): AppModel? {
+        val packageName = prefs.getAppPackage(location)
+        if (packageName.isBlank()) return null
+        val user = getUserHandleFromString(requireContext(), prefs.getAppUser(location))
+        return if (prefs.getIsShortcut(location)) {
+            AppModel.PinnedShortcut(
+                shortcutId = prefs.getShortcutId(location),
+                appLabel = prefs.getAppName(location),
+                user = user,
+                key = null,
+                appPackage = packageName,
+                isNew = false,
+            )
+        } else {
+            AppModel.App(
+                appLabel = prefs.getAppName(location),
+                key = null,
+                appPackage = packageName,
+                activityClassName = prefs.getAppActivityClassName(location),
+                isNew = false,
+                user = user,
+            )
+        }
     }
 
     private fun showRemoveFromFolderMenu(anchor: View, location: Int) {
@@ -1146,15 +1256,21 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         }
         val folderApps = prefs.getFolderApps(location)
         if (folderApps.isNotEmpty()) {
-            homeAppView(location).showPopupMenu(
-                configure = { menu ->
-                    folderApps.forEachIndexed { index, app ->
-                        menu.add(android.view.Menu.NONE, index, index, app.name)
-                    }
-                }
+            val items = folderApps.mapIndexed { index, app -> ActionMenuItem(index, app.name) } +
+                ActionMenuItem(-1, getString(R.string.edit_folder))
+            homeAppView(location).showActionMenu(
+                title = prefs.getAppName(location).ifEmpty { getString(R.string.folder) },
+                items = items,
+                onItemLongClick = { item ->
+                    if (item.id in folderApps.indices) showFolderAppMenu(location, item.id)
+                },
             ) { item ->
-                val app = folderApps[item.itemId]
-                launchApp(app.name, app.appPackage, app.activityClassName, app.user)
+                if (item.id < 0) {
+                    promptFolderNameAndPickApps(location, prefs.getAppName(location), prefs.getFolderApps(location))
+                } else {
+                    val app = folderApps[item.id]
+                    launchApp(app.name, app.appPackage, app.activityClassName, app.user)
+                }
             }
             return
         }
@@ -1376,8 +1492,87 @@ class HomeFragment : BaseFragment(), View.OnClickListener, View.OnLongClickListe
         }
     }
 
+    private fun showFolderAppMenu(location: Int, index: Int) {
+        val folderApps = prefs.getFolderApps(location)
+        val app = folderApps.getOrNull(index) ?: return
+        val appModel = AppModel.App(
+            appLabel = app.name,
+            key = null,
+            appPackage = app.appPackage,
+            activityClassName = app.activityClassName,
+            isNew = false,
+            user = getUserHandleFromString(requireContext(), app.user),
+        )
+        val items = listOf(
+            ActionMenuItem(HomeMenuAction.OPEN, getString(R.string.open_app)),
+            ActionMenuItem(HomeMenuAction.RENAME, getString(R.string.rename)),
+            ActionMenuItem(HomeMenuAction.INFO, getString(R.string.info)),
+            ActionMenuItem(HomeMenuAction.HIDE, getString(R.string.hide)),
+            ActionMenuItem(HomeMenuAction.MOVE_ITEM_OUT, getString(R.string.move_item_out)),
+            ActionMenuItem(HomeMenuAction.REMOVE_HOME, getString(R.string.remove_from_folder), destructive = true),
+            ActionMenuItem(HomeMenuAction.UNINSTALL, getString(R.string.delete), destructive = true),
+        )
+        homeAppView(location).showActionMenu(app.name, items) { item ->
+            when (item.id) {
+                HomeMenuAction.OPEN -> launchApp(app.name, app.appPackage, app.activityClassName, app.user)
+                HomeMenuAction.RENAME -> promptRename(app.name) { name ->
+                    prefs.setAppRenameLabel(app.appPackage, name)
+                    prefs.applyRenameToHome(app.appPackage, app.user, name)
+                    viewModel.getAppList()
+                    populateHomeScreen(true)
+                }
+                HomeMenuAction.INFO -> openAppInfo(requireContext(), appModel.user, app.appPackage)
+                HomeMenuAction.HIDE -> {
+                    if (hideOrShowApp(requireContext(), prefs, appModel, showHidden = false)) {
+                        viewModel.getAppList()
+                        viewModel.getHiddenApps()
+                        requireContext().showToast(getString(R.string.app_hidden))
+                    }
+                }
+                HomeMenuAction.MOVE_ITEM_OUT -> showMoveItemOutMenu(homeAppView(location), location)
+                HomeMenuAction.REMOVE_HOME -> {
+                    folderApps.removeAt(index)
+                    when (folderApps.size) {
+                        0 -> removeHomeApp(location)
+                        1 -> {
+                            val only = folderApps.first()
+                            prefs.setFolderApps(location, emptyList())
+                            prefs.setAppName(location, only.name)
+                            prefs.setAppPackage(location, only.appPackage)
+                            prefs.setAppActivityClassName(location, only.activityClassName)
+                            prefs.setAppUser(location, only.user)
+                            populateHomeScreen(true)
+                        }
+                        else -> {
+                            prefs.setFolderApps(location, folderApps)
+                            populateHomeScreen(true)
+                        }
+                    }
+                }
+                HomeMenuAction.UNINSTALL -> requireContext().uninstallOrRemove(appModel)
+            }
+        }
+    }
+
     override fun onDestroyView() {
         super.onDestroyView()
         _binding = null
     }
+}
+
+private object HomeMenuAction {
+    const val OPEN = 1
+    const val RENAME = 2
+    const val CHANGE = 3
+    const val MOVE_TO_FOLDER = 4
+    const val INFO = 5
+    const val HIDE = 6
+    const val REMOVE_HOME = 7
+    const val UNINSTALL = 8
+    const val EDIT_HOME = 9
+    const val EDIT_FOLDER = 10
+    const val MOVE_ITEM_OUT = 11
+    const val UNGROUP = 12
+    const val MOVE_UP = 13
+    const val MOVE_DOWN = 14
 }

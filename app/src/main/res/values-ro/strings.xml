@@ -156,7 +156,7 @@
     <string name="backup_restored">Backup restaurat</string>
     <string name="backup_saved">Backup salvat</string>
     <string name="backup_settings">Fă backup la setări</string>
-    <string name="change_app">Schimbă / redenumește</string>
+    <string name="change_app">Schimbă aplicația</string>
     <string name="clock_12h">12 ore</string>
     <string name="clock_24h">24 de ore</string>
     <string name="clock_format">Format oră</string>
@@ -255,4 +255,15 @@
     <string name="move_item_out">Scoate element</string>
     <string name="ungroup_folder">Scoate toate</string>
     <string name="search_apps">Caută aplicații</string>
+    <string name="open_app">Deschide</string>
+    <string name="add_to_home_screen">Adaugă pe ecranul de pornire</string>
+    <string name="remove_from_home_screen">Elimină de pe ecranul de pornire</string>
+    <string name="added_to_home_screen">Adăugat pe ecranul de pornire</string>
+    <string name="removed_from_home_screen">Eliminat de pe ecranul de pornire</string>
+    <string name="home_screen_full">Ecranul de pornire este plin</string>
+    <string name="remove_shortcut">Elimină scurtătura</string>
+    <string name="rename_folder">Redenumește dosarul</string>
+    <string name="added_to_folder">Adăugat în dosar</string>
+    <string name="create_folder">Dosar nou</string>
+    <string name="app_hidden">Aplicație ascunsă</string>
 </resources>

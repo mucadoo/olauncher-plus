@@ -154,7 +154,7 @@
     <string name="backup_restored">Backup ripristinato</string>
     <string name="backup_saved">Backup salvato</string>
     <string name="backup_settings">Backup impostazioni</string>
-    <string name="change_app">Cambia / rinomina</string>
+    <string name="change_app">Cambia app</string>
     <string name="clock_12h">12 ore</string>
     <string name="clock_24h">24 ore</string>
     <string name="clock_format">Formato ora</string>
@@ -253,4 +253,16 @@
     <string name="move_item_out">Sposta elemento fuori</string>
     <string name="ungroup_folder">Sposta tutti fuori</string>
     <string name="search_apps">Cerca app</string>
-</resources><!-- Italian -->
+    <string name="open_app">Apri</string>
+    <string name="add_to_home_screen">Aggiungi alla schermata Home</string>
+    <string name="remove_from_home_screen">Rimuovi dalla schermata Home</string>
+    <string name="added_to_home_screen">Aggiunta alla schermata Home</string>
+    <string name="removed_from_home_screen">Rimossa dalla schermata Home</string>
+    <string name="home_screen_full">La schermata Home è piena</string>
+    <string name="remove_shortcut">Rimuovi scorciatoia</string>
+    <string name="rename_folder">Rinomina cartella</string>
+    <string name="added_to_folder">Aggiunta alla cartella</string>
+    <string name="create_folder">Nuova cartella</string>
+    <string name="app_hidden">App nascosta</string>
+</resources>
+<!-- Italian -->

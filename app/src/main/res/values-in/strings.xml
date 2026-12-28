@@ -155,7 +155,7 @@
     <string name="backup_restored">Pencadangan dipulihkan</string>
     <string name="backup_saved">Pencadangan disimpan</string>
     <string name="backup_settings">Cadangkan pengaturan</string>
-    <string name="change_app">Ubah / ganti nama</string>
+    <string name="change_app">Ganti aplikasi</string>
     <string name="clock_12h">12 jam</string>
     <string name="clock_24h">24 jam</string>
     <string name="clock_format">Format jam</string>
@@ -254,4 +254,16 @@
     <string name="move_item_out">Keluarkan item</string>
     <string name="ungroup_folder">Keluarkan semua</string>
     <string name="search_apps">Cari aplikasi</string>
-</resources><!-- Indonesian -->
+    <string name="open_app">Buka</string>
+    <string name="add_to_home_screen">Tambahkan ke layar utama</string>
+    <string name="remove_from_home_screen">Hapus dari layar utama</string>
+    <string name="added_to_home_screen">Ditambahkan ke layar utama</string>
+    <string name="removed_from_home_screen">Dihapus dari layar utama</string>
+    <string name="home_screen_full">Layar utama penuh</string>
+    <string name="remove_shortcut">Hapus pintasan</string>
+    <string name="rename_folder">Ganti nama folder</string>
+    <string name="added_to_folder">Ditambahkan ke folder</string>
+    <string name="create_folder">Folder baru</string>
+    <string name="app_hidden">Aplikasi disembunyikan</string>
+</resources>
+<!-- Indonesian -->

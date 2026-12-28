@@ -156,7 +156,7 @@
     <string name="backup_restored">Đã khôi phục bản sao lưu</string>
     <string name="backup_saved">Đã lưu bản sao lưu</string>
     <string name="backup_settings">Sao lưu cài đặt</string>
-    <string name="change_app">Đổi / đổi tên</string>
+    <string name="change_app">Đổi ứng dụng</string>
     <string name="clock_12h">12 giờ</string>
     <string name="clock_24h">24 giờ</string>
     <string name="clock_format">Định dạng giờ</string>
@@ -255,4 +255,15 @@
     <string name="move_item_out">Đưa mục ra ngoài</string>
     <string name="ungroup_folder">Đưa tất cả ra ngoài</string>
     <string name="search_apps">Tìm ứng dụng</string>
+    <string name="open_app">Mở</string>
+    <string name="add_to_home_screen">Thêm vào màn hình chính</string>
+    <string name="remove_from_home_screen">Xóa khỏi màn hình chính</string>
+    <string name="added_to_home_screen">Đã thêm vào màn hình chính</string>
+    <string name="removed_from_home_screen">Đã xóa khỏi màn hình chính</string>
+    <string name="home_screen_full">Màn hình chính đã đầy</string>
+    <string name="remove_shortcut">Xóa lối tắt</string>
+    <string name="rename_folder">Đổi tên thư mục</string>
+    <string name="added_to_folder">Đã thêm vào thư mục</string>
+    <string name="create_folder">Thư mục mới</string>
+    <string name="app_hidden">Đã ẩn ứng dụng</string>
 </resources>

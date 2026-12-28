@@ -156,7 +156,7 @@
     <string name="backup_restored">Επαναφορά αντιγράφου</string>
     <string name="backup_saved">Αντίγραφο αποθηκεύτηκε</string>
     <string name="backup_settings">Αντίγραφο ρυθμίσεων</string>
-    <string name="change_app">Αλλαγή / μετονομασία</string>
+    <string name="change_app">Αλλαγή εφαρμογής</string>
     <string name="clock_12h">12ωρη</string>
     <string name="clock_24h">24ωρη</string>
     <string name="clock_format">Μορφή ώρας</string>
@@ -255,4 +255,15 @@
     <string name="move_item_out">Μετακίνηση στοιχείου έξω</string>
     <string name="ungroup_folder">Μετακίνηση όλων έξω</string>
     <string name="search_apps">Αναζήτηση εφαρμογών</string>
+    <string name="open_app">Άνοιγμα</string>
+    <string name="add_to_home_screen">Προσθήκη στην αρχική οθόνη</string>
+    <string name="remove_from_home_screen">Αφαίρεση από την αρχική οθόνη</string>
+    <string name="added_to_home_screen">Προστέθηκε στην αρχική οθόνη</string>
+    <string name="removed_from_home_screen">Αφαιρέθηκε από την αρχική οθόνη</string>
+    <string name="home_screen_full">Η αρχική οθόνη είναι γεμάτη</string>
+    <string name="remove_shortcut">Αφαίρεση συντόμευσης</string>
+    <string name="rename_folder">Μετονομασία φακέλου</string>
+    <string name="added_to_folder">Προστέθηκε στον φάκελο</string>
+    <string name="create_folder">Νέος φάκελος</string>
+    <string name="app_hidden">Η εφαρμογή αποκρύφθηκε</string>
 </resources>

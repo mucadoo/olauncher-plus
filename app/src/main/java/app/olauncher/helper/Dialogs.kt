@@ -8,13 +8,24 @@ import android.view.MenuItem
 import android.view.View
 import android.view.ViewGroup
 import android.view.WindowManager
+import android.widget.BaseAdapter
+import android.widget.TextView
 import androidx.annotation.MenuRes
 import androidx.annotation.StringRes
 import androidx.appcompat.app.AlertDialog
+import androidx.appcompat.widget.ListPopupWindow
 import androidx.appcompat.widget.PopupMenu
+import androidx.core.content.ContextCompat
 import androidx.core.view.isVisible
+import app.olauncher.R
 import app.olauncher.data.Prefs
 import app.olauncher.databinding.DialogBaseBinding
+
+data class ActionMenuItem(
+    val id: Int,
+    val title: String,
+    val destructive: Boolean = false,
+)
 
 /**
  * Shows a popup menu hanging off the end edge of this view.
@@ -22,6 +33,7 @@ import app.olauncher.databinding.DialogBaseBinding
  */
 fun View.showPopupMenu(
     @MenuRes menuRes: Int = 0,
+    title: CharSequence? = null,
     configure: (Menu) -> Unit = {},
     onItemClick: (MenuItem) -> Unit,
 ): PopupMenu {
@@ -33,38 +45,13 @@ fun View.showPopupMenu(
         .filter { it.isVisible }
     // Long lists use ListPopupWindow (anchored to this view) so translucent
     // status/nav bars can't shift dialog touch targets off by one row.
-    if (visibleItems.size > 2) {
-        val labels = visibleItems.map { it.title?.toString().orEmpty() }
-        val listPopup = androidx.appcompat.widget.ListPopupWindow(context).apply {
-            anchorView = this@showPopupMenu
-            isModal = true
-            setAdapter(
-                android.widget.ArrayAdapter(
-                    context,
-                    android.R.layout.simple_list_item_1,
-                    labels
-                )
-            )
-            width = androidx.appcompat.widget.ListPopupWindow.WRAP_CONTENT
-            val maxHeight = (context.resources.displayMetrics.heightPixels * 0.6f).toInt()
-            height = androidx.appcompat.widget.ListPopupWindow.WRAP_CONTENT
-            setContentWidth(
-                (labels.maxOfOrNull { it.length } ?: 12)
-                    .coerceAtLeast(12)
-                    .let { (it * 14 * context.resources.displayMetrics.density).toInt() }
-                    .coerceIn(
-                        (160 * context.resources.displayMetrics.density).toInt(),
-                        context.resources.displayMetrics.widthPixels - (32 * context.resources.displayMetrics.density).toInt()
-                    )
-            )
-            // Cap height after measuring by using a fixed max when list is long.
-            if (visibleItems.size > 8) height = maxHeight
-            setOnItemClickListener { _, _, position, _ ->
-                dismiss()
-                onItemClick(visibleItems[position])
-            }
+    if (visibleItems.size > 2 || !title.isNullOrBlank()) {
+        showActionMenu(
+            title = title?.toString(),
+            items = visibleItems.map { ActionMenuItem(it.itemId, it.title?.toString().orEmpty()) },
+        ) { item ->
+            visibleItems.firstOrNull { it.itemId == item.id }?.let(onItemClick)
         }
-        listPopup.show()
         return popup
     }
     popup.setOnMenuItemClickListener { item ->
@@ -73,6 +60,97 @@ fun View.showPopupMenu(
     }
     popup.show()
     return popup
+}
+
+fun View.showActionMenu(
+    title: String? = null,
+    items: List<ActionMenuItem>,
+    onItemLongClick: ((ActionMenuItem) -> Unit)? = null,
+    onItemClick: (ActionMenuItem) -> Unit,
+) {
+    if (items.isEmpty()) return
+    val originalScaleX = scaleX
+    val originalScaleY = scaleY
+    animate().scaleX(1.04f).scaleY(1.04f).setDuration(90).start()
+
+    val labels = buildList {
+        if (!title.isNullOrBlank()) add(title)
+        addAll(items.map { it.title })
+    }
+    val density = context.resources.displayMetrics.density
+    val listPopup = ListPopupWindow(context).apply {
+        anchorView = this@showActionMenu
+        isModal = true
+        setBackgroundDrawable(ContextCompat.getDrawable(context, R.drawable.bg_action_menu))
+        setAdapter(ActionMenuAdapter(context, title, items))
+        width = ListPopupWindow.WRAP_CONTENT
+        height = ListPopupWindow.WRAP_CONTENT
+        setDropDownGravity(Gravity.END)
+        setContentWidth(
+            (labels.maxOfOrNull { it.length } ?: 12)
+                .coerceAtLeast(12)
+                .let { (it * 12 * density).toInt() }
+                .coerceIn(
+                    (240 * density).toInt(),
+                    context.resources.displayMetrics.widthPixels - (32 * density).toInt()
+                )
+        )
+        val maxHeight = (context.resources.displayMetrics.heightPixels * 0.62f).toInt()
+        if (items.size > 7) height = maxHeight
+        setOnItemClickListener { _, _, position, _ ->
+            val item = items.getOrNull(actionMenuItemIndex(title, position)) ?: return@setOnItemClickListener
+            dismiss()
+            onItemClick(item)
+        }
+        setOnDismissListener {
+            this@showActionMenu.animate().scaleX(originalScaleX).scaleY(originalScaleY).setDuration(90).start()
+        }
+    }
+    listPopup.show()
+    if (onItemLongClick != null) {
+        listPopup.listView?.setOnItemLongClickListener { _, _, position, _ ->
+            val item = items.getOrNull(actionMenuItemIndex(title, position)) ?: return@setOnItemLongClickListener false
+            listPopup.dismiss()
+            onItemLongClick(item)
+            true
+        }
+    }
+}
+
+private fun actionMenuItemIndex(title: String?, position: Int): Int =
+    if (title.isNullOrBlank()) position else position - 1
+
+private class ActionMenuAdapter(
+    private val context: Context,
+    private val title: String?,
+    private val items: List<ActionMenuItem>,
+) : BaseAdapter() {
+    private val hasTitle = !title.isNullOrBlank()
+
+    override fun getCount(): Int = items.size + if (hasTitle) 1 else 0
+    override fun getItem(position: Int): Any =
+        if (hasTitle && position == 0) title.orEmpty() else items[actionMenuItemIndex(title, position)]
+    override fun getItemId(position: Int): Long = position.toLong()
+    override fun getViewTypeCount(): Int = 2
+    override fun getItemViewType(position: Int): Int = if (hasTitle && position == 0) 0 else 1
+    override fun isEnabled(position: Int): Boolean = !(hasTitle && position == 0)
+
+    override fun getView(position: Int, convertView: View?, parent: ViewGroup): View {
+        val inflater = LayoutInflater.from(context)
+        return if (getItemViewType(position) == 0) {
+            val view = convertView ?: inflater.inflate(R.layout.item_action_menu_title, parent, false)
+            (view as TextView).text = title
+            view
+        } else {
+            val view = convertView ?: inflater.inflate(R.layout.item_action_menu, parent, false)
+            val item = items[actionMenuItemIndex(title, position)]
+            (view as TextView).apply {
+                text = item.title
+                alpha = if (item.destructive) 0.72f else 1f
+            }
+            view
+        }
+    }
 }
 
 /** Clears translucent/fullscreen flags that cause dialog list taps to hit the wrong row. */

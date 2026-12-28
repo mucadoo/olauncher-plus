@@ -158,7 +158,7 @@
     <string name="backup_restored">پشتیبان بازیابی شد</string>
     <string name="backup_saved">پشتیبان ذخیره شد</string>
     <string name="backup_settings">پشتیبان‌گیری از تنظیمات</string>
-    <string name="change_app">تغییر / تغییر نام</string>
+    <string name="change_app">تغییر برنامه</string>
     <string name="clock_12h">۱۲ ساعته</string>
     <string name="clock_24h">۲۴ ساعته</string>
     <string name="clock_format">قالب ساعت</string>
@@ -254,4 +254,15 @@
     <string name="move_item_out">خارج کردن مورد</string>
     <string name="ungroup_folder">خارج کردن همه</string>
     <string name="search_apps">جستجوی برنامه‌ها</string>
+    <string name="open_app">باز کردن</string>
+    <string name="add_to_home_screen">افزودن به صفحه اصلی</string>
+    <string name="remove_from_home_screen">حذف از صفحه اصلی</string>
+    <string name="added_to_home_screen">به صفحه اصلی افزوده شد</string>
+    <string name="removed_from_home_screen">از صفحه اصلی حذف شد</string>
+    <string name="home_screen_full">صفحه اصلی پر است</string>
+    <string name="remove_shortcut">حذف میانبر</string>
+    <string name="rename_folder">تغییر نام پوشه</string>
+    <string name="added_to_folder">به پوشه افزوده شد</string>
+    <string name="create_folder">پوشه جدید</string>
+    <string name="app_hidden">برنامه پنهان شد</string>
 </resources>

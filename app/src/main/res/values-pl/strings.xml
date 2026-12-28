@@ -155,7 +155,7 @@
     <string name="backup_restored">Kopia zapasowa przywrócona</string>
     <string name="backup_saved">Kopia zapasowa zapisana</string>
     <string name="backup_settings">Utwórz kopię ustawień</string>
-    <string name="change_app">Zmień / zmień nazwę</string>
+    <string name="change_app">Zmień aplikację</string>
     <string name="clock_12h">12-godzinny</string>
     <string name="clock_24h">24-godzinny</string>
     <string name="clock_format">Format zegara</string>
@@ -254,4 +254,16 @@
     <string name="move_item_out">Wyjmij element</string>
     <string name="ungroup_folder">Wyjmij wszystkie</string>
     <string name="search_apps">Szukaj aplikacji</string>
-</resources><!-- Polish -->
+    <string name="open_app">Otwórz</string>
+    <string name="add_to_home_screen">Dodaj do ekranu głównego</string>
+    <string name="remove_from_home_screen">Usuń z ekranu głównego</string>
+    <string name="added_to_home_screen">Dodano do ekranu głównego</string>
+    <string name="removed_from_home_screen">Usunięto z ekranu głównego</string>
+    <string name="home_screen_full">Ekran główny jest pełny</string>
+    <string name="remove_shortcut">Usuń skrót</string>
+    <string name="rename_folder">Zmień nazwę folderu</string>
+    <string name="added_to_folder">Dodano do folderu</string>
+    <string name="create_folder">Nowy folder</string>
+    <string name="app_hidden">Aplikacja ukryta</string>
+</resources>
+<!-- Polish -->

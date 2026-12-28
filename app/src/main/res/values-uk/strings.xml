@@ -155,7 +155,7 @@
     <string name="backup_restored">Резервну копію відновлено</string>
     <string name="backup_saved">Резервну копію збережено</string>
     <string name="backup_settings">Резервне копіювання налаштувань</string>
-    <string name="change_app">Змінити / перейменувати</string>
+    <string name="change_app">Змінити застосунок</string>
     <string name="clock_12h">12-годинний</string>
     <string name="clock_24h">24-годинний</string>
     <string name="clock_format">Формат часу</string>
@@ -254,4 +254,16 @@
     <string name="move_item_out">Винести елемент</string>
     <string name="ungroup_folder">Винести всі</string>
     <string name="search_apps">Пошук застосунків</string>
-</resources><!-- Ukrainian -->
+    <string name="open_app">Відкрити</string>
+    <string name="add_to_home_screen">Додати на головний екран</string>
+    <string name="remove_from_home_screen">Прибрати з головного екрана</string>
+    <string name="added_to_home_screen">Додано на головний екран</string>
+    <string name="removed_from_home_screen">Прибрано з головного екрана</string>
+    <string name="home_screen_full">Головний екран заповнений</string>
+    <string name="remove_shortcut">Видалити ярлик</string>
+    <string name="rename_folder">Перейменувати папку</string>
+    <string name="added_to_folder">Додано до папки</string>
+    <string name="create_folder">Нова папка</string>
+    <string name="app_hidden">Застосунок приховано</string>
+</resources>
+<!-- Ukrainian -->

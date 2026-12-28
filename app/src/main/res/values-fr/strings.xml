@@ -154,7 +154,7 @@
     <string name="backup_restored">Sauvegarde restaurée</string>
     <string name="backup_saved">Sauvegarde enregistrée</string>
     <string name="backup_settings">Sauvegarder les paramètres</string>
-    <string name="change_app">Modifier / renommer</string>
+    <string name="change_app">Changer d’application</string>
     <string name="clock_12h">12 h</string>
     <string name="clock_24h">24 h</string>
     <string name="clock_format">Format de l’heure</string>
@@ -253,4 +253,16 @@
     <string name="move_item_out">Sortir un élément</string>
     <string name="ungroup_folder">Tout sortir</string>
     <string name="search_apps">Rechercher des applications</string>
-</resources><!-- French -->
+    <string name="open_app">Ouvrir</string>
+    <string name="add_to_home_screen">Ajouter à l’écran d’accueil</string>
+    <string name="remove_from_home_screen">Retirer de l’écran d’accueil</string>
+    <string name="added_to_home_screen">Ajoutée à l’écran d’accueil</string>
+    <string name="removed_from_home_screen">Retirée de l’écran d’accueil</string>
+    <string name="home_screen_full">L’écran d’accueil est plein</string>
+    <string name="remove_shortcut">Supprimer le raccourci</string>
+    <string name="rename_folder">Renommer le dossier</string>
+    <string name="added_to_folder">Ajoutée au dossier</string>
+    <string name="create_folder">Nouveau dossier</string>
+    <string name="app_hidden">Application masquée</string>
+</resources>
+<!-- French -->

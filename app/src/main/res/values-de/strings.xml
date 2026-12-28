@@ -155,7 +155,7 @@
     <string name="backup_restored">Sicherung wiederhergestellt</string>
     <string name="backup_saved">Sicherung gespeichert</string>
     <string name="backup_settings">Einstellungen sichern</string>
-    <string name="change_app">Ändern / umbenennen</string>
+    <string name="change_app">App ändern</string>
     <string name="clock_12h">12-Stunden</string>
     <string name="clock_24h">24-Stunden</string>
     <string name="clock_format">Uhrzeitformat</string>
@@ -254,4 +254,15 @@
     <string name="move_item_out">Element herausnehmen</string>
     <string name="ungroup_folder">Alle herausnehmen</string>
     <string name="search_apps">Apps suchen</string>
+    <string name="open_app">Öffnen</string>
+    <string name="add_to_home_screen">Zum Startbildschirm hinzufügen</string>
+    <string name="remove_from_home_screen">Vom Startbildschirm entfernen</string>
+    <string name="added_to_home_screen">Zum Startbildschirm hinzugefügt</string>
+    <string name="removed_from_home_screen">Vom Startbildschirm entfernt</string>
+    <string name="home_screen_full">Startbildschirm ist voll</string>
+    <string name="remove_shortcut">Verknüpfung entfernen</string>
+    <string name="rename_folder">Ordner umbenennen</string>
+    <string name="added_to_folder">Zum Ordner hinzugefügt</string>
+    <string name="create_folder">Neuer Ordner</string>
+    <string name="app_hidden">App ausgeblendet</string>
 </resources>

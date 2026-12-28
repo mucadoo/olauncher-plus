@@ -156,7 +156,7 @@
     <string name="backup_restored">Varmuuskopio palautettu</string>
     <string name="backup_saved">Varmuuskopio tallennettu</string>
     <string name="backup_settings">Varmuuskopioi asetukset</string>
-    <string name="change_app">Vaihda / nimeä uudelleen</string>
+    <string name="change_app">Vaihda sovellus</string>
     <string name="clock_12h">12 tunnin</string>
     <string name="clock_24h">24 tunnin</string>
     <string name="clock_format">Kellonaika</string>
@@ -255,4 +255,15 @@
     <string name="move_item_out">Siirrä kohde ulos</string>
     <string name="ungroup_folder">Siirrä kaikki ulos</string>
     <string name="search_apps">Hae sovelluksia</string>
+    <string name="open_app">Avaa</string>
+    <string name="add_to_home_screen">Lisää aloitusnäyttöön</string>
+    <string name="remove_from_home_screen">Poista aloitusnäytöstä</string>
+    <string name="added_to_home_screen">Lisätty aloitusnäyttöön</string>
+    <string name="removed_from_home_screen">Poistettu aloitusnäytöstä</string>
+    <string name="home_screen_full">Aloitusnäyttö on täynnä</string>
+    <string name="remove_shortcut">Poista pikakuvake</string>
+    <string name="rename_folder">Nimeä kansio uudelleen</string>
+    <string name="added_to_folder">Lisätty kansioon</string>
+    <string name="create_folder">Uusi kansio</string>
+    <string name="app_hidden">Sovellus piilotettu</string>
 </resources>

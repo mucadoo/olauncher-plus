@@ -156,7 +156,7 @@
     <string name="backup_restored">Sikkerhetskopi gjenopprettet</string>
     <string name="backup_saved">Sikkerhetskopi lagret</string>
     <string name="backup_settings">Sikkerhetskopier innstillinger</string>
-    <string name="change_app">Endre / gi nytt navn</string>
+    <string name="change_app">Bytt app</string>
     <string name="clock_12h">12-timers</string>
     <string name="clock_24h">24-timers</string>
     <string name="clock_format">Klokkeformat</string>
@@ -255,4 +255,15 @@
     <string name="move_item_out">Flytt element ut</string>
     <string name="ungroup_folder">Flytt alle ut</string>
     <string name="search_apps">Søk etter apper</string>
+    <string name="open_app">Åpne</string>
+    <string name="add_to_home_screen">Legg til på startskjermen</string>
+    <string name="remove_from_home_screen">Fjern fra startskjermen</string>
+    <string name="added_to_home_screen">Lagt til på startskjermen</string>
+    <string name="removed_from_home_screen">Fjernet fra startskjermen</string>
+    <string name="home_screen_full">Startskjermen er full</string>
+    <string name="remove_shortcut">Fjern snarvei</string>
+    <string name="rename_folder">Gi mappen nytt navn</string>
+    <string name="added_to_folder">Lagt til i mappen</string>
+    <string name="create_folder">Ny mappe</string>
+    <string name="app_hidden">App skjult</string>
 </resources>

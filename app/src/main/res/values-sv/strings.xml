@@ -156,7 +156,7 @@
     <string name="backup_restored">Säkerhetskopia återställd</string>
     <string name="backup_saved">Säkerhetskopia sparad</string>
     <string name="backup_settings">Säkerhetskopiera inställningar</string>
-    <string name="change_app">Ändra / byt namn</string>
+    <string name="change_app">Byt app</string>
     <string name="clock_12h">12-timmars</string>
     <string name="clock_24h">24-timmars</string>
     <string name="clock_format">Klockformat</string>
@@ -255,4 +255,16 @@
     <string name="move_item_out">Flytta ut objekt</string>
     <string name="ungroup_folder">Flytta ut alla</string>
     <string name="search_apps">Sök appar</string>
-</resources><!-- Swedish -->
+    <string name="open_app">Öppna</string>
+    <string name="add_to_home_screen">Lägg till på hemskärmen</string>
+    <string name="remove_from_home_screen">Ta bort från hemskärmen</string>
+    <string name="added_to_home_screen">Tillagd på hemskärmen</string>
+    <string name="removed_from_home_screen">Borttagen från hemskärmen</string>
+    <string name="home_screen_full">Hemskärmen är full</string>
+    <string name="remove_shortcut">Ta bort genväg</string>
+    <string name="rename_folder">Byt namn på mapp</string>
+    <string name="added_to_folder">Tillagd i mappen</string>
+    <string name="create_folder">Ny mapp</string>
+    <string name="app_hidden">Appen är dold</string>
+</resources>
+<!-- Swedish -->
