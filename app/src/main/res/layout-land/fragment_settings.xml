@@ -91,7 +91,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:paddingHorizontal="16dp"
                     android:text="@string/set_as_default_launcher" />
             </LinearLayout>
@@ -109,7 +109,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal"
                     android:paddingHorizontal="16dp">
                     <TextView
@@ -140,7 +140,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:paddingHorizontal="16dp"
                     android:paddingVertical="12dp"
                     android:text="@string/edit_home_apps" />
@@ -148,7 +148,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -174,7 +174,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -200,7 +200,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -226,7 +226,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -251,7 +251,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -277,7 +277,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -302,7 +302,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -329,7 +329,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -354,7 +354,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -379,7 +379,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -405,7 +405,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -442,7 +442,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal"
                     android:paddingHorizontal="16dp">
                     <TextView
@@ -470,7 +470,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -495,7 +495,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -521,7 +521,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -547,7 +547,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -572,7 +572,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -597,7 +597,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -622,7 +622,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -647,7 +647,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -672,7 +672,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -697,7 +697,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -734,7 +734,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal"
                     android:paddingHorizontal="16dp">
                     <TextView
@@ -762,7 +762,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -788,7 +788,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -814,7 +814,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -839,7 +839,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -865,7 +865,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -891,7 +891,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -916,7 +916,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -942,7 +942,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -968,7 +968,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -994,7 +994,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         android:id="@+id/dailyWallpaperUrl"
@@ -1020,7 +1020,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -1058,7 +1058,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal"
                     android:paddingHorizontal="16dp">
                     <TextView
@@ -1086,7 +1086,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -1111,7 +1111,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -1138,7 +1138,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -1165,7 +1165,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -1203,7 +1203,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal"
                     android:paddingHorizontal="16dp">
                     <TextView
@@ -1231,7 +1231,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
@@ -1259,7 +1259,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:paddingHorizontal="16dp"
                     android:paddingVertical="12dp"
                     android:text="@string/backup_settings" />
@@ -1270,7 +1270,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:paddingHorizontal="16dp"
                     android:paddingVertical="12dp"
                     android:text="@string/restore_settings" />
@@ -1281,7 +1281,7 @@
                     android:layout_height="wrap_content"
                     android:background="?attr/selectableItemBackground"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:paddingHorizontal="16dp"
                     android:paddingVertical="12dp"
                     android:text="@string/check_for_updates" />
@@ -1289,7 +1289,7 @@
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:gravity="center_vertical"
-                    android:minHeight="56dp"
+                    android:minHeight="64dp"
                     android:orientation="horizontal">
                     <TextView
                         style="@style/SettingsRowLabel"
